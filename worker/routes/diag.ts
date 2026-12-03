@@ -83,7 +83,8 @@ diagRoutes.post("/vectorize", async (c) => {
 
   let secondsUntilVisible: number | null = null;
   const start = Date.now();
-  for (let sec = 0; sec <= 30; sec++) {
+  // Poll up to 45s because an idle Vectorize index can take ~25-35s to process a cold mutation.
+  for (let sec = 0; sec <= 45; sec++) {
     const res = await c.env.VECTORIZE_CACHE.query(vectors[0], {
       topK: 2,
       namespace: "diag",
@@ -92,7 +93,7 @@ diagRoutes.post("/vectorize", async (c) => {
       secondsUntilVisible = Number(((Date.now() - start) / 1000).toFixed(2));
       break;
     }
-    if (sec < 30) {
+    if (sec < 45) {
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
