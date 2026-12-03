@@ -1,2 +1,10 @@
-// Placeholder entry point for Stage 3 typecheck; replaced in Stage 6.
-export {};
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./styles.css";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
