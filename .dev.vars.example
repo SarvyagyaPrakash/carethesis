@@ -1,0 +1,7 @@
+# Copy this file to .dev.vars (same folder) and fill the values.
+# NEVER commit .dev.vars. No quotes, no spaces around "=".
+APP_ENV=development
+ENABLE_DIAGNOSTICS=true
+GROQ_API_KEY=
+HF_TOKEN=
+ADMIN_TOKEN=
