@@ -2,17 +2,29 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "carethesis",
   "main": "./worker/index.ts",
-  "compatibility_date": "2026-12-03",
+  "compatibility_date": "2026-11-30",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": false },
   "assets": {
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  "ai": { "binding": "AI" },
+  "ai": { "binding": "AI", "remote": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "carethesis-db",
+      "database_id": "84e36a91-be88-4578-a872-7fb947b55f29",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vectorize": [
+    { "binding": "VECTORIZE_KB", "index_name": "carethesis-kb", "remote": true },
+    { "binding": "VECTORIZE_CACHE", "index_name": "carethesis-cache", "remote": true }
+  ],
   "vars": {
     "APP_ENV": "production",
-    "GROQ_MAIN_MODEL": "llama-3.3-70b-versatile",
+    "GROQ_MAIN_MODEL": "qwen/qwen3.8-27b",
     "GROQ_JUDGE_MODEL": "openai/gpt-oss-20b",
     "GROQ_WHISPER_MODEL": "whisper-large-v3-turbo",
     "HF_BACKUP_MODEL": "openai/gpt-oss-120b:fastest",
