@@ -5,7 +5,6 @@ import {
   ORIGIN_LABELS,
   PRIVACY_FILE_LINE,
   PRIVACY_MAIN,
-  PRIVACY_PROVIDER_LINE,
   type LabelId,
 } from "../../shared/constants";
 import { Icon } from "../components/icons";
@@ -137,7 +136,6 @@ export default function HowItWorksPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
             <p>{PRIVACY_MAIN}</p>
             <p>{PRIVACY_FILE_LINE}</p>
-            <p>{PRIVACY_PROVIDER_LINE}</p>
             <p>
               To prevent abuse of free quotas, a fair-use counter stores only a scrambled visitor
               code for one day—never your IP address or question text.

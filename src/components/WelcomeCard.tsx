@@ -4,7 +4,6 @@ import {
   ORIGIN_LABELS,
   PRIVACY_FILE_LINE,
   PRIVACY_MAIN,
-  PRIVACY_PROVIDER_LINE,
   type LabelId,
 } from "../../shared/constants";
 import { Icon } from "./icons";
@@ -75,8 +74,8 @@ export function WelcomeCard({
         </div>
 
         <p style={{ color: "var(--ink-2)" }}>
-          Plain-language health information checked against trusted sources. Quick Ask answers are
-          under 100 words; answers about your own file have no limit.
+          A calm space for plain-language health information, checked against trusted medical
+          sources and available in your chosen language.
         </p>
 
         <div>
@@ -116,7 +115,6 @@ export function WelcomeCard({
           <strong>Privacy</strong>
           <p>{PRIVACY_MAIN}</p>
           <p>{PRIVACY_FILE_LINE}</p>
-          <p>{PRIVACY_PROVIDER_LINE}</p>
         </div>
 
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
