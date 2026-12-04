@@ -42,8 +42,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="wordmark">
+            <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+              <g style={{ isolation: "isolate" }}>
+                <path d="M27.5 13C19.5 13.5 13 21 13.5 29.5C14 37.5 20.5 42 26.5 41.5C29.5 41.2 28.5 34.5 29 30.5C29.8 25.5 35.5 23 35.5 18.5C35.5 14.5 31.5 12.7 27.5 13Z" fill="#FFB7B2" fillOpacity="0.85" />
+                <path d="M36.5 11.5C30.5 11.5 28 16.5 28.5 21.5C29.2 26.5 35.5 28.5 37.5 33.5C39.2 37.8 39 40.5 43.5 40.5C49 40.5 52 33.5 51.5 26C51 17.5 44.5 11.5 36.5 11.5Z" fill="#B9CDB9" fillOpacity="0.82" style={{ mixBlendMode: "multiply" }} />
+                <path d="M23.5 35.5C19 36.5 19.5 43.5 22.5 48C26.5 53.5 35 54.5 41 50.5C46 47 47.5 40 45 35.5C42.5 31 37 35 32.5 35.5C28.5 36 26.5 34.8 23.5 35.5Z" fill="#CFC9E3" fillOpacity="0.85" style={{ mixBlendMode: "multiply" }} />
+              </g>
+              <circle cx="32" cy="31" r="3.4" fill="#1F1E24" />
+            </svg>
             {APP_NAME}
-            <span className="wordmark-dot" aria-hidden="true" />
           </Link>
 
           <nav className="nav-links" aria-label="Main navigation">
