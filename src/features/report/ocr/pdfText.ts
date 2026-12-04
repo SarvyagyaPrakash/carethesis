@@ -1,3 +1,4 @@
+import type { PDFPageProxy } from "pdfjs-dist";
 import type { WordItem } from "../chunking";
 
 let workerConfigured = false;
@@ -12,14 +13,12 @@ export async function loadPdfJs() {
   return pdfjs;
 }
 
-// Extracts words and pixel-space bounding boxes from a PDF page at the given render scale.
+// Extracts words and exact canvas-pixel bounding boxes using pdfjs Util.transform.
 export async function extractPdfTextPage(
-  page: {
-    getViewport: (opts: { scale: number }) => { width: number; height: number };
-    getTextContent: () => Promise<{ items: unknown[] }>;
-  },
+  page: PDFPageProxy,
   scale = 2,
 ): Promise<{ text: string; words: WordItem[] }> {
+  const { Util } = await loadPdfJs();
   const viewport = page.getViewport({ scale });
   const content = await page.getTextContent();
   const words: WordItem[] = [];
@@ -35,12 +34,14 @@ export async function extractPdfTextPage(
     const str = (item.str ?? "").trim();
     if (!str || !Array.isArray(item.transform) || item.transform.length < 6) continue;
 
-    const tx = item.transform;
-    const fontHeight = Math.hypot(tx[2], tx[3]) || item.height || 12;
-    const x = tx[4] * scale;
-    const y = viewport.height - tx[5] * scale - fontHeight * scale;
+    // Combine the page viewport transform with the text item transform so coordinates
+    // match the rendered canvas pixels even when MediaBox/CropBox has non-zero offsets.
+    const m = Util.transform(viewport.transform, item.transform);
+    const fontHeight = Math.hypot(m[2], m[3]) || Math.hypot(m[0], m[1]) || (item.height ?? 12) * scale;
+    const x = m[4];
+    const y = m[5] - fontHeight * 0.85;
     const w = Math.max(4, (item.width ?? str.length * 6) * scale);
-    const h = Math.max(8, fontHeight * scale);
+    const h = Math.max(10, fontHeight * 1.15);
 
     textParts.push(str);
     words.push({

@@ -140,7 +140,7 @@ export function ReportViewer({
           </div>
         )}
 
-        <div style={{ overflow: "auto", flex: 1, display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
+        <div style={{ overflow: "auto", flex: 1, minHeight: 0 }}>
           {session.pages.map((page) => {
             const pageSources = showHighlights
               ? fileSources.filter(
@@ -156,9 +156,11 @@ export function ReportViewer({
                 style={{
                   position: "relative",
                   width: `${zoom}%`,
+                  marginBottom: "var(--s3)",
                   border: "1px solid var(--line)",
                   borderRadius: "var(--r-s)",
                   overflow: "hidden",
+                  background: "#ffffff",
                 }}
               >
                 <img
