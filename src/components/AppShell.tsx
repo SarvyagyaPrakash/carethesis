@@ -7,11 +7,10 @@ import { Blobs } from "./Blobs";
 import { Icon } from "./icons";
 import { WelcomeCard } from "./WelcomeCard";
 
-// Replace these placeholder URLs once the owner provides their links.
 const AUTHOR_LINKS = {
-  portfolio: "#",
-  linkedin: "#",
-  github: "#",
+  portfolio: "https://sarvyagyaprakash.netlify.app/",
+  linkedin: "https://www.linkedin.com/in/sarvyagyaprakash/",
+  github: "https://github.com/SarvyagyaPrakash",
 };
 
 export function AppShell({ children }: { children: ReactNode }) {
