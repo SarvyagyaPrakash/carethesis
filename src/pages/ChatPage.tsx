@@ -274,6 +274,20 @@ export default function ChatPage() {
                 ),
               )
             )}
+            {store.loading && (
+              <div className="chat-thinking" role="status" aria-live="polite">
+                <span className="thinking-dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span>
+                  {store.files.length > 0
+                    ? "Reading your report & checking sources…"
+                    : "Checking trusted sources…"}
+                </span>
+              </div>
+            )}
           </div>
 
           {store.error && (
