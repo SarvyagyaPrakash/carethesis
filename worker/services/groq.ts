@@ -3,6 +3,14 @@ import { fetchWithTimeout } from "./http";
 const LLM_TIMEOUT_MS = 20_000;
 const STT_TIMEOUT_MS = 30_000;
 
+export class GroqProviderError extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
@@ -69,7 +77,7 @@ export async function groqChat(opts: GroqChatOptions): Promise<GroqChatResult> {
 
   if (!res.ok) {
     const msg = data.error?.message ?? `Groq HTTP ${res.status}`;
-    throw new Error(msg);
+    throw new GroqProviderError(msg, res.status);
   }
 
   const text = data.choices?.[0]?.message?.content ?? "";
