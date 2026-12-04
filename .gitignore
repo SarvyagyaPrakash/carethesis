@@ -12,3 +12,4 @@ scripts/fixtures/*.wav
 scripts/fixtures/*.aiff
 worker-configuration.d.ts.bak
 knowledge/raw/
+knowledge/prepared/ingest-progress.json
