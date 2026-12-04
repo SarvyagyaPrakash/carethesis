@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import {
   INPUT_LIMITS,
   LANGUAGES,
@@ -18,8 +18,6 @@ export function Composer({
   fileName,
   onClearFile,
   onAttachClick,
-  onKeyClick,
-  hasUserKey,
   onSend,
   disabled,
   textareaRef,
@@ -32,14 +30,20 @@ export function Composer({
   fileName?: string;
   onClearFile: () => void;
   onAttachClick: () => void;
-  onKeyClick: () => void;
-  hasUserKey: boolean;
   onSend: () => void;
   disabled: boolean;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
 }) {
   const localRef = useRef<HTMLTextAreaElement | null>(null);
   const inputRef = textareaRef ?? localRef;
+
+  // Auto-grow textarea whenever value changes (including voice transcripts & example chips).
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 220)}px`;
+  }, [value, inputRef]);
 
   const langInfo = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
   const modeChipText = hasFile
@@ -59,11 +63,6 @@ export function Composer({
 
   const handleInput = (next: string) => {
     onChange(next.slice(0, INPUT_LIMITS.questionMaxChars));
-    const el = inputRef.current;
-    if (el) {
-      el.style.height = "auto";
-      el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
-    }
   };
 
   const nearLimit = value.length >= INPUT_LIMITS.questionMaxChars - 80;
@@ -129,17 +128,6 @@ export function Composer({
             disabled={disabled}
             onTranscript={(text) => handleInput(value ? `${value.trim()} ${text}` : text)}
           />
-
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onKeyClick}
-            aria-label="Use your own API key"
-            title="Own API key (optional)"
-          >
-            <Icon name="key" />
-            {hasUserKey && <span className="icon-dot" aria-hidden="true" />}
-          </button>
 
           <select
             className="lang-select"

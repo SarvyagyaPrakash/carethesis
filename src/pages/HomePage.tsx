@@ -6,19 +6,16 @@ import { Icon } from "../components/icons";
 import { LegendBar } from "../components/LegendBar";
 import { Reveal } from "../components/Reveal";
 import { ChatPanel } from "../features/chat/ChatPanel";
-import { KeyPopover } from "../features/key/KeyPopover";
 import { ReportViewer } from "../features/report/ReportViewer";
 import type { ReportSession } from "../features/report/reportTypes";
 import { topKPassages } from "../features/report/retrieval";
 import { UploadFlow } from "../features/report/UploadFlow";
 import { embedApi } from "../lib/api";
-import { getSavedLang, getUserKey, setSavedLang } from "../lib/storage";
+import { getSavedLang, setSavedLang } from "../lib/storage";
 
 export default function HomePage() {
   const [lang, setLang] = useState<LangCode>(() => getSavedLang());
   const [showTech, setShowTech] = useState(false);
-  const [hasUserKey, setHasUserKey] = useState(() => Boolean(getUserKey()));
-  const [keyOpen, setKeyOpen] = useState(false);
 
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [reportSession, setReportSession] = useState<ReportSession | null>(null);
@@ -120,9 +117,6 @@ export default function HomePage() {
         onClearFile={clearReport}
         onAttachClick={() => fileInputRef.current?.click()}
         onDropFile={(f) => setPendingFile(f)}
-        onKeyClick={() => setKeyOpen(true)}
-        hasUserKey={hasUserKey}
-        onUserKeyRemoved={() => setHasUserKey(false)}
         onOpenSource={(sources, focusId, label) =>
           setViewerState({ open: true, sources, focusId, label })
         }
@@ -182,12 +176,6 @@ export default function HomePage() {
         answerLabel={viewerState.label}
         initialSourceId={viewerState.focusId}
         onClose={() => setViewerState((s) => ({ ...s, open: false }))}
-      />
-
-      <KeyPopover
-        open={keyOpen}
-        onClose={() => setKeyOpen(false)}
-        onChanged={() => setHasUserKey(Boolean(getUserKey()))}
       />
     </div>
   );

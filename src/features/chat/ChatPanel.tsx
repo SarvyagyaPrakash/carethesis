@@ -24,9 +24,6 @@ export function ChatPanel({
   onClearFile,
   onAttachClick,
   onDropFile,
-  onKeyClick,
-  hasUserKey,
-  onUserKeyRemoved,
   onOpenSource,
   textareaRef,
 }: {
@@ -39,9 +36,6 @@ export function ChatPanel({
   onClearFile: () => void;
   onAttachClick: () => void;
   onDropFile: (file: File) => void;
-  onKeyClick: () => void;
-  hasUserKey: boolean;
-  onUserKeyRemoved: () => void;
   onOpenSource?: (sources: SourceRef[], focusId: string, label: AskResponse["label"]) => void;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
 }) {
@@ -182,7 +176,7 @@ export function ChatPanel({
                       className="btn btn-secondary"
                       onClick={() => {
                         setUserKey(null);
-                        onUserKeyRemoved();
+                        window.dispatchEvent(new Event("carethesis:key-changed"));
                       }}
                     >
                       Remove saved key
@@ -238,8 +232,6 @@ export function ChatPanel({
         fileName={fileName}
         onClearFile={onClearFile}
         onAttachClick={onAttachClick}
-        onKeyClick={onKeyClick}
-        hasUserKey={hasUserKey}
         onSend={() => void sendQuestion()}
         disabled={state.loading}
         textareaRef={textareaRef}

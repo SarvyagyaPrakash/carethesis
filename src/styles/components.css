@@ -367,7 +367,8 @@
   background: transparent;
   resize: none;
   min-height: 44px;
-  max-height: 160px;
+  max-height: 220px;
+  overflow-y: auto;
   padding: 10px 6px;
   line-height: 1.45;
   outline: none;
