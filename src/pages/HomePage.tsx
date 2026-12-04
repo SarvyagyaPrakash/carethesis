@@ -88,10 +88,6 @@ export default function HomePage() {
             How it works
           </Link>
         </div>
-        <span className="chip chip-sage">
-          <Icon name="shield" size={16} />
-          Free · Private by design · Not medical advice
-        </span>
       </section>
 
       <input
