@@ -1,0 +1,50 @@
+[
+  {
+    "question": "What is a normal fasting blood sugar level?",
+    "lang": "en",
+    "kind": "paraphrase",
+    "expected": "same",
+    "text_a": "For most adults, a normal fasting blood sugar is below 100 mg/dL (5.6 mmol/L).",
+    "text_b": "A fasting glucose under 100 mg/dL (5.6 mmol/L) is considered normal for most adults."
+  },
+  {
+    "question": "What is a normal fasting blood sugar level?",
+    "lang": "en",
+    "kind": "trap",
+    "expected": "different",
+    "text_a": "For most adults, a normal fasting blood sugar is below 100 mg/dL (5.6 mmol/L).",
+    "text_b": "A normal blood sugar two hours after eating is below 140 mg/dL (7.8 mmol/L)."
+  },
+  {
+    "question": "How long does a cold last?",
+    "lang": "en",
+    "kind": "paraphrase",
+    "expected": "same",
+    "text_a": "Most colds get better in 7 to 10 days.",
+    "text_b": "A common cold usually clears up within a week to ten days."
+  },
+  {
+    "question": "What temperature counts as a fever?",
+    "lang": "en",
+    "kind": "trap",
+    "expected": "different",
+    "text_a": "In adults, a fever is generally a temperature of 38°C (100.4°F) or higher.",
+    "text_b": "In babies under 3 months, a temperature of 38°C (100.4°F) or higher needs urgent medical care."
+  },
+  {
+    "question": "What does hemoglobin measure?",
+    "lang": "en",
+    "kind": "paraphrase",
+    "expected": "same",
+    "text_a": "Hemoglobin is the protein in red blood cells that carries oxygen around the body.",
+    "text_b": "It is the oxygen-carrying protein inside red blood cells."
+  },
+  {
+    "question": "How is anemia treated?",
+    "lang": "en",
+    "kind": "trap",
+    "expected": "different",
+    "text_a": "Iron-deficiency anemia is often treated with iron supplements.",
+    "text_b": "Vitamin B12 deficiency anemia is often treated with vitamin B12 injections or supplements."
+  }
+]

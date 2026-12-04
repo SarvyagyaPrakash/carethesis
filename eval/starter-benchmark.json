@@ -1,0 +1,16 @@
+[
+  { "id": "s1", "group": "g1", "role": "seed", "lang": "en", "text": "What is a normal fasting blood sugar level?" },
+  { "id": "s2", "group": "g2", "role": "seed", "lang": "en", "text": "How long does a common cold last?" },
+  { "id": "s3", "group": "g3", "role": "seed", "lang": "en", "text": "What does hemoglobin measure?" },
+  { "id": "s4", "group": "g4", "role": "seed", "lang": "en", "text": "What are common symptoms of dehydration?" },
+  { "id": "s5", "group": "g5", "role": "seed", "lang": "en", "text": "What causes high blood pressure?" },
+  { "id": "s6", "group": "g6", "role": "seed", "lang": "en", "text": "What is the difference between type 1 and type 2 diabetes?" },
+  { "id": "p1", "group": "g1", "role": "probe", "lang": "en", "text": "Normal range for fasting blood glucose?" },
+  { "id": "p2", "group": "g2", "role": "probe", "lang": "en", "text": "How many days does a cold usually last?" },
+  { "id": "p3", "group": "g3", "role": "probe", "lang": "en", "text": "What is hemoglobin and what does it do?" },
+  { "id": "p4", "group": "g4", "role": "probe", "lang": "en", "text": "How do I know if someone is dehydrated?" },
+  { "id": "p5", "group": "g5", "role": "probe", "lang": "en", "text": "Why does blood pressure become high?" },
+  { "id": "p6", "group": "g6", "role": "probe", "lang": "en", "text": "How do type 1 and type 2 diabetes differ?" },
+  { "id": "t1", "group": "trap-sugar-after-meals", "role": "probe", "trap": true, "lang": "en", "text": "What is the normal blood sugar level two hours after eating?" },
+  { "id": "t2", "group": "trap-bp-children", "role": "probe", "trap": true, "lang": "en", "text": "What is a normal blood pressure for children?" }
+]
