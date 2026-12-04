@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { LABELS, type LabelId } from "../../shared/constants";
 import type { StatsResponse, SweepPoint } from "../../shared/types";
 import { Icon } from "../components/icons";
-import { adminApi, fetchStats } from "../lib/api";
-import { getAdminToken, setAdminToken } from "../lib/storage";
+import { fetchStats } from "../lib/api";
 
 function pct(v: number | null): string {
   return v === null ? "—" : `${(v * 100).toFixed(1)}%`;
@@ -75,64 +74,15 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const [adminOpen, setAdminOpen] = useState(false);
-  const [tokenInput, setTokenInput] = useState(() => getAdminToken());
-  const [adminMsg, setAdminMsg] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [thresholdVal, setThresholdVal] = useState("0.88");
-  const [gradeItems, setGradeItems] = useState<
-    Array<{ id: string; lang: string; question: string; answer: string }>
-  >([]);
-
   const load = useCallback(() => {
     fetchStats(30)
-      .then((d) => {
-        setStats(d);
-        setThresholdVal(String(d.cache.threshold));
-      })
+      .then(setStats)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : "Could not load stats"));
   }, []);
 
   useEffect(() => {
     load();
   }, [load]);
-
-  const runAdmin = async (label: string, fn: () => Promise<void>) => {
-    setBusy(true);
-    setAdminMsg(`${label}…`);
-    try {
-      setAdminToken(tokenInput.trim());
-      await fn();
-      load();
-    } catch (e: unknown) {
-      setAdminMsg(e instanceof Error ? e.message : "Admin action failed");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleBenchmarkFile = async (file: File) => {
-    await runAdmin("Running benchmark", async () => {
-      const items = JSON.parse(await file.text()) as Array<{ role: "seed" | "probe" }>;
-      const runId = `bench-${Date.now()}`;
-      await adminApi.resetCache();
-      const seeds = items.filter((i) => i.role === "seed");
-      const probes = items.filter((i) => i.role === "probe");
-
-      for (let i = 0; i < seeds.length; i += 4) {
-        setAdminMsg(`Seeding ${Math.min(i + 4, seeds.length)}/${seeds.length}…`);
-        await adminApi.benchRun(runId, seeds.slice(i, i + 4));
-      }
-      setAdminMsg("Waiting 10s for Vectorize…");
-      await new Promise((r) => setTimeout(r, 10_000));
-      for (let i = 0; i < probes.length; i += 4) {
-        setAdminMsg(`Probing ${Math.min(i + 4, probes.length)}/${probes.length}…`);
-        await adminApi.benchRun(runId, probes.slice(i, i + 4));
-      }
-      await adminApi.benchFinish(runId);
-      setAdminMsg(`Benchmark ${runId} complete.`);
-    });
-  };
 
   const maxLabelCount = stats
     ? Math.max(1, ...Object.values(stats.labelCounts))
@@ -143,21 +93,11 @@ export default function DashboardPage() {
       className="container"
       style={{ paddingTop: "var(--s6)", display: "flex", flexDirection: "column", gap: "var(--s4)" }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--s2)" }}>
-        <div>
-          <h1>Dashboard</h1>
-          <p style={{ color: "var(--ink-2)", fontSize: "var(--fs-0)" }}>
-            Aggregated metrics only (no questions or answers logged). Benchmark & eval numbers come from test questions.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="btn btn-ghost"
-          onClick={() => setAdminOpen((v) => !v)}
-        >
-          <Icon name="key" size={16} />
-          Admin
-        </button>
+      <div>
+        <h1>Dashboard</h1>
+        <p style={{ color: "var(--ink-2)", fontSize: "var(--fs-0)" }}>
+          Aggregated metrics only (no questions or answers logged). Benchmark & eval numbers come from test questions.
+        </p>
       </div>
 
       {error && <div className="emergency-strip">{error}</div>}
@@ -285,172 +225,6 @@ export default function DashboardPage() {
             </div>
           </section>
         </>
-      )}
-
-      {adminOpen && (
-        <section className="card card-soft" style={{ display: "flex", flexDirection: "column", gap: "var(--s3)" }}>
-          <h2>Admin tools</h2>
-          <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span>Admin token (stored in sessionStorage)</span>
-            <input
-              type="password"
-              className="input"
-              value={tokenInput}
-              onChange={(e) => {
-                setTokenInput(e.target.value);
-                setAdminToken(e.target.value.trim());
-              }}
-              placeholder="Paste ADMIN_TOKEN"
-            />
-          </label>
-
-          {adminMsg && <p role="status" style={{ fontWeight: 600 }}>{adminMsg}</p>}
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)" }}>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={busy}
-              onClick={() =>
-                void runAdmin("Running audit batch", async () => {
-                  const res = await adminApi.runAudit(5);
-                  setAdminMsg(`Audited ${res.audited}: ${res.passed} pass, ${res.failed} fail, ${res.unclear} unclear.`);
-                })
-              }
-            >
-              Run audit batch
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={busy}
-              onClick={() =>
-                void runAdmin("Running test-the-tester", async () => {
-                  const runId = `eval-${Date.now()}`;
-                  let after = 0;
-                  while (true) {
-                    const step = await adminApi.evalRun(runId, after, 8);
-                    if (step.nextAfter === null) break;
-                    after = step.nextAfter;
-                  }
-                  await adminApi.evalFinish(runId);
-                  setAdminMsg(`Eval ${runId} complete.`);
-                })
-              }
-            >
-              Run test-the-tester
-            </button>
-
-            <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
-              Run benchmark JSON
-              <input
-                type="file"
-                accept="application/json"
-                className="sr-only"
-                disabled={busy}
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  e.target.value = "";
-                  if (f) void handleBenchmarkFile(f);
-                }}
-              />
-            </label>
-
-            <button
-              type="button"
-              className="btn btn-ghost"
-              disabled={busy}
-              onClick={() =>
-                void runAdmin("Resetting cache", async () => {
-                  const res = await adminApi.resetCache();
-                  setAdminMsg(`Cleared ${res.deleted} cached entries.`);
-                })
-              }
-            >
-              Reset cache
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-ghost"
-              disabled={busy}
-              onClick={() =>
-                void runAdmin("Loading cached answers to grade", async () => {
-                  const res = await adminApi.labelsNext(10);
-                  setGradeItems(res.items);
-                  setAdminMsg(`Loaded ${res.items.length} entries to grade.`);
-                })
-              }
-            >
-              Grade cached answers
-            </button>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--s2)", flexWrap: "wrap" }}>
-            <input
-              type="number"
-              step="0.01"
-              min="0.5"
-              max="0.99"
-              className="input"
-              style={{ width: 110 }}
-              value={thresholdVal}
-              onChange={(e) => setThresholdVal(e.target.value)}
-              aria-label="Cache similarity threshold"
-            />
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={busy}
-              onClick={() =>
-                void runAdmin("Updating threshold", async () => {
-                  const res = await adminApi.setThreshold(Number(thresholdVal));
-                  setAdminMsg(`Threshold updated to ${res.threshold}.`);
-                })
-              }
-            >
-              Set threshold
-            </button>
-          </div>
-
-          {gradeItems.length > 0 && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
-              {gradeItems.map((item) => (
-                <div key={item.id} className="card" style={{ padding: "var(--s3)" }}>
-                  <strong>{item.question}</strong>
-                  <p style={{ margin: "6px 0", fontSize: "var(--fs-0)" }}>{item.answer}</p>
-                  <div style={{ display: "flex", gap: "var(--s2)" }}>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() =>
-                        void runAdmin("Saving grade", async () => {
-                          await adminApi.saveLabel(item.id, "ok");
-                          setGradeItems((prev) => prev.filter((x) => x.id !== item.id));
-                        })
-                      }
-                    >
-                      OK
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-ghost"
-                      onClick={() =>
-                        void runAdmin("Saving grade", async () => {
-                          await adminApi.saveLabel(item.id, "bad");
-                          setGradeItems((prev) => prev.filter((x) => x.id !== item.id));
-                        })
-                      }
-                    >
-                      Bad
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
       )}
     </div>
   );
