@@ -2,8 +2,10 @@ import { useEffect, useRef } from "react";
 import {
   LABELS,
   ORIGIN_LABELS,
+  PRIVACY_DEVICE_LINE,
   PRIVACY_FILE_LINE,
   PRIVACY_MAIN,
+  PRIVACY_READING_LINE,
   type LabelId,
 } from "../../shared/constants";
 import { Icon } from "./icons";
@@ -115,6 +117,8 @@ export function WelcomeCard({
           <strong>Privacy</strong>
           <p>{PRIVACY_MAIN}</p>
           <p>{PRIVACY_FILE_LINE}</p>
+          <p>{PRIVACY_DEVICE_LINE}</p>
+          <p>{PRIVACY_READING_LINE}</p>
         </div>
 
         <div style={{ display: "flex", justifyContent: "flex-end" }}>

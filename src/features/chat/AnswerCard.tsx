@@ -16,12 +16,14 @@ export function AnswerCard({
   lang,
   isLatest,
   showTechDefault,
+  tech,
   onOpenSource,
 }: {
   response: AskResponse;
   lang: LangCode;
   isLatest: boolean;
   showTechDefault: boolean;
+  tech?: { hasFile: boolean; passageCount: number; passageIds: string[]; historyLength: number };
   onOpenSource?: (sources: SourceRef[], focusId: string, label: AskResponse["label"]) => void;
 }) {
   const headingRef = useRef<HTMLDivElement>(null);
@@ -172,7 +174,7 @@ export function AnswerCard({
         <p className="answer-doctor">{response.doctorLine}</p>
       )}
 
-      <TechDetails response={response} defaultOpen={showTechDefault} />
+      <TechDetails response={response} defaultOpen={showTechDefault} tech={tech} />
     </article>
   );
 }

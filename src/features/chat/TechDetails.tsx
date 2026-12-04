@@ -4,9 +4,11 @@ import type { AskResponse } from "../../../shared/types";
 export function TechDetails({
   response,
   defaultOpen,
+  tech,
 }: {
   response: AskResponse;
   defaultOpen: boolean;
+  tech?: { hasFile: boolean; passageCount: number; passageIds: string[]; historyLength: number };
 }) {
   const [localOpen, setLocalOpen] = useState<boolean | null>(null);
   const open = localOpen ?? defaultOpen;
@@ -44,6 +46,14 @@ export function TechDetails({
           <span>Judge: <strong>{response.judge}</strong></span>
           <span>Backup: <strong>{response.usedBackupModel ? "yes" : "no"}</strong></span>
           <span>User key: <strong>{response.usedUserKey ? "yes" : "no"}</strong></span>
+          {tech && (
+            <span>
+              Request: <strong>hasFile={String(tech.hasFile)}</strong> ·{" "}
+              <strong>passages={tech.passageCount}</strong>{" "}
+              {tech.passageIds.length > 0 && `(${tech.passageIds.join(",")})`} ·{" "}
+              <strong>history={tech.historyLength}</strong>
+            </span>
+          )}
         </div>
       )}
     </div>

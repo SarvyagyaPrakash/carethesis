@@ -57,6 +57,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <NavLink to="/" end className="nav-link">
               Home
             </NavLink>
+            <NavLink to="/chat" className="nav-link">
+              Chat
+            </NavLink>
             <NavLink to="/how-it-works" className="nav-link">
               How it works
             </NavLink>

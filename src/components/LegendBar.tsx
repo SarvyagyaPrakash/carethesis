@@ -5,8 +5,8 @@ export function LegendBar({
   showTech,
   onToggleTech,
 }: {
-  showTech: boolean;
-  onToggleTech: (next: boolean) => void;
+  showTech?: boolean;
+  onToggleTech?: (next: boolean) => void;
 }) {
   return (
     <div className="legend-bar" aria-label="Confidence and origin legend">
@@ -35,24 +35,26 @@ export function LegendBar({
         <span className="chip chip-lavender">{ORIGIN_LABELS.fresh}</span>
       </div>
 
-      <label
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "8px",
-          fontSize: "var(--fs-0)",
-          color: "var(--ink-2)",
-          cursor: "pointer",
-          minHeight: 44,
-        }}
-      >
-        <input
-          type="checkbox"
-          checked={showTech}
-          onChange={(e) => onToggleTech(e.target.checked)}
-        />
-        Show technical details
-      </label>
+      {onToggleTech && (
+        <label
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            fontSize: "var(--fs-0)",
+            color: "var(--ink-2)",
+            cursor: "pointer",
+            minHeight: 44,
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={Boolean(showTech)}
+            onChange={(e) => onToggleTech(e.target.checked)}
+          />
+          Show technical details
+        </label>
+      )}
     </div>
   );
 }
