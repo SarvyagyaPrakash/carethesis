@@ -5,6 +5,7 @@ interface Env {
   HF_TOKEN: string;
   ADMIN_TOKEN: string;
   ENABLE_DIAGNOSTICS: string;
+  DAILY_LIMIT_OVERRIDE?: string;
   DB?: D1Database;
   VECTORIZE_KB?: VectorizeIndex;
   VECTORIZE_CACHE?: VectorizeIndex;

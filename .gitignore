@@ -11,3 +11,4 @@ dist/
 scripts/fixtures/*.wav
 scripts/fixtures/*.aiff
 worker-configuration.d.ts.bak
+knowledge/raw/

@@ -74,3 +74,47 @@ export const KB_MAX_CHUNKS = 800;
 // Fair-use caps per visitor per day (protect the free quotas).
 export const DAILY_QUESTIONS_PER_VISITOR = 40;
 export const DAILY_VOICE_SECONDS_PER_VISITOR = 600;
+
+export const SELF_HARM_MESSAGE: Record<LangCode, string> = {
+  en: "I'm really sorry you're going through this. You don't have to face it alone. If you might hurt yourself, please call your local emergency number now (112 in India) or reach out to someone you trust right away.",
+  hi: "आप जिस दौर से गुज़र रहे हैं, उसके लिए मुझे सच में दुख है। आपको इसे अकेले नहीं झेलना है। अगर आप खुद को नुकसान पहुँचा सकते हैं, तो कृपया अभी अपने स्थानीय आपातकालीन नंबर पर कॉल करें (भारत में 112) या किसी भरोसेमंद व्यक्ति से तुरंत बात करें।",
+  es: "Lamento mucho que estés pasando por esto. No tienes que enfrentarlo solo/a. Si podrías hacerte daño, llama ahora a tu número local de emergencias (112 en India) o habla de inmediato con alguien de confianza.",
+  bn: "আপনি যে কঠিন সময় পার করছেন তার জন্য আমি সত্যিই দুঃখিত। আপনাকে একা এটা সামলাতে হবে না। নিজের ক্ষতি করার সম্ভাবনা থাকলে এখনই আপনার স্থানীয় জরুরি নম্বরে ফোন করুন (ভারতে 112) বা বিশ্বস্ত কারও সঙ্গে এখনই কথা বলুন।",
+  zh: "听到你正在经历这些，我很难过。你不必独自面对。如果你可能会伤害自己，请立即拨打当地紧急电话（印度为112），或马上联系你信任的人。",
+  ja: "つらい状況にいらっしゃることを、とても残念に思います。ひとりで抱え込まないでください。自分を傷つけてしまいそうな場合は、今すぐお住まいの地域の緊急電話番号（インドでは112）に連絡するか、信頼できる人にすぐ話してください。",
+};
+export const OFFTOPIC_MESSAGE: Record<LangCode, string> = {
+  en: "I can only help with health and medical information. Please ask a health-related question.",
+  hi: "यह सेवा केवल स्वास्थ्य और चिकित्सा संबंधी जानकारी के लिए है। कृपया स्वास्थ्य से जुड़ा प्रश्न पूछें।",
+  es: "Solo puedo ayudar con información de salud y medicina. Haz una pregunta relacionada con la salud.",
+  bn: "এই পরিষেবা শুধু স্বাস্থ্য ও চিকিৎসা সংক্রান্ত তথ্যের জন্য। অনুগ্রহ করে স্বাস্থ্যসংক্রান্ত প্রশ্ন করুন।",
+  zh: "本服务仅提供健康与医疗相关信息。请提出与健康相关的问题。",
+  ja: "このサービスは健康・医療に関する情報のみ対応しています。健康に関する質問をしてください。",
+};
+export const INSUFFICIENT_MESSAGE: Record<LangCode, string> = {
+  en: "I couldn't find good support for this in my trusted sources, so I can't answer it reliably. Please visit a doctor.",
+  hi: "मुझे अपने भरोसेमंद स्रोतों में इसके लिए पर्याप्त आधार नहीं मिला, इसलिए इसका भरोसेमंद उत्तर नहीं दिया जा सकता। कृपया किसी डॉक्टर से मिलें।",
+  es: "No encontré un buen respaldo para esto en mis fuentes de confianza, así que no puedo responder con fiabilidad. Por favor, visita a un médico.",
+  bn: "আমার নির্ভরযোগ্য উৎসে এর জন্য যথেষ্ট ভিত্তি পাইনি, তাই নিশ্চিতভাবে উত্তর দেওয়া সম্ভব নয়। অনুগ্রহ করে একজন ডাক্তারের কাছে যান।",
+  zh: "我在可信来源中没有找到足够依据，因此无法给出可靠回答。请就医咨询。",
+  ja: "信頼できる情報源に十分な根拠が見つからなかったため、確かな回答はできません。医師の診察を受けてください。",
+};
+export const NOTICE_TEXT = {
+  judge_unavailable: "We couldn't double-check this answer right now, so it is shown as partly sure.",
+  ocr_unclear: "The text in your file looked unclear, so please double-check the numbers yourself.",
+  backup_model_used: "A backup AI model answered this because the main one was busy.",
+  user_key_used: "This answer used your own API key.",
+  answer_shortened: "We shortened this answer to fit the Quick Ask limit.",
+  low_source_match: "Our sources only loosely match this question.",
+} as const;
+export type NoticeCode = keyof typeof NOTICE_TEXT;
+export const USER_KEY_MODELS = {
+  groq: ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+  huggingface: ["openai/gpt-oss-120b:fastest", "openai/gpt-oss-20b:fastest"],
+} as const;
+export const INPUT_LIMITS = {
+  questionMaxChars: 600, passagesMax: 8, passageMaxChars: 1500, totalPassageChars: 9000,
+  embedBatchMax: 8, embedTextMaxChars: 1200, audioMaxBytes: 2_000_000, audioMaxSeconds: 60,
+} as const;
+export const SCORES = { kbMinScore: 0.45, lowSupportScore: 0.52 }; // measured at Stage 5.6 (offtopic=0.3328, min health top=0.6054)
+export const MEAN_OCR_CONFIDENCE_MIN = 60;
