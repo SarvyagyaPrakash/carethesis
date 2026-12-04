@@ -1,18 +1,29 @@
-import { useEffect } from "react";
-import { LABELS, type LabelId } from "../shared/constants";
-import { SetupCheck } from "./components/SetupCheck";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { AppShell } from "./components/AppShell";
+import HomePage from "./pages/HomePage";
+
+const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const DesignPage = lazy(() => import("./pages/DesignPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export function App() {
-  // Inject CSS variables directly from shared/constants.ts so there is one source of truth.
-  useEffect(() => {
-    const root = document.documentElement;
-    for (const key of Object.keys(LABELS) as LabelId[]) {
-      root.style.setProperty(`--label-${key}-color`, LABELS[key].color);
-      root.style.setProperty(`--label-${key}-soft`, LABELS[key].soft);
-    }
-  }, []);
-
-  return <SetupCheck />;
+  return (
+    <BrowserRouter>
+      <AppShell>
+        <Suspense fallback={<div className="container" style={{ paddingTop: "var(--s6)" }}>Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            {import.meta.env.DEV && <Route path="/design" element={<DesignPage />} />}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </AppShell>
+    </BrowserRouter>
+  );
 }
 
 export default App;
