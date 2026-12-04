@@ -57,3 +57,9 @@ Main LLM fails → Hugging Face backup → friendly error. Voice: Groq → Worke
 
 ## 13. Build plan
 Part 1 setup (this). Part 2 core logic and frontend. Part 3 tests and checks.
+
+## 14. Fix Pack 1 (Reading, Device Memory, Always-On Context)
+- **Reading modes:** Enhanced reading (`POST /api/read-page`, pass-through Groq vision `qwen/qwen3.8-27b` with Cloudflare `@cf/google/gemma-4-26b-a4b-it` fallback, after one-time user consent) and Private on-device OCR (upgraded Tesseract with contrast normalization + Bradley adaptive thresholding + deskew + LSTM-only). Real-text PDF pages use pdf.js text directly.
+- **Device memory:** Chats, attached files, compressed page images, passages, and vectors persist only in the browser's IndexedDB (`carethesis-device`). Temporary chats write nothing to IndexedDB. Settings supports retention (`Forever`, `90`, `30` days), JSON export, and full device wipe.
+- **Always-on file context & multi-file:** Any chat with attached files stays in Report mode for every question, sending all passages (or first passage per file + top similarity matches) plus the last 6 conversation messages.
+- **Safety & UI:** Non-human veterinary reports return `NONHUMAN_MESSAGE` (`<nonhuman/>`) without human reference ranges. Attach flow shows a calm progress ring with percentage and compact file cards (no image thumbnails except in the on-demand viewer).

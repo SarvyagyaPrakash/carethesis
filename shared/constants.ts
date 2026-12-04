@@ -36,7 +36,11 @@ export const SUPPORT_CHIPS = { full: "Fully supports", partial: "Partly supports
 export const PRIVACY_MAIN =
   "We don't store your files, voice, or personal questions. Common general questions and their answers may be kept without any name or account, to make replies faster.";
 export const PRIVACY_FILE_LINE =
-  "Your file is read on your own device. Only the short passages needed to answer your question are sent for processing.";
+  "Your files and chats stay on this device in your browser. Only the short passages needed to answer your question are sent for processing.";
+export const PRIVACY_DEVICE_LINE =
+  "Device memory (IndexedDB) stores your chats, reports, and page images locally on this device only — never on our server.";
+export const PRIVACY_READING_LINE =
+  "Enhanced reading sends one page image at a time through our pass-through reader without storing or logging it; Private mode reads 100% on-device.";
 export const PRIVACY_PROVIDER_LINE =
   "Your question is processed by an open-weight AI model hosted by Groq. Zero Data Retention is switched on, so Groq is asked not to keep it."; // keep only while ZDR is ON
 
@@ -106,6 +110,7 @@ export const NOTICE_TEXT = {
   user_key_used: "This answer used your own API key.",
   answer_shortened: "We shortened this answer to fit the Quick Ask limit.",
   low_source_match: "Our sources only loosely match this question.",
+  file_unreadable: "We couldn't read any text in your file. Please try a clearer photo.",
 } as const;
 export type NoticeCode = keyof typeof NOTICE_TEXT;
 export const USER_KEY_MODELS = {
@@ -113,8 +118,36 @@ export const USER_KEY_MODELS = {
   huggingface: ["openai/gpt-oss-120b:fastest", "openai/gpt-oss-20b:fastest"],
 } as const;
 export const INPUT_LIMITS = {
-  questionMaxChars: 600, passagesMax: 8, passageMaxChars: 1500, totalPassageChars: 9000,
-  embedBatchMax: 8, embedTextMaxChars: 1200, audioMaxBytes: 2_000_000, audioMaxSeconds: 60,
+  questionMaxChars: 600,
+  passagesMax: 16,
+  passageMaxChars: 900,
+  totalPassageChars: 9000,
+  embedBatchMax: 8,
+  embedTextMaxChars: 1200,
+  audioMaxBytes: 2_000_000,
+  audioMaxSeconds: 60,
+  historyMaxItems: 6,
+  historyItemMaxChars: 700,
+  readImageMaxBytes: 1_500_000,
 } as const;
 export const SCORES = { kbMinScore: 0.45, lowSupportScore: 0.52 }; // measured at Stage 5.6 (offtopic=0.3328, min health top=0.6054)
 export const MEAN_OCR_CONFIDENCE_MIN = 60;
+
+export const READ_LIMITS = {
+  maxPagesPerFile: 10,
+  maxFilesPerChat: 5,
+  maxLinesPerPage: 150,
+  dailyReadPagesPerVisitor: 30,
+} as const;
+export const MAX_FILE_MB = 15;
+export const PASSAGE_ID_REGEX = /^f\d{1,4}$/;
+export const DEFAULT_GROQ_VISION_MODEL = "qwen/qwen3.8-27b";
+export const DEFAULT_CF_VISION_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+export const NONHUMAN_MESSAGE: Record<LangCode, string> = {
+  en: "This file appears to be for an animal, not a person. Carethesis only gives health information for people. Please ask a veterinarian.",
+  hi: "यह फ़ाइल किसी जानवर की लगती है, मनुष्य की नहीं। Carethesis केवल मनुष्यों के लिए स्वास्थ्य जानकारी देता है। कृपया पशु चिकित्सक से पूछें।",
+  es: "Este archivo parece ser de un animal, no de una persona. Carethesis solo ofrece información de salud para personas. Consulta a un veterinario.",
+  bn: "এই ফাইলটি মনে হচ্ছে কোনো প্রাণীর, মানুষের নয়। Carethesis শুধু মানুষের স্বাস্থ্য তথ্য দেয়। অনুগ্রহ করে একজন পশুচিকিৎসকের সঙ্গে কথা বলুন।",
+  zh: "此文件似乎属于动物，而非人类。Carethesis 仅提供针对人类的健康信息。请咨询兽医。",
+  ja: "このファイルは人間ではなく動物のものと思われます。Carethesis は人間向けの健康情報のみ提供します。獣医師にご相談ください。",
+};

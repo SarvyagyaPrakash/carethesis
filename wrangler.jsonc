@@ -29,6 +29,8 @@
     "GROQ_WHISPER_MODEL": "whisper-large-v3-turbo",
     "HF_BACKUP_MODEL": "openai/gpt-oss-120b:fastest",
     "CF_WHISPER_MODEL": "@cf/openai/whisper-large-v3-turbo",
-    "EMBEDDING_MODEL": "@cf/baai/bge-m3"
+    "EMBEDDING_MODEL": "@cf/baai/bge-m3",
+    "GROQ_VISION_MODEL": "qwen/qwen3.8-27b",
+    "CF_VISION_MODEL": "@cf/google/gemma-4-26b-a4b-it"
   }
 }

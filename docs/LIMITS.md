@@ -8,11 +8,11 @@ Limits apply across the whole Groq organization/account (verify live in Groq Con
 
 | Model ID | Role | RPM | RPD | TPM | TPD | ASH | ASD |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `qwen/qwen3.8-27b` | Main writer | 30 | 1,000 | 8,000 | 200,000 | — | — |
+| `qwen/qwen3.8-27b` | Main writer & Vision OCR (primary) | 30 | 1,000 | 8,000 | 200,000 | — | — |
 | `openai/gpt-oss-20b` | Judge | 30 | 1,000 | 8,000 | 200,000 | — | — |
 | `whisper-large-v3-turbo` | Speech-to-text (primary) | 20 | 2,000 | — | — | 7,200 s | 28,800 s |
 
-*Note: `RPM` = requests/min, `RPD` = requests/day, `TPM` = tokens/min, `TPD` = tokens/day, `ASH` = audio seconds/hour, `ASD` = audio seconds/day.*
+*Note: `RPM` = requests/min, `RPD` = requests/day, `TPM` = tokens/min, `TPD` = tokens/day, `ASH` = audio seconds/hour, `ASD` = audio seconds/day. For Vision OCR on `qwen/qwen3.8-27b`: max 20 MB/request, max 3 images/request, 2,048 input tokens per image.*
 
 ## 2. Cloudflare (Free Tier)
 

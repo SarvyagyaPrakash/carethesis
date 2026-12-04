@@ -10,6 +10,8 @@
 | Speech-to-text (primary) | Groq | `whisper-large-v3-turbo` | Multilingual Whisper transcription with low latency. |
 | Speech-to-text (backup) | Cloudflare Workers AI | `@cf/openai/whisper-large-v3-turbo` | On-platform fallback if Groq Whisper quota is exhausted. |
 | Embeddings | Cloudflare Workers AI | `@cf/baai/bge-m3` | Multilingual 1,024-dimensional embeddings for cross-language semantic cache and KB search. |
+| Vision OCR (primary) | Groq | `qwen/qwen3.8-27b` | Multimodal open-weight model supporting JSON mode, high-accuracy document transcription & bounding boxes. |
+| Vision OCR (backup) | Cloudflare Workers AI | `@cf/google/gemma-4-26b-a4b-it` | Open-weight multimodal fallback (256K context) for reading photos/scans when Groq is busy. |
 
 ## Why the judge differs from the writer
 

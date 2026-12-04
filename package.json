@@ -24,7 +24,8 @@
     "kb:ingest": "tsx --env-file=.dev.vars scripts/ingest-kb.ts",
     "bench": "tsx --env-file=.dev.vars scripts/benchmark.ts",
     "eval": "tsx --env-file=.dev.vars scripts/eval.ts",
-    "asksmoke": "tsx --env-file=.dev.vars scripts/ask-smoke.ts"
+    "asksmoke": "tsx --env-file=.dev.vars scripts/ask-smoke.ts",
+    "readsmoke": "tsx --env-file=.dev.vars scripts/read-smoke.ts"
   },
   "keywords": [],
   "author": "",
@@ -33,6 +34,7 @@
     "@fontsource-variable/outfit": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "hono": "^4.13.23",
+    "idb": "^8.0.4",
     "pdfjs-dist": "^5.6.205",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -44,6 +46,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.8",
     "fast-xml-parser": "^5.12.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

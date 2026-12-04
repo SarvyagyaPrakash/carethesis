@@ -7,9 +7,12 @@ import {
   KB_MAX_CHUNKS,
   LABELS,
   LANGUAGES,
+  NONHUMAN_MESSAGE,
+  NOTICE_TEXT,
   ORIGIN_LABELS,
   PRIVACY_MAIN,
   QUICK_ASK_MAX_WORDS,
+  READ_LIMITS,
 } from "./constants";
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -91,5 +94,14 @@ describe("shared/constants", () => {
   it("6. Vectorize total dimensions stay below 4,000,000", () => {
     const totalDims = (CACHE_MAX_ENTRIES + KB_MAX_CHUNKS) * EMBEDDING_DIMS;
     expect(totalDims).toBeLessThan(4_000_000);
+  });
+
+  it("7. NONHUMAN_MESSAGE exists for all 6 languages and READ_LIMITS/NOTICE_TEXT are present", () => {
+    for (const lang of LANGUAGES) {
+      expect(NONHUMAN_MESSAGE[lang.code].trim().length).toBeGreaterThan(0);
+    }
+    expect(READ_LIMITS.maxPagesPerFile).toBe(10);
+    expect(READ_LIMITS.maxFilesPerChat).toBe(5);
+    expect(NOTICE_TEXT.file_unreadable.length).toBeGreaterThan(0);
   });
 });

@@ -2,14 +2,18 @@ import type { LangCode, LabelId, NoticeCode } from "./constants";
 export type Lane = "quick" | "report";
 export type Origin = "cache" | "fresh";
 export type Support = "full" | "partial" | "none";
-export type AnswerKind = "answer" | "emergency" | "self_harm" | "offtopic" | "insufficient";
+export type AnswerKind = "answer" | "emergency" | "self_harm" | "offtopic" | "insufficient" | "nonhuman";
 
 // Report mode: the browser sends only text + ids (positions stay in the browser).
-export interface PassageRef { id: string; text: string; page?: number; ocrConfidence?: number } // id: /^f\d{1,3}$/
-export interface SourceRef { id: string; kind: "file" | "library"; title: string; url?: string; excerpt: string; support: Support; page?: number }
+export interface HistoryItem { role: "user" | "assistant"; text: string }
+export interface PassageRef { id: string; text: string; page?: number; fileLabel?: string; ocrConfidence?: number } // id: /^f\d{1,4}$/
+export interface SourceRef { id: string; kind: "file" | "library"; title: string; url?: string; excerpt: string; support: Support; page?: number; fileLabel?: string }
 
 // The user's own key travels in headers only: X-User-Llm-Provider (groq|huggingface), X-User-Llm-Key, X-User-Llm-Model.
-export interface AskRequest { question: string; lang: LangCode; hasFile: boolean; passages?: PassageRef[] }
+export interface AskRequest { question: string; lang: LangCode; hasFile: boolean; passages?: PassageRef[]; history?: HistoryItem[] }
+export type LineKind = "identity" | "heading" | "row" | "text";
+export interface ReadLine { kind: LineKind; text: string; cells?: string[]; box?: [number, number, number, number] } // box = x1,y1,x2,y2 in 0..1000, origin top-left
+export interface ReadPageResponse { ok: true; legibility: "good" | "fair" | "poor"; language: string; patientSpecies: "human" | "non-human" | "unknown"; lines: ReadLine[]; provider: "groq" | "cloudflare"; model: string }
 export interface AskResponse {
   ok: true; kind: AnswerKind; lane: Lane;
   answer: string;          // body text only
