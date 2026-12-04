@@ -4,6 +4,7 @@ import { askRoutes } from "./routes/ask";
 import { diagRoutes } from "./routes/diag";
 import { embedRoutes } from "./routes/embed";
 import { healthRoutes } from "./routes/health";
+import { readPageRoutes } from "./routes/readPage";
 import { statsRoutes } from "./routes/stats";
 import { transcribeRoutes } from "./routes/transcribe";
 
@@ -19,6 +20,7 @@ app.route("/api", healthRoutes);
 app.route("/api", askRoutes);
 app.route("/api", embedRoutes);
 app.route("/api", transcribeRoutes);
+app.route("/api", readPageRoutes);
 app.route("/api", statsRoutes);
 app.route("/api/diag", diagRoutes);
 app.route("/api/admin", adminRoutes);

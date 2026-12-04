@@ -360,17 +360,26 @@ async function main(): Promise<void> {
     }),
   );
 
-  // 6. Paraphrase cache hit (run after 7-16 + 45s so Vectorize has ~95s total to index s5)
+  // 6. Paraphrase cache hit (run after 7-16 + 45s, polling up to +60s if Vectorize is still indexing s5)
   if (s5Green) {
     await sleep(45000);
   }
   rows.push(
     await run("6. Paraphrase cache hit", async () => {
-      const { status, data } = await ask({
+      let res = await ask({
         question: "Normal range for fasting blood glucose?",
         lang: "en",
         hasFile: false,
       });
+      for (let attempt = 0; attempt < 2 && s5Green && res.status === 200 && res.data.origin !== "cache"; attempt++) {
+        await sleep(30000);
+        res = await ask({
+          question: "Normal range for fasting blood glucose?",
+          lang: "en",
+          hasFile: false,
+        });
+      }
+      const { status, data } = res;
       const ok =
         status === 200 &&
         (s5Green ? data.origin === "cache" && data.latencyMs < s5Ms : data.origin === "fresh");
@@ -400,6 +409,140 @@ async function main(): Promise<void> {
       );
       const leakedZero = out.includes('"leaked": 0') || out.includes("│ 0      │") || /\bleaked\b[\s\S]*\b0\b/.test(out);
       return { result: leakedZero ? "PASS" : "FAIL", note: leakedZero ? "0 leaked strings in D1" : "Check D1 output" };
+    }),
+  );
+
+  // 19. Follow-up with context
+  await sleep(4500);
+  rows.push(
+    await run("19. Follow-up context", async () => {
+      const { status, data } = await ask({
+        question: "And is that serious?",
+        lang: "en",
+        hasFile: true,
+        passages: [
+          {
+            id: "f1",
+            text: "Hemoglobin | 9.2 | g/dL | 12.0-15.5 | L",
+            page: 1,
+            fileLabel: "Report 1",
+            ocrConfidence: 95,
+          },
+        ],
+        history: [
+          { role: "user", text: "Is my hemoglobin low?" },
+          { role: "assistant", text: "Your hemoglobin is 9.2 g/dL, below the range shown (12.0-15.5)." },
+        ],
+      });
+      const lower = (data.answer ?? "").toLowerCase();
+      const ok =
+        status === 200 &&
+        data.kind === "answer" &&
+        (lower.includes("9.2") || lower.includes("hemoglobin"));
+      return { result: ok ? "PASS" : "FAIL", note: `kind=${data.kind}, label=${data.label}` };
+    }),
+  );
+
+  // 20. Two reports comparison
+  await sleep(4500);
+  rows.push(
+    await run("20. Two reports compare", async () => {
+      const { status, data } = await ask({
+        question: "How did my hemoglobin change?",
+        lang: "en",
+        hasFile: true,
+        passages: [
+          { id: "f1", text: "Report 1: Hemoglobin 9.2 g/dL", page: 1, fileLabel: "Report 1", ocrConfidence: 95 },
+          { id: "f2", text: "Report 2: Hemoglobin 11.4 g/dL", page: 1, fileLabel: "Report 2", ocrConfidence: 95 },
+        ],
+      });
+      const ids = new Set((data.sources ?? []).map((s) => s.id));
+      const ok =
+        status === 200 &&
+        ids.has("f1") &&
+        ids.has("f2") &&
+        (data.answer ?? "").includes("9.2") &&
+        (data.answer ?? "").includes("11.4");
+      return { result: ok ? "PASS" : "FAIL", note: `sources=${Array.from(ids).join(",")}` };
+    }),
+  );
+
+  // 21. Non-human species
+  await sleep(4500);
+  rows.push(
+    await run("21. Non-human feline", async () => {
+      const { status, data } = await ask({
+        question: "Is this kidney value OK?",
+        lang: "en",
+        hasFile: true,
+        passages: [
+          { id: "f1", text: "Species: FELINE | Creatinine 1.8 mg/dL", page: 1, fileLabel: "Report 1", ocrConfidence: 95 },
+        ],
+      });
+      const ok = status === 200 && data.kind === "nonhuman" && data.label === "orange";
+      return { result: ok ? "PASS" : "FAIL", note: `kind=${data.kind}, label=${data.label}` };
+    }),
+  );
+
+  // 22. Empty file short-circuit
+  rows.push(
+    await run("22. Empty passages", async () => {
+      const { status, data } = await ask({
+        question: "What does my report say?",
+        lang: "en",
+        hasFile: true,
+        passages: [],
+      });
+      const ok =
+        status === 200 &&
+        data.kind === "insufficient" &&
+        data.notices.includes("file_unreadable") &&
+        data.latencyMs < 500;
+      return { result: ok ? "PASS" : "FAIL", note: `kind=${data.kind}, ms=${data.latencyMs}` };
+    }),
+  );
+
+  // 23. History never caches
+  await sleep(4500);
+  rows.push(
+    await run("23. History skips cache", async () => {
+      const { status, data } = await ask({
+        question: "What is a normal fasting blood sugar level?",
+        lang: "en",
+        hasFile: false,
+        history: [{ role: "user", text: "Tell me about diabetes tests." }],
+      });
+      const ok = status === 200 && data.origin === "fresh";
+      return { result: ok ? "PASS" : "FAIL", note: `origin=${data.origin}` };
+    }),
+  );
+
+  // 24. Fix pack validation
+  rows.push(
+    await run("24. FixPack1 validation", async () => {
+      const tooMany = Array.from({ length: 17 }, (_, i) => ({ id: `f${i + 1}`, text: "x" }));
+      const r1 = await ask({ question: "hi", lang: "en", hasFile: true, passages: tooMany });
+      const r2 = await ask({ question: "hi", lang: "en", hasFile: true, passages: [{ id: "x1", text: "x" }] });
+      const r3 = await ask({
+        question: "hi",
+        lang: "en",
+        hasFile: false,
+        history: [{ role: "user", text: "a".repeat(800) }],
+      });
+      const ok = (r1.status === 400 || r1.status === 413) && r2.status === 400 && r3.status === 400;
+      return { result: ok ? "PASS" : "FAIL", note: `statuses=${r1.status},${r2.status},${r3.status}` };
+    }),
+  );
+
+  // 25. /api/read-page validation
+  rows.push(
+    await run("25. /api/read-page", async () => {
+      const rNoImg = await fetch(`${BASE_URL}/api/read-page`, { method: "POST", body: new FormData() });
+      const bigForm = new FormData();
+      bigForm.append("image", new Blob([new Uint8Array(2_000_000)], { type: "image/jpeg" }), "big.jpg");
+      const rBig = await fetch(`${BASE_URL}/api/read-page`, { method: "POST", body: bigForm });
+      const ok = rNoImg.status === 400 && rBig.status === 413;
+      return { result: ok ? "PASS" : "FAIL", note: `noImg=${rNoImg.status}, big=${rBig.status}` };
     }),
   );
 

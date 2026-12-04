@@ -1,10 +1,11 @@
 import {
   DAILY_QUESTIONS_PER_VISITOR,
   DAILY_VOICE_SECONDS_PER_VISITOR,
+  READ_LIMITS,
 } from "../../shared/constants";
 import { visitorHash } from "../lib/visitor";
 
-export type RateLimitKind = "ask" | "embed" | "voice";
+export type RateLimitKind = "ask" | "embed" | "voice" | "page";
 
 export interface RateLimitResult {
   ok: boolean;
@@ -30,6 +31,14 @@ function getDailyQuestionLimit(env: Env): number {
   return DAILY_QUESTIONS_PER_VISITOR;
 }
 
+function getDailyReadLimit(env: Env): number {
+  const override = Number(env.DAILY_READ_LIMIT_OVERRIDE);
+  if (env.APP_ENV === "development" && Number.isFinite(override) && override > 0) {
+    return override;
+  }
+  return READ_LIMITS.dailyReadPagesPerVisitor;
+}
+
 // Tracks daily fair-use quotas in D1 using a rotating daily HMAC of the visitor IP.
 export async function checkAndCount(
   env: Env,
@@ -46,13 +55,29 @@ export async function checkAndCount(
   const vHash = await visitorHash(ip, env.ADMIN_TOKEN || "carethesis", day);
 
   const row = await env.DB.prepare(
-    "SELECT questions, voice_seconds FROM usage_daily WHERE day = ? AND visitor_hash = ?",
+    "SELECT questions, voice_seconds, pages FROM usage_daily WHERE day = ? AND visitor_hash = ?",
   )
     .bind(day, vHash)
-    .first<{ questions: number; voice_seconds: number }>();
+    .first<{ questions: number; voice_seconds: number; pages: number }>();
 
   const currentQuestions = row?.questions ?? 0;
   const currentVoice = row?.voice_seconds ?? 0;
+  const currentPages = row?.pages ?? 0;
+
+  if (kind === "page") {
+    const limit = getDailyReadLimit(env);
+    if (currentPages + amount > limit) {
+      return { ok: false, remaining: Math.max(0, limit - currentPages), retryAfterSec };
+    }
+    await env.DB.prepare(
+      `INSERT INTO usage_daily (day, visitor_hash, questions, voice_seconds, pages)
+       VALUES (?, ?, 0, 0, ?)
+       ON CONFLICT(day, visitor_hash) DO UPDATE SET pages = pages + ?`,
+    )
+      .bind(day, vHash, amount, amount)
+      .run();
+    return { ok: true, remaining: Math.max(0, limit - (currentPages + amount)), retryAfterSec };
+  }
 
   if (kind === "voice") {
     const limit = DAILY_VOICE_SECONDS_PER_VISITOR;

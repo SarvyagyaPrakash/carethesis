@@ -9,6 +9,7 @@ import {
   KB_TOPK,
   LANGUAGES,
   MEAN_OCR_CONFIDENCE_MIN,
+  NONHUMAN_MESSAGE,
   OFFTOPIC_MESSAGE,
   QUICK_ASK_MAX_CHARS_CJK,
   QUICK_ASK_MAX_WORDS,
@@ -22,6 +23,7 @@ import type {
   AnswerKind,
   AskRequest,
   AskResponse,
+  HistoryItem,
   PassageRef,
   SourceRef,
   Support,
@@ -83,10 +85,28 @@ interface InternalPassage {
   id: string;
   kind: "file" | "library";
   title: string;
+  fileLabel?: string;
   url?: string;
   text: string;
   page?: number;
   ocrConfidence?: number;
+}
+
+// Appends the previous user turn when the current question is short (<8 units) so retrieval has context.
+export function buildRetrievalQuery(
+  question: string,
+  lengthMode: "words" | "chars",
+  history?: HistoryItem[],
+): string {
+  if (countUnits(question, lengthMode) >= 8 || !history || history.length === 0) {
+    return question;
+  }
+  for (let i = history.length - 1; i >= 0; i--) {
+    if (history[i].role === "user" && history[i].text.trim()) {
+      return `${question} ${history[i].text.trim()}`;
+    }
+  }
+  return question;
 }
 
 function extractTag(text: string, tag: string): string | null {
@@ -253,7 +273,41 @@ export async function runAskPipeline(
   }
   const emergencyNote = flag === "info_aside" ? EMERGENCY_MESSAGE[req.lang] : undefined;
 
-  // 2. Rate limit
+  // 2. Empty-file short-circuit (before LLM, after red-flag)
+  if (req.hasFile && (!req.passages || req.passages.length === 0)) {
+    const latencyMs = Date.now() - t0;
+    await logRequest(env, {
+      lane,
+      lang: req.lang,
+      outcome: "fresh",
+      label: "orange",
+      latencyMs,
+      judgeStatus: "skipped",
+      usedUserKey: false,
+      fallbackUsed: false,
+      runId: opts.runId,
+    });
+    return {
+      response: {
+        ok: true,
+        kind: "insufficient",
+        lane,
+        answer: INSUFFICIENT_MESSAGE[req.lang],
+        doctorLine: "",
+        ...(emergencyNote ? { emergencyNote } : {}),
+        label: "orange",
+        origin: "fresh",
+        sources: [],
+        notices: ["file_unreadable"],
+        judge: "skipped",
+        usedUserKey: false,
+        usedBackupModel: false,
+        latencyMs,
+      },
+    };
+  }
+
+  // 3. Rate limit
   if (!opts.skipRateLimit) {
     const rl = await checkAndCount(env, ip, "ask", 1);
     if (!rl.ok) {
@@ -261,8 +315,9 @@ export async function runAskPipeline(
     }
   }
 
-  // 3. Lane & cacheability
-  const cacheable = !req.hasFile && !isPersonal(req.question, req.lang);
+  // 4. Lane & cacheability (never cache when a file is attached or conversation history exists)
+  const hasHistory = Boolean(req.history && req.history.length > 0);
+  const cacheable = !req.hasFile && !hasHistory && !isPersonal(req.question, req.lang);
   let questionVec: number[] | null = null;
 
   // 4. Cache lookup
@@ -351,8 +406,9 @@ export async function runAskPipeline(
   }
 
   // 5. Retrieve KB passages
-  if (!questionVec) {
-    questionVec = await embedOne(env, req.question);
+  const retrievalText = buildRetrievalQuery(req.question, langInfo.lengthMode, req.history);
+  if (!questionVec || retrievalText !== req.question) {
+    questionVec = await embedOne(env, retrievalText);
   }
   const kbRes = await kbQuery(env, questionVec, KB_TOPK);
   const keptKb = kbRes.matches.filter((m) => m.score >= SCORES.kbMinScore);
@@ -372,7 +428,12 @@ export async function runAskPipeline(
   const filePassages: InternalPassage[] = (req.passages ?? []).map((p: PassageRef, i) => ({
     id: p.id,
     kind: "file",
-    title: p.page ? `Uploaded file (page ${p.page})` : `Uploaded file (${i + 1})`,
+    fileLabel: p.fileLabel,
+    title: p.fileLabel
+      ? `${p.fileLabel}${p.page ? ` · page ${p.page}` : ""}`
+      : p.page
+        ? `Uploaded file (page ${p.page})`
+        : `Uploaded file (${i + 1})`,
     text: p.text,
     page: p.page,
     ocrConfidence: p.ocrConfidence,
@@ -394,8 +455,8 @@ export async function runAskPipeline(
   const system = writerSystemPrompt(langInfo.llmName, lengthRule);
   const user =
     allPassages.length > 0
-      ? writerUserPrompt(req.question, allPassages)
-      : `QUESTION: ${req.question}\nPASSAGES:\n(none)`;
+      ? writerUserPrompt(req.question, allPassages, req.history)
+      : writerUserPrompt(req.question, [], req.history);
 
   let gen = await generate(env, {
     system,
@@ -430,6 +491,39 @@ export async function runAskPipeline(
         doctorLine: "",
         label: "orange",
         origin: null,
+        sources: [],
+        notices: gen.usedBackup ? ["backup_model_used"] : [],
+        judge: "skipped",
+        usedUserKey: gen.usedUserKey,
+        usedBackupModel: gen.usedBackup,
+        latencyMs,
+      },
+    };
+  }
+
+  if (rawTrimmed.includes("<nonhuman/>")) {
+    const latencyMs = Date.now() - t0;
+    await logRequest(env, {
+      lane,
+      lang: req.lang,
+      outcome: "fresh",
+      label: "orange",
+      latencyMs,
+      writerModel: gen.model,
+      judgeStatus: "skipped",
+      usedUserKey: gen.usedUserKey,
+      fallbackUsed: gen.usedBackup,
+      runId: opts.runId,
+    });
+    return {
+      response: {
+        ok: true,
+        kind: "nonhuman",
+        lane,
+        answer: NONHUMAN_MESSAGE[req.lang],
+        doctorLine: "",
+        label: "orange",
+        origin: "fresh",
         sources: [],
         notices: gen.usedBackup ? ["backup_model_used"] : [],
         judge: "skipped",
@@ -573,10 +667,11 @@ export async function runAskPipeline(
     notices.push("answer_shortened");
   }
 
-  // 8. Judge grounding
+  // 8. Judge grounding (send only cited passages to keep judge calls small & fast)
   let judgeStatus: "ok" | "skipped" | "failed" = "skipped";
   let overallSupport: Support = "partial";
   const passageSupportMap = new Map<string, Support>();
+  const citedPassages = citedIds.map((id) => passageById.get(id)!).filter(Boolean);
 
   if (allPassages.length === 0) {
     judgeStatus = "failed";
@@ -585,7 +680,8 @@ export async function runAskPipeline(
     judgeStatus = "failed";
     notices.push("judge_unavailable");
   } else {
-    const jRes = await judgeGrounding(env, allPassages, answerText, citedIds);
+    const toJudge = citedPassages.length > 0 ? citedPassages : allPassages;
+    const jRes = await judgeGrounding(env, toJudge, answerText, citedIds);
     if (jRes.status === "failed") {
       judgeStatus = "failed";
       notices.push("judge_unavailable");
@@ -649,6 +745,7 @@ export async function runAskPipeline(
             id: p.id,
             kind: p.kind,
             title: p.title,
+            ...(p.fileLabel ? { fileLabel: p.fileLabel } : {}),
             ...(p.url ? { url: p.url } : {}),
             excerpt: p.text.slice(0, 240),
             support: passageSupportMap.get(p.id) ?? "partial",

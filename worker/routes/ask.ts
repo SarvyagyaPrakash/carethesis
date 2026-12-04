@@ -1,6 +1,6 @@
 import { Hono } from "hono";
-import { INPUT_LIMITS, LANGUAGES, type LangCode } from "../../shared/constants";
-import type { ApiError, AskRequest, PassageRef } from "../../shared/types";
+import { INPUT_LIMITS, LANGUAGES, PASSAGE_ID_REGEX, type LangCode } from "../../shared/constants";
+import type { ApiError, AskRequest, HistoryItem, PassageRef } from "../../shared/types";
 import { RateLimitedError, runAskPipeline } from "../pipeline/ask";
 import {
   UpstreamUnavailableError,
@@ -11,7 +11,7 @@ import {
 export const askRoutes = new Hono<{ Bindings: Env }>();
 
 const VALID_LANGS = new Set<string>(LANGUAGES.map((l) => l.code));
-const PASSAGE_ID_RE = /^f\d{1,3}$/;
+const PASSAGE_ID_RE = PASSAGE_ID_REGEX;
 
 function badRequest(message: string): ApiError {
   return { ok: false, error: "bad_request", message };
@@ -87,6 +87,27 @@ askRoutes.post("/ask", async (c) => {
     return c.json(badRequest("passages must be absent or empty when hasFile is false"), 400);
   }
 
+  let history: HistoryItem[] | undefined;
+  if (body.history !== undefined) {
+    if (!Array.isArray(body.history) || body.history.length > INPUT_LIMITS.historyMaxItems) {
+      return c.json(
+        badRequest(`history must be an array of at most ${INPUT_LIMITS.historyMaxItems} items`),
+        400,
+      );
+    }
+    for (const h of body.history) {
+      if (
+        !h ||
+        (h.role !== "user" && h.role !== "assistant") ||
+        typeof h.text !== "string" ||
+        h.text.length > INPUT_LIMITS.historyItemMaxChars
+      ) {
+        return c.json(badRequest("Invalid history item or text too long"), 400);
+      }
+    }
+    history = body.history;
+  }
+
   // Optional user-supplied key via headers only
   const providerHeader = c.req.header("X-User-Llm-Provider")?.trim();
   const keyHeader = c.req.header("X-User-Llm-Key")?.trim();
@@ -114,7 +135,7 @@ askRoutes.post("/ask", async (c) => {
     const out = await runAskPipeline(
       c.env,
       ip,
-      { question, lang, hasFile: body.hasFile, passages },
+      { question, lang, hasFile: body.hasFile, passages, history },
       { userKey, forceJudgeFail, forceGroqFail },
     );
     return c.json(out.response);
