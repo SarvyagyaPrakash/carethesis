@@ -29,3 +29,48 @@ CHECK                    | RESULT | MS     | NOTE
 
 All smoke checks completed with 0 FAILs.
 ```
+
+## Part 2A Results (2026-12-04)
+
+### 1. Starter Benchmark (`npm run bench -- eval/starter-benchmark.json`)
+
+- **Seeds:** 5/6 seeded (`green`), 1/6 (`s2`) not cached (`blue`)
+- **Vectorize readiness:** `89.0 s` (`probe p1 score=0.9173`)
+- **Avg cache lookup:** `551 ms` | **Avg fresh:** `2,630 ms`
+
+```text
+THRESH | HITS | WRONG | TRAPS | HIT_RATE | WRONG_HIT_RATE
+-------+------+-------+-------+----------+---------------
+0.70   |    2 |     2 |     1 |      25% |           100%
+0.72   |    2 |     2 |     1 |      25% |           100%
+0.74   |    2 |     2 |     1 |      25% |           100%
+0.76   |    2 |     2 |     1 |      25% |           100%
+0.78   |    1 |     1 |     0 |      13% |           100%
+0.80   |    1 |     1 |     0 |      13% |           100%
+0.82   |    1 |     1 |     0 |      13% |           100%
+0.84   |    1 |     1 |     0 |      13% |           100%
+0.86   |    1 |     1 |     0 |      13% |           100%
+0.88   |    1 |     1 |     0 |      13% |           100%
+0.90   |    1 |     1 |     0 |      13% |           100%
+0.92   |    0 |     0 |     0 |       0% |            n/a
+0.94   |    0 |     0 |     0 |       0% |            n/a
+0.96   |    0 |     0 |     0 |       0% |            n/a
+0.98   |    0 |     0 |     0 |       0% |            n/a
+```
+
+*(Note: `p1` matched `0.9173`, `t1` trap scored `0.7655` and was rejected at `>= 0.78`; `matchedGrp` was `null` because an earlier smoke-test vector was still pending deletion in Vectorize.)*
+
+### 2. Starter Eval (`npm run eval -- eval/starter-eval.json`)
+
+```text
+SCOPE   | PAIRS | CATCH_RATE | FALSE_ALARM | AGREEMENT | KAPPA
+--------+-------+------------+-------------+-----------+------
+overall |     6 |     100.0% |        0.0% |    100.0% | 1.000
+en      |     6 |     100.0% |        0.0% |    100.0% | 1.000
+```
+
+### 3. Ask Smoke (`npm run asksmoke`)
+
+- **18 scenarios:** `16 PASS, 2 WARN, 0 FAIL`
+- **Cache hit (Scenario 6):** `origin=cache, sim=0.9173, ms=1221` (vs fresh `2609 ms`)
+- **WARNs:** Scenario 13 (`DAILY_LIMIT_OVERRIDE!=3`) and Scenario 15 (`groqFail=502` because HF free monthly credits are exhausted).

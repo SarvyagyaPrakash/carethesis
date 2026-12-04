@@ -41,3 +41,13 @@ Our biggest daily bottleneck is Groq's **8,000 tokens/minute** and **200,000 tok
 - **Groq Whisper (`whisper-large-v3-turbo`):** `316 ms`
 - **Workers AI Whisper (`@cf/openai/whisper-large-v3-turbo`):** `1,226 ms`
 - **Hugging Face backup (`openai/gpt-oss-120b:fastest`):** `553 ms` (returned HTTP 402 credits exhausted; treated as best-effort WARN)
+
+## MedlinePlus KB Probe Thresholds (Stage 5.6, 2026-12-04)
+
+- **Indexed chunks:** `349` chunks from `86` English MedlinePlus topics in `carethesis-kb`.
+- **Top probe scores:**
+  - `"What is a normal fasting blood sugar?"` → `0.6054` (`Prediabetes`)
+  - `"chest pain causes"` → `0.7434` (`Chest Pain`)
+  - `"¿Qué es la anemia?"` → `0.6887` (`Anemia`)
+  - `"Who won the cricket match yesterday?"` (off-topic) → `0.3328` (`Dehydration`)
+- **Chosen thresholds in `shared/constants.ts`:** `kbMinScore = 0.45` (cleanly above `0.3328` off-topic ceiling and below `0.6054` health floor), `lowSupportScore = 0.52`.
