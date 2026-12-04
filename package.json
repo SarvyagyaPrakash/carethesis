@@ -19,7 +19,12 @@
     "groq:models": "tsx --env-file=.dev.vars scripts/list-groq-models.ts",
     "db:migrate:local": "wrangler d1 migrations apply carethesis-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply carethesis-db --remote",
-    "audio:make": "bash scripts/make-test-audio.sh"
+    "audio:make": "bash scripts/make-test-audio.sh",
+    "kb:prepare": "tsx scripts/prepare-kb.ts",
+    "kb:ingest": "tsx --env-file=.dev.vars scripts/ingest-kb.ts",
+    "bench": "tsx --env-file=.dev.vars scripts/benchmark.ts",
+    "eval": "tsx --env-file=.dev.vars scripts/eval.ts",
+    "asksmoke": "tsx --env-file=.dev.vars scripts/ask-smoke.ts"
   },
   "keywords": [],
   "author": "",
@@ -34,6 +39,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "fast-xml-parser": "^5.12.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",

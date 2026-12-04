@@ -1,0 +1,111 @@
+# MedlinePlus KB Prepare Report
+
+- **Total English topics in XML:** 1017
+- **Requested topics:** 96
+- **Matched topics kept:** 86
+- **Unmatched topics:** 10
+- **Dropped topics (for KB_MAX_CHUNKS=800):** 0
+- **Total chunks:** 349
+
+## Matched Topics
+- **Fever** → Fever (2 chunks)
+- **Headache** → Headache (2 chunks)
+- **Migraine** → Migraine (6 chunks)
+- **Cough** → Cough (2 chunks)
+- **Sore Throat** → Sore Throat (1 chunks)
+- **Common Cold** → Common Cold (6 chunks)
+- **Flu** → Flu (6 chunks)
+- **COVID-19** → COVID-19 (Coronavirus Disease 2019) (1 chunks)
+- **Bronchitis** → Acute Bronchitis (2 chunks)
+- **Pneumonia** → Pneumonia (6 chunks)
+- **Asthma** → Asthma (6 chunks)
+- **Allergy** → Allergy (2 chunks)
+- **Dizziness and Vertigo** → Dizziness and Vertigo (3 chunks)
+- **Fatigue** → Fatigue (5 chunks)
+- **Nausea and Vomiting** → Nausea and Vomiting (3 chunks)
+- **Diarrhea** → Diarrhea (6 chunks)
+- **Constipation** → Constipation (2 chunks)
+- **Heartburn** → Heartburn (1 chunks)
+- **GERD** → GERD (6 chunks)
+- **Abdominal Pain** → Abdominal Pain (2 chunks)
+- **Back Pain** → Back Pain (2 chunks)
+- **Chest Pain** → Chest Pain (2 chunks)
+- **Breathing Problems** → Breathing Problems (2 chunks)
+- **Rashes** → Rashes (2 chunks)
+- **Itching** → Itching (3 chunks)
+- **Eczema** → Eczema (2 chunks)
+- **Acne** → Acne (2 chunks)
+- **Hair Loss** → Hair Loss (1 chunks)
+- **Muscle Cramps** → Muscle Cramps (4 chunks)
+- **Joint Disorders** → Joint Disorders (6 chunks)
+- **Arthritis** → Arthritis (6 chunks)
+- **Gout** → Gout (6 chunks)
+- **Osteoporosis** → Osteoporosis (6 chunks)
+- **Dehydration** → Dehydration (6 chunks)
+- **Sleep Disorders** → Sleep Disorders (6 chunks)
+- **Insomnia** → Insomnia (6 chunks)
+- **Stress** → Stress (6 chunks)
+- **Anxiety** → Anxiety (6 chunks)
+- **Depression** → Depression (6 chunks)
+- **Menstruation** → Menstruation (4 chunks)
+- **Menopause** → Menopause (6 chunks)
+- **Pregnancy** → Pregnancy (3 chunks)
+- **Polycystic Ovary Syndrome** → Polycystic Ovary Syndrome (6 chunks)
+- **Urinary Tract Infections** → Urinary Tract Infections (2 chunks)
+- **Kidney Stones** → Kidney Stones (2 chunks)
+- **Kidney Diseases** → Kidney Diseases (2 chunks)
+- **Liver Diseases** → Liver Diseases (2 chunks)
+- **Hepatitis** → Hepatitis (6 chunks)
+- **Jaundice** → Jaundice (2 chunks)
+- **Gallstones** → Gallstones (2 chunks)
+- **Anemia** → Anemia (2 chunks)
+- **Iron** → Iron (5 chunks)
+- **Vitamin D** → Vitamin D (5 chunks)
+- **Calcium** → Calcium (6 chunks)
+- **Thyroid Diseases** → Thyroid Diseases (2 chunks)
+- **Hyperthyroidism** → Hyperthyroidism (6 chunks)
+- **Hypothyroidism** → Hypothyroidism (6 chunks)
+- **Diabetes** → Diabetes (6 chunks)
+- **Prediabetes** → Prediabetes (6 chunks)
+- **Cholesterol** → Cholesterol (6 chunks)
+- **Cholesterol Levels** → Cholesterol Levels: What You Need to Know (6 chunks)
+- **High Blood Pressure** → High Blood Pressure (6 chunks)
+- **Low Blood Pressure** → Low Blood Pressure (2 chunks)
+- **Heart Diseases** → Heart Diseases (6 chunks)
+- **Heart Attack** → Heart Attack (6 chunks)
+- **Heart Failure** → Heart Failure (6 chunks)
+- **Stroke** → Stroke (6 chunks)
+- **Blood Count Tests** → Blood Count Tests (2 chunks)
+- **Obesity** → Obesity (6 chunks)
+- **Nutrition** → Nutrition (5 chunks)
+- **Exercise and Physical Fitness** → Exercise and Physical Fitness (6 chunks)
+- **Dengue** → Dengue (5 chunks)
+- **Malaria** → Malaria (2 chunks)
+- **Tuberculosis** → Tuberculosis (6 chunks)
+- **Chickenpox** → Chickenpox (2 chunks)
+- **Peptic Ulcer** → Peptic Ulcer (2 chunks)
+- **Ear Infections** → Ear Infections (2 chunks)
+- **Epilepsy** → Epilepsy (2 chunks)
+- **Burns** → Burns (2 chunks)
+- **Wounds and Injuries** → Wounds and Injuries (2 chunks)
+- **Fractures** → Fractures (5 chunks)
+- **Sprains and Strains** → Sprains and Strains (2 chunks)
+- **First Aid** → First Aid (5 chunks)
+- **Vaccines** → Vaccines (6 chunks)
+- **Smoking** → Smoking (6 chunks)
+- **Alcohol** → Alcohol (6 chunks)
+
+## Unmatched Topics
+- Fatty Liver Disease
+- Vitamin B
+- Type 1 Diabetes
+- Type 2 Diabetes
+- Blood Sugar
+- Diabetes Tests
+- Blood Tests
+- Typhoid Fever
+- Food Poisoning
+- Immunization
+
+## Dropped Topics
+- None
