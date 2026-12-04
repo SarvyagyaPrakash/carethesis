@@ -41,4 +41,6 @@ export interface StatsResponse {
   latestBenchmark: { runId: string; ts: number; sweep: SweepPoint[]; chosenThreshold: number; avgCacheMs: number | null; avgFreshMs: number | null } | null;
   latestEval: EvalSummary | null; evalByLang: EvalSummary[];
   judgeVsHuman: { n: number; agreement: number | null; kappa: number | null };
+  shadow: { sampled: number; audited: number; different: number; unclear: number; wrongHitEstimate: number | null };
+  languages: { lang: string; cacheEnabled: boolean; threshold: number; reason: string }[];
 }

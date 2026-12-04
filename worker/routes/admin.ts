@@ -5,11 +5,17 @@ import {
   type LangCode,
 } from "../../shared/constants";
 import type { ApiError } from "../../shared/types";
+import { computeBenchmarkShadowMetrics } from "../lib/shadow";
 import { cohenKappa, rate, sweepFromProbes } from "../lib/stats";
 import { sha256Hex } from "../lib/text";
 import { runAskPipeline } from "../pipeline/ask";
 import { requireAdmin } from "../services/adminAuth";
 import { compareAnswers } from "../services/judge";
+import {
+  getRuntimeSettings,
+  invalidateRuntimeSettingsCache,
+  validateSettingValue,
+} from "../services/settings";
 import {
   cacheDelete,
   cacheQuery,
@@ -95,7 +101,181 @@ adminRoutes.post("/threshold", async (c) => {
   )
     .bind(String(val), now, String(val), now)
     .run();
+  invalidateRuntimeSettingsCache();
   return c.json({ ok: true, threshold: val });
+});
+
+adminRoutes.get("/settings", async (c) => {
+  const settings = await getRuntimeSettings(c.env);
+  return c.json({
+    ok: true,
+    settings: {
+      hit_sample_rate: settings.hitSampleRate,
+      cache_threshold: settings.globalThreshold,
+      cache_langs: Array.from(settings.cacheLangs),
+      ...settings.raw,
+    },
+  });
+});
+
+adminRoutes.post("/settings", async (c) => {
+  const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!body || typeof body !== "object") {
+    return c.json(badReq("JSON object required"), 400);
+  }
+  const db = c.env.DB!;
+  const now = Math.floor(Date.now() / 1000);
+  const updated: Record<string, string> = {};
+
+  for (const [key, rawVal] of Object.entries(body)) {
+    const strVal = Array.isArray(rawVal) ? rawVal.join(",") : String(rawVal ?? "");
+    const check = validateSettingValue(key, strVal);
+    if (!check.ok) {
+      return c.json(badReq(check.message), 400);
+    }
+    await db
+      .prepare(
+        `INSERT INTO app_settings (key, value, updated_at)
+         VALUES (?, ?, ?)
+         ON CONFLICT(key) DO UPDATE SET value = ?, updated_at = ?`,
+      )
+      .bind(key, check.value, now, check.value, now)
+      .run();
+    updated[key] = check.value;
+  }
+
+  invalidateRuntimeSettingsCache();
+  return c.json({ ok: true, updated });
+});
+
+adminRoutes.post("/audit/hits", async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as { limit?: number };
+  const limit = Math.max(1, Math.min(4, Math.floor(body.limit ?? 4)));
+  const db = c.env.DB!;
+
+  const samples = await db
+    .prepare(
+      `SELECT h.id, h.entry_id, h.asked_question, h.lang, e.answer AS entry_answer
+       FROM hit_samples h
+       JOIN cache_entries e ON e.id = h.entry_id
+       WHERE h.status = 'pending'
+       ORDER BY h.ts ASC LIMIT ?`,
+    )
+    .bind(limit)
+    .all<{
+      id: number;
+      entry_id: string;
+      asked_question: string;
+      lang: LangCode;
+      entry_answer: string;
+    }>();
+
+  let same = 0;
+  let different = 0;
+  let unclear = 0;
+
+  for (const s of samples.results) {
+    const freshOut = await runAskPipeline(
+      c.env,
+      "shadow-audit",
+      { question: s.asked_question, lang: s.lang, hasFile: false },
+      { skipCache: true, save: false, skipRateLimit: true },
+    );
+    const now = Math.floor(Date.now() / 1000);
+
+    if (freshOut.response.label !== "green" || freshOut.response.kind !== "answer") {
+      await db
+        .prepare("UPDATE hit_samples SET status = 'unclear', audited_at = ? WHERE id = ?")
+        .bind(now, s.id)
+        .run();
+      unclear++;
+      continue;
+    }
+
+    const swapped = Math.random() < 0.5;
+    const ansA = swapped ? freshOut.response.answer : s.entry_answer;
+    const ansB = swapped ? s.entry_answer : freshOut.response.answer;
+    const cmp = await compareAnswers(c.env, s.asked_question, ansA, ansB);
+    const verdict = cmp.status === "ok" && cmp.verdict ? cmp.verdict : "unclear";
+
+    await db
+      .prepare("UPDATE hit_samples SET status = ?, audited_at = ? WHERE id = ?")
+      .bind(verdict, now, s.id)
+      .run();
+
+    if (verdict === "different") {
+      await db
+        .prepare(
+          "UPDATE cache_entries SET wrong_hit_count = wrong_hit_count + 1, flagged = 1 WHERE id = ?",
+        )
+        .bind(s.entry_id)
+        .run();
+      await cacheDelete(c.env, [s.entry_id]);
+      different++;
+    } else if (verdict === "same") {
+      same++;
+    } else {
+      unclear++;
+    }
+  }
+
+  return c.json({ ok: true, audited: samples.results.length, same, different, unclear });
+});
+
+adminRoutes.post("/benchmark/audit", async (c) => {
+  const body = (await c.req.json().catch(() => null)) as {
+    runId?: string;
+    limit?: number;
+    texts?: Record<string, string>;
+  } | null;
+  if (!body?.runId) return c.json(badReq("runId is required"), 400);
+  const limit = Math.max(1, Math.min(4, Math.floor(body.limit ?? 4)));
+  const db = c.env.DB!;
+
+  const rows = await db
+    .prepare(
+      `SELECT b.item_id, b.lang, b.matched_entry_id, e.answer AS entry_answer, e.question AS entry_question
+       FROM benchmark_items b
+       JOIN cache_entries e ON e.id = b.matched_entry_id
+       WHERE b.run_id = ? AND b.role = 'probe' AND b.matched_entry_id IS NOT NULL AND b.judge_verdict IS NULL
+       ORDER BY b.ts ASC LIMIT ?`,
+    )
+    .bind(body.runId, limit)
+    .all<{
+      item_id: string;
+      lang: LangCode;
+      matched_entry_id: string;
+      entry_answer: string;
+      entry_question: string;
+    }>();
+
+  let audited = 0;
+  for (const r of rows.results) {
+    const probeText = body.texts?.[r.item_id] ?? r.entry_question;
+    const freshOut = await runAskPipeline(
+      c.env,
+      body.runId,
+      { question: probeText, lang: r.lang, hasFile: false },
+      { skipCache: true, save: false, skipRateLimit: true, runId: body.runId },
+    );
+
+    let verdict: "same" | "different" | "unclear" = "unclear";
+    if (freshOut.response.label === "green" && freshOut.response.kind === "answer") {
+      const swapped = Math.random() < 0.5;
+      const ansA = swapped ? freshOut.response.answer : r.entry_answer;
+      const ansB = swapped ? r.entry_answer : freshOut.response.answer;
+      const cmp = await compareAnswers(c.env, probeText, ansA, ansB);
+      verdict = cmp.status === "ok" && cmp.verdict ? cmp.verdict : "unclear";
+    }
+
+    await db
+      .prepare("UPDATE benchmark_items SET judge_verdict = ? WHERE run_id = ? AND item_id = ?")
+      .bind(verdict, body.runId, r.item_id)
+      .run();
+    audited++;
+  }
+
+  return c.json({ ok: true, runId: body.runId, audited });
 });
 
 adminRoutes.post("/cache/reset", async (c) => {
@@ -526,7 +706,7 @@ adminRoutes.post("/benchmark/finish", async (c) => {
 
   const items = await db
     .prepare(
-      `SELECT role, grp, is_trap, score, matched_grp, latency_ms, est_saved_tokens
+      `SELECT role, grp, is_trap, score, matched_grp, judge_verdict, latency_ms, est_saved_tokens
        FROM benchmark_items WHERE run_id = ?`,
     )
     .bind(body.runId)
@@ -536,6 +716,7 @@ adminRoutes.post("/benchmark/finish", async (c) => {
       is_trap: number;
       score: number | null;
       matched_grp: string | null;
+      judge_verdict: string | null;
       latency_ms: number | null;
       est_saved_tokens: number | null;
     }>();
@@ -607,6 +788,17 @@ adminRoutes.post("/benchmark/finish", async (c) => {
     )
     .run();
 
+  const shadowMetrics = computeBenchmarkShadowMetrics(
+    probes.map((p) => ({
+      score: p.score,
+      matchedGroup: p.matched_grp,
+      group: p.grp,
+      isTrap: p.is_trap === 1,
+      judgeVerdict: p.judge_verdict,
+    })),
+    chosenThreshold,
+  );
+
   return c.json({
     ok: true,
     runId: body.runId,
@@ -616,5 +808,6 @@ adminRoutes.post("/benchmark/finish", async (c) => {
     avgCacheMs,
     avgFreshMs,
     estSavedTokens,
+    ...shadowMetrics,
   });
 });

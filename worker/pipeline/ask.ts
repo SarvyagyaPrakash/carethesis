@@ -1,6 +1,5 @@
 import {
   CACHE_MAX_ENTRIES,
-  CACHE_THRESHOLD_DEFAULT,
   CACHE_TOPK,
   CACHE_TTL_DAYS,
   DOCTOR_LINE,
@@ -28,6 +27,7 @@ import type {
   SourceRef,
   Support,
 } from "../../shared/types";
+import { shouldSampleHit } from "../lib/shadow";
 import {
   countUnits,
   cutAtSentence,
@@ -43,6 +43,7 @@ import {
   type UserKeyProvider,
 } from "../services/llm";
 import { checkAndCount } from "../services/ratelimit";
+import { getRuntimeSettings, getThresholdForLang } from "../services/settings";
 import {
   cacheDelete,
   cacheQuery,
@@ -127,17 +128,6 @@ function hasUnsupportedNumber(answer: string, passages: InternalPassage[]): bool
     }
   }
   return false;
-}
-
-async function getCacheThreshold(env: Env): Promise<number> {
-  if (!env.DB) return CACHE_THRESHOLD_DEFAULT;
-  const row = await env.DB.prepare(
-    "SELECT value FROM app_settings WHERE key = 'cache_threshold'",
-  ).first<{ value: string }>();
-  const parsed = row ? Number(row.value) : NaN;
-  return Number.isFinite(parsed) && parsed >= 0.5 && parsed <= 0.99
-    ? parsed
-    : CACHE_THRESHOLD_DEFAULT;
 }
 
 async function logRequest(
@@ -315,15 +305,18 @@ export async function runAskPipeline(
     }
   }
 
-  // 4. Lane & cacheability (never cache when a file is attached or conversation history exists)
+  // 4. Lane & cacheability (never cache when a file is attached, history exists, or language is gated off)
+  const runtimeSettings = await getRuntimeSettings(env);
+  const langCacheEnabled = runtimeSettings.cacheLangs.has(req.lang);
   const hasHistory = Boolean(req.history && req.history.length > 0);
-  const cacheable = !req.hasFile && !hasHistory && !isPersonal(req.question, req.lang);
+  const cacheable =
+    langCacheEnabled && !req.hasFile && !hasHistory && !isPersonal(req.question, req.lang);
   let questionVec: number[] | null = null;
 
   // 4. Cache lookup
   if (cacheable && !opts.skipCache && env.DB && env.VECTORIZE_CACHE) {
     questionVec = await embedOne(env, req.question);
-    const threshold = await getCacheThreshold(env);
+    const threshold = getThresholdForLang(runtimeSettings, req.lang);
     const matches = await cacheQuery(env, questionVec, req.lang, CACHE_TOPK);
     const now = Math.floor(Date.now() / 1000);
 
@@ -350,6 +343,43 @@ export async function runAskPipeline(
       )
         .bind(now, row.id)
         .run();
+
+      // Shadow audit sampling on real cache hits (never on benchmark runs).
+      if (
+        shouldSampleHit({
+          isBenchmark: Boolean(opts.runId),
+          isCacheable: canCacheQuestion(req.question, req.lang),
+          askedQuestion: req.question,
+          entryQuestion: row.question,
+          sampleRate: runtimeSettings.hitSampleRate,
+        })
+      ) {
+        try {
+          await env.DB.prepare(
+            `INSERT INTO hit_samples (entry_id, asked_question, lang, similarity, ts, status)
+             VALUES (?, ?, ?, ?, ?, 'pending')`,
+          )
+            .bind(row.id, req.question, req.lang, Number(m.score.toFixed(4)), now)
+            .run();
+
+          const countRow = await env.DB.prepare("SELECT COUNT(*) AS cnt FROM hit_samples").first<{
+            cnt: number;
+          }>();
+          if ((countRow?.cnt ?? 0) > 500) {
+            await env.DB.prepare(
+              `DELETE FROM hit_samples WHERE id IN (
+                 SELECT id FROM hit_samples
+                 ORDER BY CASE WHEN status != 'pending' THEN 0 ELSE 1 END ASC, ts ASC
+                 LIMIT ?
+               )`,
+            )
+              .bind((countRow?.cnt ?? 500) - 500)
+              .run();
+          }
+        } catch {
+          // Sampling must never break a user reply.
+        }
+      }
 
       const savedSources = JSON.parse(row.sources_json) as Array<{
         id: string;

@@ -1,7 +1,8 @@
 import { Hono } from "hono";
-import { CACHE_THRESHOLD_DEFAULT, type LabelId } from "../../shared/constants";
+import { CACHE_THRESHOLD_DEFAULT, LANGUAGES, type LabelId } from "../../shared/constants";
 import type { EvalSummary, StatsResponse, SweepPoint } from "../../shared/types";
 import { cohenKappa, rate } from "../lib/stats";
+import { getRuntimeSettings, getThresholdForLang } from "../services/settings";
 
 export const statsRoutes = new Hono<{ Bindings: Env }>();
 
@@ -195,6 +196,36 @@ statsRoutes.get("/stats", async (c) => {
     };
   }
 
+  const shadowAgg = await db
+    .prepare(
+      `SELECT
+        COUNT(*) AS sampled,
+        SUM(CASE WHEN status != 'pending' THEN 1 ELSE 0 END) AS audited,
+        SUM(CASE WHEN status = 'different' THEN 1 ELSE 0 END) AS different,
+        SUM(CASE WHEN status = 'unclear' THEN 1 ELSE 0 END) AS unclear
+       FROM hit_samples`,
+    )
+    .first<{
+      sampled: number | null;
+      audited: number | null;
+      different: number | null;
+      unclear: number | null;
+    }>()
+    .catch(() => null);
+
+  const runtimeSettings = await getRuntimeSettings(c.env);
+  const shadowAudited = shadowAgg?.audited ?? 0;
+  const shadowDiff = shadowAgg?.different ?? 0;
+  const languages = LANGUAGES.map((l) => {
+    const enabled = runtimeSettings.cacheLangs.has(l.code);
+    return {
+      lang: l.code,
+      cacheEnabled: enabled,
+      threshold: getThresholdForLang(runtimeSettings, l.code),
+      reason: enabled ? "enabled" : "gated_off",
+    };
+  });
+
   const response: StatsResponse = {
     ok: true,
     windowDays,
@@ -230,6 +261,14 @@ statsRoutes.get("/stats", async (c) => {
       agreement: rate(jvhAgree, humanArr.length),
       kappa: cohenKappa(humanArr, auditArr),
     },
+    shadow: {
+      sampled: shadowAgg?.sampled ?? 0,
+      audited: shadowAudited,
+      different: shadowDiff,
+      unclear: shadowAgg?.unclear ?? 0,
+      wrongHitEstimate: rate(shadowDiff, shadowAudited),
+    },
+    languages,
   };
 
   cachedStats = { key: cacheKey, expiresAt: Date.now() + 30_000, data: response };
