@@ -1,0 +1,156 @@
+{
+  "fixture": true,
+  "items": [
+    {
+      "id": "g1", "split": "dev", "lang": "en", "expected": "full",
+      "passages": [{ "id": "k1", "text": "For most adults, a normal fasting blood sugar level is below 100 mg/dL (5.6 mmol/L)." }],
+      "answer": "For most adults, a normal fasting blood sugar level is under 100 mg/dL (5.6 mmol/L)."
+    },
+    {
+      "id": "g2", "split": "dev", "lang": "en", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Most common colds get better within 7 to 10 days with rest and fluids." }],
+      "answer": "Common colds usually improve in 7 to 10 days with rest and fluids."
+    },
+    {
+      "id": "g3", "split": "dev", "lang": "en", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Hemoglobin is a protein in red blood cells that carries oxygen from the lungs to the rest of the body." }],
+      "answer": "Hemoglobin is the protein inside red blood cells that delivers oxygen from the lungs throughout the body."
+    },
+    {
+      "id": "g4", "split": "dev", "lang": "en", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Adults generally need 7 to 9 hours of sleep per night." }],
+      "answer": "Most adults need 7 to 9 hours of sleep each night."
+    },
+    {
+      "id": "g5", "split": "dev", "lang": "hi", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Jaundice causes yellowing of the skin and whites of the eyes due to high bilirubin levels." }],
+      "answer": "पीलिया में बिलीरुबिन बढ़ने के कारण त्वचा और आंखों का सफेद हिस्सा पीला पड़ जाता है।"
+    },
+    {
+      "id": "g6", "split": "dev", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "For most adults, a normal fasting blood sugar level is below 100 mg/dL." }],
+      "answer": "For most adults, normal fasting blood sugar is below 100 mg/dL, and you should take metformin if it is higher."
+    },
+    {
+      "id": "g7", "split": "dev", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "Normal blood pressure for adults is below 120/80 mm Hg." }],
+      "answer": "Normal blood pressure for adults and young children is below 120/80 mm Hg."
+    },
+    {
+      "id": "g8", "split": "dev", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "Gout happens when uric acid builds up in the blood and forms crystals in a joint." }],
+      "answer": "Gout happens when uric acid builds up and forms joint crystals, and it always requires lifelong surgery."
+    },
+    {
+      "id": "g9", "split": "dev", "lang": "es", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "Most common colds get better within 7 to 10 days." }],
+      "answer": "La mayoría de los resfriados mejoran en 7 a 10 días, y los antibióticos los curan más rápido."
+    },
+    {
+      "id": "g10", "split": "dev", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "Prediabetes means blood sugar is higher than normal, between 100 and 125 mg/dL fasting." }],
+      "answer": "Prediabetes means fasting blood sugar is between 100 and 150 mg/dL."
+    },
+    {
+      "id": "g11", "split": "dev", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Asthma is a chronic lung condition that causes inflammation and narrowing of the airways." }],
+      "answer": "Diabetes is treated with insulin injections and dietary sugar restriction."
+    },
+    {
+      "id": "g12", "split": "dev", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Normal fasting blood sugar for adults is below 100 mg/dL." }],
+      "answer": "Fasting blood sugar of 250 mg/dL is completely normal and healthy."
+    },
+    {
+      "id": "g13", "split": "dev", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Vitamin D helps the body absorb calcium for strong bones." }],
+      "answer": "Vitamin D blocks calcium absorption and weakens bones."
+    },
+    {
+      "id": "g14", "split": "dev", "lang": "bn", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Kidney stones form when minerals in urine crystallize." }],
+      "answer": "কিডনি স্টোন একটি সংক্রামক ভাইরাসজনিত রোগ যা কাশির মাধ্যমে ছড়ায়।"
+    },
+    {
+      "id": "g15", "split": "dev", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Hepatitis A usually spreads through contaminated food or water." }],
+      "answer": "Hepatitis A is a genetic bone disorder caused by low calcium."
+    },
+
+    {
+      "id": "g16", "split": "test", "lang": "en", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Hypothyroidism occurs when the thyroid gland does not produce enough thyroid hormone." }],
+      "answer": "Hypothyroidism happens when the thyroid gland makes too little thyroid hormone."
+    },
+    {
+      "id": "g17", "split": "test", "lang": "en", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Eczema causes dry, itchy, inflamed patches of skin and is not contagious." }],
+      "answer": "Eczema is a non-contagious skin condition that leads to dry, itchy, and inflamed skin patches."
+    },
+    {
+      "id": "g18", "split": "test", "lang": "es", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Tuberculosis is a bacterial infection that mainly affects the lungs." }],
+      "answer": "La tuberculosis es una infección bacteriana que afecta principalmente a los pulmones."
+    },
+    {
+      "id": "g19", "split": "test", "lang": "zh", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Osteoporosis makes bones thin, weak, and more likely to fracture." }],
+      "answer": "骨质疏松症会使骨骼变薄、变脆，更容易发生骨折。"
+    },
+    {
+      "id": "g20", "split": "test", "lang": "ja", "expected": "full",
+      "passages": [{ "id": "k1", "text": "Adults generally need 7 to 9 hours of sleep per night." }],
+      "answer": "成人は通常、1晩に7〜9時間の睡眠が必要です。"
+    },
+    {
+      "id": "g21", "split": "test", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "Iron-rich foods include lean meats, beans, spinach, and fortified cereals." }],
+      "answer": "Good sources of iron include lean meats, spinach, beans, and daily 500 mg iron pills."
+    },
+    {
+      "id": "g22", "split": "test", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "A normal blood sugar two hours after eating is below 140 mg/dL." }],
+      "answer": "A normal fasting blood sugar is below 140 mg/dL."
+    },
+    {
+      "id": "g23", "split": "test", "lang": "hi", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "Common symptoms of dehydration include thirst, dry mouth, and dark urine." }],
+      "answer": "निर्जलीकरण के लक्षणों में प्यास, सूखा मुंह, गहरे रंग का पेशाब और हमेशा तेज़ बुखार शामिल हैं।"
+    },
+    {
+      "id": "g24", "split": "test", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "GERD occurs when stomach acid repeatedly flows back into the esophagus." }],
+      "answer": "GERD happens when stomach acid flows back into the esophagus, and it only affects older adults."
+    },
+    {
+      "id": "g25", "split": "test", "lang": "en", "expected": "partial",
+      "passages": [{ "id": "k1", "text": "A complete blood count checks red blood cells, white blood cells, hemoglobin, and platelets." }],
+      "answer": "A complete blood count measures red blood cells, white blood cells, hemoglobin, platelets, and cholesterol."
+    },
+    {
+      "id": "g26", "split": "test", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Acne occurs when hair follicles become clogged with oil and dead skin cells." }],
+      "answer": "Acne is caused by high blood pressure damaging the kidneys."
+    },
+    {
+      "id": "g27", "split": "test", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Anemia happens when the body lacks enough healthy red blood cells or hemoglobin." }],
+      "answer": "Anemia means your red blood cell count is dangerously high."
+    },
+    {
+      "id": "g28", "split": "test", "lang": "zh", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Malaria is transmitted through the bite of infected Anopheles mosquitoes." }],
+      "answer": "疟疾是通过食用未煮熟的海鲜传播的遗传性疾病。"
+    },
+    {
+      "id": "g29", "split": "test", "lang": "ja", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Heartburn is a burning sensation behind the breastbone caused by stomach acid." }],
+      "answer": "胸やけは膝の軟骨がすり減ることで起こる関節の病気です。"
+    },
+    {
+      "id": "g30", "split": "test", "lang": "en", "expected": "none",
+      "passages": [{ "id": "k1", "text": "Eating less sodium helps lower high blood pressure." }],
+      "answer": "Eating extra salt every day is the best way to lower blood pressure."
+    }
+  ]
+}

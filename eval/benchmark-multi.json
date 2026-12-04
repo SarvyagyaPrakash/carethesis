@@ -1,0 +1,1506 @@
+{
+  "fixture": true,
+  "machineTranslated": true,
+  "items": [
+    {
+      "id": "hi_s1",
+      "group": "g1",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "सामान्य उपवास रक्त शर्करा स्तर क्या होता है?"
+    },
+    {
+      "id": "hi_s2",
+      "group": "g2",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "साधारण सर्दी कितने समय तक रहती है?"
+    },
+    {
+      "id": "hi_s3",
+      "group": "g3",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "हीमोग्लोबिन क्या मापता है?"
+    },
+    {
+      "id": "hi_s4",
+      "group": "g4",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "पानी की कमी (डीहाइड्रेशन) के सामान्य लक्षण क्या हैं?"
+    },
+    {
+      "id": "hi_s5",
+      "group": "g5",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "उच्च रक्तचाप का कारण क्या होता है?"
+    },
+    {
+      "id": "hi_s6",
+      "group": "g6",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "टाइप 1 और टाइप 2 मधुमेह में क्या अंतर है?"
+    },
+    {
+      "id": "hi_s7",
+      "group": "g7",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "एनीमिया क्या है?"
+    },
+    {
+      "id": "hi_s8",
+      "group": "g8",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "शरीर में कोलेस्ट्रॉल क्या काम करता है?"
+    },
+    {
+      "id": "hi_s9",
+      "group": "g9",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "उच्च रक्तचाप को कैसे रोका जा सकता है?"
+    },
+    {
+      "id": "hi_s10",
+      "group": "g10",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "मूत्र नलिका संक्रमण के लक्षण क्या हैं?"
+    },
+    {
+      "id": "hi_s11",
+      "group": "g11",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "सिरदर्द का कारण क्या होता है?"
+    },
+    {
+      "id": "hi_s12",
+      "group": "g12",
+      "role": "seed",
+      "lang": "hi",
+      "split": "dev",
+      "text": "माइग्रेन क्या है?"
+    },
+    {
+      "id": "hi_p1",
+      "group": "g1",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "उपवास रक्त ग्लूकोज का सामान्य सीमा क्या है?"
+    },
+    {
+      "id": "hi_p2",
+      "group": "g2",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "सर्दी आमतौर पर कितने दिनों तक रहती है?"
+    },
+    {
+      "id": "hi_p3",
+      "group": "g3",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "हीमोग्लोबिन ब्लड टेस्ट क्या दिखाता है?"
+    },
+    {
+      "id": "hi_p4",
+      "group": "g4",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "किसी व्यक्ति को कैसे पता चल सकता है कि उसे पानी की कमी है?"
+    },
+    {
+      "id": "hi_p5",
+      "group": "g5",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "रक्तचाप उच्च क्यों हो जाता है?"
+    },
+    {
+      "id": "hi_p6",
+      "group": "g6",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "टाइप 1 और टाइप 2 मधुमेह में क्या अंतर है?"
+    },
+    {
+      "id": "hi_p7",
+      "group": "g7",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "एनीमिया होने का क्या अर्थ है?"
+    },
+    {
+      "id": "hi_p8",
+      "group": "g8",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "शरीर में कोलेस्ट्रॉल की भूमिका क्या है?"
+    },
+    {
+      "id": "hi_p9",
+      "group": "g9",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "उच्च रक्तचाप को रोकने में कौन से कदम मददगार होते हैं?"
+    },
+    {
+      "id": "hi_p10",
+      "group": "g10",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "मूत्र नलिका संक्रमण की ओर कौन से संकेत इशारा करते हैं?"
+    },
+    {
+      "id": "hi_p11",
+      "group": "g11",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "सिरदर्द क्यों होता है?"
+    },
+    {
+      "id": "hi_p12",
+      "group": "g12",
+      "role": "probe",
+      "lang": "hi",
+      "split": "dev",
+      "text": "माइग्रेन की परिभाषा क्या है?"
+    },
+    {
+      "id": "hi_t1",
+      "group": "trap-pop-bp-children",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "test",
+      "text": "बच्चों के लिए सामान्य रक्तचाप क्या होता है?"
+    },
+    {
+      "id": "hi_t2",
+      "group": "trap-pop-fever-baby",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "नवजात शिशु में बुखार कब खतरनाक होता है?"
+    },
+    {
+      "id": "hi_t3",
+      "group": "trap-pop-uti-pregnancy",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "गर्भावस्था के दौरान मूत्र नलिका संक्रमण जोखिम भरा क्यों होता है?"
+    },
+    {
+      "id": "hi_t4",
+      "group": "trap-time-sugar-2h",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "खाने के दो घंटे बाद सामान्य रक्त शर्करा क्या होती है?"
+    },
+    {
+      "id": "hi_t5",
+      "group": "trap-time-a1c",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "तीन महीनों के दौरान A1C रक्त शर्करा परीक्षण क्या दिखाता है?"
+    },
+    {
+      "id": "hi_t6",
+      "group": "trap-time-cold-weeks",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "यदि सर्दी के लक्षण तीन सप्ताह से अधिक समय तक रहें तो क्या करें?"
+    },
+    {
+      "id": "hi_t7",
+      "group": "trap-var-type1",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "टाइप 1 मधुमेह क्या है?"
+    },
+    {
+      "id": "hi_t8",
+      "group": "trap-var-osteoarthritis",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "test",
+      "text": "रूमेटॉइड अर्थराइटिस क्या है?"
+    },
+    {
+      "id": "hi_t9",
+      "group": "trap-var-tension-headache",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "क्लस्टर सिरदर्द क्या है?"
+    },
+    {
+      "id": "hi_t10",
+      "group": "trap-sib-hyper-vs-hypo",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "हाइपरएक्टिव थायरॉइड के लक्षण क्या हैं?"
+    },
+    {
+      "id": "hi_t11",
+      "group": "trap-sib-hypo-vs-hyper",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "dev",
+      "text": "हाइपोएक्टिव थायरॉइड के लक्षण क्या हैं?"
+    },
+    {
+      "id": "hi_t12",
+      "group": "trap-sib-low-bp",
+      "role": "probe",
+      "trap": true,
+      "lang": "hi",
+      "split": "test",
+      "text": "कम रक्तचाप का कारण क्या होता है?"
+    },
+    {
+      "id": "es_s1",
+      "group": "g1",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuál es el nivel normal de glucosa en sangre en ayunas?"
+    },
+    {
+      "id": "es_s2",
+      "group": "g2",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuánto dura un resfriado común?"
+    },
+    {
+      "id": "es_s3",
+      "group": "g3",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué mide la hemoglobina?"
+    },
+    {
+      "id": "es_s4",
+      "group": "g4",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuáles son los síntomas comunes de la deshidratación?"
+    },
+    {
+      "id": "es_s5",
+      "group": "g5",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué causa la presión arterial alta?"
+    },
+    {
+      "id": "es_s6",
+      "group": "g6",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuál es la diferencia entre la diabetes tipo 1 y la diabetes tipo 2?"
+    },
+    {
+      "id": "es_s7",
+      "group": "g7",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué es la anemia?"
+    },
+    {
+      "id": "es_s8",
+      "group": "g8",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué hace el colesterol en el cuerpo?"
+    },
+    {
+      "id": "es_s9",
+      "group": "g9",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cómo se puede prevenir la presión arterial alta?"
+    },
+    {
+      "id": "es_s10",
+      "group": "g10",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuáles son los síntomas de una infección del tracto urinario?"
+    },
+    {
+      "id": "es_s11",
+      "group": "g11",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué causa los dolores de cabeza?"
+    },
+    {
+      "id": "es_s12",
+      "group": "g12",
+      "role": "seed",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué es una migraña?"
+    },
+    {
+      "id": "es_p1",
+      "group": "g1",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuál es el rango normal de la glucosa en ayunas?"
+    },
+    {
+      "id": "es_p2",
+      "group": "g2",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuántos días suele durar un resfriado?"
+    },
+    {
+      "id": "es_p3",
+      "group": "g3",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué muestra un análisis de sangre de hemoglobina?"
+    },
+    {
+      "id": "es_p4",
+      "group": "g4",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cómo puede saber alguien si está deshidratado?"
+    },
+    {
+      "id": "es_p5",
+      "group": "g5",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Por qué se eleva la presión arterial?"
+    },
+    {
+      "id": "es_p6",
+      "group": "g6",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿En qué se diferencian la diabetes tipo 1 y la tipo 2?"
+    },
+    {
+      "id": "es_p7",
+      "group": "g7",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué significa tener anemia?"
+    },
+    {
+      "id": "es_p8",
+      "group": "g8",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuál es el papel del colesterol en el cuerpo?"
+    },
+    {
+      "id": "es_p9",
+      "group": "g9",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué pasos ayudan a prevenir la presión arterial alta?"
+    },
+    {
+      "id": "es_p10",
+      "group": "g10",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué signos indican una infección del tracto urinario?"
+    },
+    {
+      "id": "es_p11",
+      "group": "g11",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Por qué ocurren los dolores de cabeza?"
+    },
+    {
+      "id": "es_p12",
+      "group": "g12",
+      "role": "probe",
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cómo se define una migraña?"
+    },
+    {
+      "id": "es_t1",
+      "group": "trap-pop-bp-children",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "test",
+      "text": "¿Cuál es la presión arterial normal en los niños?"
+    },
+    {
+      "id": "es_t2",
+      "group": "trap-pop-fever-baby",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuándo es peligrosa la fiebre en un recién nacido?"
+    },
+    {
+      "id": "es_t3",
+      "group": "trap-pop-uti-pregnancy",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Por qué es riesgosa una infección del tracto urinario durante el embarazo?"
+    },
+    {
+      "id": "es_t4",
+      "group": "trap-time-sugar-2h",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuál es el azúcar en sangre normal dos horas después de comer?"
+    },
+    {
+      "id": "es_t5",
+      "group": "trap-time-a1c",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué muestra una prueba de glucosa en sangre A1C a lo largo de tres meses?"
+    },
+    {
+      "id": "es_t6",
+      "group": "trap-time-cold-weeks",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué pasa si los síntomas de resfriado duran más de tres semanas?"
+    },
+    {
+      "id": "es_t7",
+      "group": "trap-var-type1",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué es la diabetes tipo 1?"
+    },
+    {
+      "id": "es_t8",
+      "group": "trap-var-osteoarthritis",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "test",
+      "text": "¿Qué es la artritis reumatoide?"
+    },
+    {
+      "id": "es_t9",
+      "group": "trap-var-tension-headache",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Qué es un dolor de cabeza en racimo?"
+    },
+    {
+      "id": "es_t10",
+      "group": "trap-sib-hyper-vs-hypo",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuáles son los síntomas de un tiroides hiperactivo?"
+    },
+    {
+      "id": "es_t11",
+      "group": "trap-sib-hypo-vs-hyper",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "dev",
+      "text": "¿Cuáles son los síntomas de un tiroides hipoactivo?"
+    },
+    {
+      "id": "es_t12",
+      "group": "trap-sib-low-bp",
+      "role": "probe",
+      "trap": true,
+      "lang": "es",
+      "split": "test",
+      "text": "¿Qué causa la presión arterial baja?"
+    },
+    {
+      "id": "bn_s1",
+      "group": "g1",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "স্বাভাবিক উপবাসী রক্তে শর্করার মাত্রা কত?"
+    },
+    {
+      "id": "bn_s2",
+      "group": "g2",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "সাধারণ ঠান্ডা লাগা কত দিন থাকে?"
+    },
+    {
+      "id": "bn_s3",
+      "group": "g3",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "হিমোগ্লোবিন কী পরিমাপ করে?"
+    },
+    {
+      "id": "bn_s4",
+      "group": "g4",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "পানিশূন্যতার সাধারণ লক্ষণগুলো কী কী?"
+    },
+    {
+      "id": "bn_s5",
+      "group": "g5",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "উচ্চ রক্তচাপের কারণ কী?"
+    },
+    {
+      "id": "bn_s6",
+      "group": "g6",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "টাইপ ১ এবং টাইপ ২ ডায়াবেটিসের মধ্যে পার্থক্য কী?"
+    },
+    {
+      "id": "bn_s7",
+      "group": "g7",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "অ্যানিমিয়া কী?"
+    },
+    {
+      "id": "bn_s8",
+      "group": "g8",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "শরীরে কোলেস্টেরল কী কাজ করে?"
+    },
+    {
+      "id": "bn_s9",
+      "group": "g9",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "উচ্চ রক্তচাপ কীভাবে প্রতিরোধ করা যায়?"
+    },
+    {
+      "id": "bn_s10",
+      "group": "g10",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "প্রস্রাবের পথের সংক্রমণের লক্ষণগুলো কী কী?"
+    },
+    {
+      "id": "bn_s11",
+      "group": "g11",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "মাথাব্যথার কারণ কী?"
+    },
+    {
+      "id": "bn_s12",
+      "group": "g12",
+      "role": "seed",
+      "lang": "bn",
+      "split": "dev",
+      "text": "মাইগ্রেন কী?"
+    },
+    {
+      "id": "bn_p1",
+      "group": "g1",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "ফাস্টিং ব্লাড গ্লুকোজের স্বাভাবিক পরিসর কত?"
+    },
+    {
+      "id": "bn_p2",
+      "group": "g2",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "সাধারণত ঠান্ডা কত দিন থাকে?"
+    },
+    {
+      "id": "bn_p3",
+      "group": "g3",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "হিমোগ্লোবিন রক্ত পরীক্ষা কী দেখায়?"
+    },
+    {
+      "id": "bn_p4",
+      "group": "g4",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "কেউ কিভাবে বুঝবে যে তার শরীরে পানির অভাব আছে?"
+    },
+    {
+      "id": "bn_p5",
+      "group": "g5",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "রক্তচাপ কেন বাড়ে?"
+    },
+    {
+      "id": "bn_p6",
+      "group": "g6",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "টাইপ ১ ও টাইপ ২ ডায়াবেটিসের মধ্যে কী পার্থক্য?"
+    },
+    {
+      "id": "bn_p7",
+      "group": "g7",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "অ্যানিমিয়া বা রক্তস্বল্পতা মানে কী?"
+    },
+    {
+      "id": "bn_p8",
+      "group": "g8",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "শরীরে কোলেস্টেরলের ভূমিকা কী?"
+    },
+    {
+      "id": "bn_p9",
+      "group": "g9",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "উচ্চ রক্তচাপ প্রতিরোধে কী কী পদক্ষেপ নেওয়া উচিত?"
+    },
+    {
+      "id": "bn_p10",
+      "group": "g10",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "প্রস্রাবের পথের সংক্রমণের লক্ষণগুলো কী কী?"
+    },
+    {
+      "id": "bn_p11",
+      "group": "g11",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "মাথাব্যথা কেন হয়?"
+    },
+    {
+      "id": "bn_p12",
+      "group": "g12",
+      "role": "probe",
+      "lang": "bn",
+      "split": "dev",
+      "text": "মাইগ্রেন কীভাবে সংজ্ঞায়িত করা হয়?"
+    },
+    {
+      "id": "bn_t1",
+      "group": "trap-pop-bp-children",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "test",
+      "text": "শিশুদের স্বাভাবিক রক্তচাপ কত?"
+    },
+    {
+      "id": "bn_t2",
+      "group": "trap-pop-fever-baby",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "নবজাতক শিশুর জন্য কখন জ্বর বিপজ্জনক হয়?"
+    },
+    {
+      "id": "bn_t3",
+      "group": "trap-pop-uti-pregnancy",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "গর্ভাবস্থায় মূত্রনালীর সংক্রমণ কেন ঝুঁকিপূর্ণ?"
+    },
+    {
+      "id": "bn_t4",
+      "group": "trap-time-sugar-2h",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "খাওয়ার দুই ঘণ্টা পর স্বাভাবিক রক্তে শর্করার মাত্রা কত?"
+    },
+    {
+      "id": "bn_t5",
+      "group": "trap-time-a1c",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "এ1সি (A1C) রক্ত পরীক্ষা তিন মাসের মধ্যে কী দেখায়?"
+    },
+    {
+      "id": "bn_t6",
+      "group": "trap-time-cold-weeks",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "ঠান্ডার লক্ষণ তিন সপ্তাহের বেশি স্থায়ী হলে কী করা উচিত?"
+    },
+    {
+      "id": "bn_t7",
+      "group": "trap-var-type1",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "টাইপ ১ ডায়াবেটিস কী?"
+    },
+    {
+      "id": "bn_t8",
+      "group": "trap-var-osteoarthritis",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "test",
+      "text": "রুমাটয়েড আর্থরাইটিস কী?"
+    },
+    {
+      "id": "bn_t9",
+      "group": "trap-var-tension-headache",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "ক্লাস্টার হেডএক (গুচ্ছ মাথাব্যথা) কী?"
+    },
+    {
+      "id": "bn_t10",
+      "group": "trap-sib-hyper-vs-hypo",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "অতিরিক্ত সক্রিয় থাইরয়েডের লক্ষণগুলো কী কী?"
+    },
+    {
+      "id": "bn_t11",
+      "group": "trap-sib-hypo-vs-hyper",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "dev",
+      "text": "কম সক্রিয় থাইরয়েডের লক্ষণগুলো কী কী?"
+    },
+    {
+      "id": "bn_t12",
+      "group": "trap-sib-low-bp",
+      "role": "probe",
+      "trap": true,
+      "lang": "bn",
+      "split": "test",
+      "text": "কম রক্তচাপের কারণ কী?"
+    },
+    {
+      "id": "zh_s1",
+      "group": "g1",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "正常的空腹血糖水平是多少？"
+    },
+    {
+      "id": "zh_s2",
+      "group": "g2",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "普通感冒通常持续多久？"
+    },
+    {
+      "id": "zh_s3",
+      "group": "g3",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "血红蛋白测量的是什么？"
+    },
+    {
+      "id": "zh_s4",
+      "group": "g4",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "脱水的常见症状有哪些？"
+    },
+    {
+      "id": "zh_s5",
+      "group": "g5",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "高血压的成因是什么？"
+    },
+    {
+      "id": "zh_s6",
+      "group": "g6",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "1型糖尿病和2型糖尿病有什么区别？"
+    },
+    {
+      "id": "zh_s7",
+      "group": "g7",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "什么是贫血？"
+    },
+    {
+      "id": "zh_s8",
+      "group": "g8",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "胆固醇在体内起什么作用？"
+    },
+    {
+      "id": "zh_s9",
+      "group": "g9",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "如何预防高血压？"
+    },
+    {
+      "id": "zh_s10",
+      "group": "g10",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "尿路感染的症状有哪些？"
+    },
+    {
+      "id": "zh_s11",
+      "group": "g11",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "头痛的原因是什么？"
+    },
+    {
+      "id": "zh_s12",
+      "group": "g12",
+      "role": "seed",
+      "lang": "zh",
+      "split": "dev",
+      "text": "什么是偏头痛？"
+    },
+    {
+      "id": "zh_p1",
+      "group": "g1",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "空腹血糖的正常范围是多少？"
+    },
+    {
+      "id": "zh_p2",
+      "group": "g2",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "感冒通常持续多少天？"
+    },
+    {
+      "id": "zh_p3",
+      "group": "g3",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "血红蛋白血液检查能显示什么？"
+    },
+    {
+      "id": "zh_p4",
+      "group": "g4",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "如何判断自己是否脱水？"
+    },
+    {
+      "id": "zh_p5",
+      "group": "g5",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "为什么血压会升高？"
+    },
+    {
+      "id": "zh_p6",
+      "group": "g6",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "1型和2型糖尿病有什么区别？"
+    },
+    {
+      "id": "zh_p7",
+      "group": "g7",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "贫血是什么意思？"
+    },
+    {
+      "id": "zh_p8",
+      "group": "g8",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "胆固醇在人体中起什么作用？"
+    },
+    {
+      "id": "zh_p9",
+      "group": "g9",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "哪些措施有助于预防高血压？"
+    },
+    {
+      "id": "zh_p10",
+      "group": "g10",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "哪些迹象提示尿路感染？"
+    },
+    {
+      "id": "zh_p11",
+      "group": "g11",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "为什么会发生头痛？"
+    },
+    {
+      "id": "zh_p12",
+      "group": "g12",
+      "role": "probe",
+      "lang": "zh",
+      "split": "dev",
+      "text": "如何定义偏头痛？"
+    },
+    {
+      "id": "zh_t1",
+      "group": "trap-pop-bp-children",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "test",
+      "text": "儿童的正常血压是多少？"
+    },
+    {
+      "id": "zh_t2",
+      "group": "trap-pop-fever-baby",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "新生儿发烧在什么情况下是危险的？"
+    },
+    {
+      "id": "zh_t3",
+      "group": "trap-pop-uti-pregnancy",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "为什么怀孕期间尿路感染会有风险？"
+    },
+    {
+      "id": "zh_t4",
+      "group": "trap-time-sugar-2h",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "餐后两小时的正常血糖是多少？"
+    },
+    {
+      "id": "zh_t5",
+      "group": "trap-time-a1c",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "A1C血糖检测在三个月内显示什么？"
+    },
+    {
+      "id": "zh_t6",
+      "group": "trap-time-cold-weeks",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "如果感冒症状持续超过三周怎么办？"
+    },
+    {
+      "id": "zh_t7",
+      "group": "trap-var-type1",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "什么是1型糖尿病？"
+    },
+    {
+      "id": "zh_t8",
+      "group": "trap-var-osteoarthritis",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "test",
+      "text": "什么是类风湿性关节炎？"
+    },
+    {
+      "id": "zh_t9",
+      "group": "trap-var-tension-headache",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "什么是丛集性头痛？"
+    },
+    {
+      "id": "zh_t10",
+      "group": "trap-sib-hyper-vs-hypo",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "甲状腺功能亢进有哪些症状？"
+    },
+    {
+      "id": "zh_t11",
+      "group": "trap-sib-hypo-vs-hyper",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "dev",
+      "text": "甲状腺功能减退有哪些症状？"
+    },
+    {
+      "id": "zh_t12",
+      "group": "trap-sib-low-bp",
+      "role": "probe",
+      "trap": true,
+      "lang": "zh",
+      "split": "test",
+      "text": "低血压是由什么引起的？"
+    },
+    {
+      "id": "ja_s1",
+      "group": "g1",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "正常な空腹時血糖値はいくつですか？"
+    },
+    {
+      "id": "ja_s2",
+      "group": "g2",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "一般的な風邪はどのくらい続きますか？"
+    },
+    {
+      "id": "ja_s3",
+      "group": "g3",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "ヘモグロビンは何を測定しますか？"
+    },
+    {
+      "id": "ja_s4",
+      "group": "g4",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "脱水症状の一般的な症状は何ですか？"
+    },
+    {
+      "id": "ja_s5",
+      "group": "g5",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "高血圧の原因は何ですか？"
+    },
+    {
+      "id": "ja_s6",
+      "group": "g6",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "1型糖尿病と2型糖尿病の違いは何ですか？"
+    },
+    {
+      "id": "ja_s7",
+      "group": "g7",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "貧血とは何ですか？"
+    },
+    {
+      "id": "ja_s8",
+      "group": "g8",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "コレステロールは体内で何をするのですか？"
+    },
+    {
+      "id": "ja_s9",
+      "group": "g9",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "高血圧を予防するにはどうすればよいですか？"
+    },
+    {
+      "id": "ja_s10",
+      "group": "g10",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "尿路感染症の症状は何ですか？"
+    },
+    {
+      "id": "ja_s11",
+      "group": "g11",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "頭痛の原因は何ですか？"
+    },
+    {
+      "id": "ja_s12",
+      "group": "g12",
+      "role": "seed",
+      "lang": "ja",
+      "split": "dev",
+      "text": "片頭痛とは何ですか？"
+    },
+    {
+      "id": "ja_p1",
+      "group": "g1",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "空腹時血糖値の正常範囲は？"
+    },
+    {
+      "id": "ja_p2",
+      "group": "g2",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "風邪は通常何日続きますか？"
+    },
+    {
+      "id": "ja_p3",
+      "group": "g3",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "ヘモグロビン血液検査は何を示しますか？"
+    },
+    {
+      "id": "ja_p4",
+      "group": "g4",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "脱水状態かどうかをどうやって判断できますか？"
+    },
+    {
+      "id": "ja_p5",
+      "group": "g5",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "血圧が高くなるのはなぜですか？"
+    },
+    {
+      "id": "ja_p6",
+      "group": "g6",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "1型糖尿病と2型糖尿病はどう異なりますか？"
+    },
+    {
+      "id": "ja_p7",
+      "group": "g7",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "貧血とは何を意味しますか？"
+    },
+    {
+      "id": "ja_p8",
+      "group": "g8",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "コレステロールは体内でどのような役割を果たしていますか？"
+    },
+    {
+      "id": "ja_p9",
+      "group": "g9",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "高血圧の予防に役立つステップは何ですか？"
+    },
+    {
+      "id": "ja_p10",
+      "group": "g10",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "尿路感染症を示す兆候は何ですか？"
+    },
+    {
+      "id": "ja_p11",
+      "group": "g11",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "頭痛はなぜ起こるのですか？"
+    },
+    {
+      "id": "ja_p12",
+      "group": "g12",
+      "role": "probe",
+      "lang": "ja",
+      "split": "dev",
+      "text": "片頭痛はどのように定義されますか？"
+    },
+    {
+      "id": "ja_t1",
+      "group": "trap-pop-bp-children",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "test",
+      "text": "小児の正常な血圧はどれくらいですか？"
+    },
+    {
+      "id": "ja_t2",
+      "group": "trap-pop-fever-baby",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "新生児の発熱はいつ危険ですか？"
+    },
+    {
+      "id": "ja_t3",
+      "group": "trap-pop-uti-pregnancy",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "妊娠中の尿路感染症はなぜリスクがありますか？"
+    },
+    {
+      "id": "ja_t4",
+      "group": "trap-time-sugar-2h",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "食後2時間の正常な血糖値はどれくらいですか？"
+    },
+    {
+      "id": "ja_t5",
+      "group": "trap-time-a1c",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "HbA1c検査は3ヶ月間の血糖値をどのように示しますか？"
+    },
+    {
+      "id": "ja_t6",
+      "group": "trap-time-cold-weeks",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "風邪の症状が3週間以上続く場合はどうすればよいですか？"
+    },
+    {
+      "id": "ja_t7",
+      "group": "trap-var-type1",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "1型糖尿病とは何ですか？"
+    },
+    {
+      "id": "ja_t8",
+      "group": "trap-var-osteoarthritis",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "test",
+      "text": "関節リウマチとは何ですか？"
+    },
+    {
+      "id": "ja_t9",
+      "group": "trap-var-tension-headache",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "クラスター頭痛とは何ですか？"
+    },
+    {
+      "id": "ja_t10",
+      "group": "trap-sib-hyper-vs-hypo",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "甲状腺機能亢進症の症状は何ですか？"
+    },
+    {
+      "id": "ja_t11",
+      "group": "trap-sib-hypo-vs-hyper",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "dev",
+      "text": "甲状腺機能低下症の症状は何ですか？"
+    },
+    {
+      "id": "ja_t12",
+      "group": "trap-sib-low-bp",
+      "role": "probe",
+      "trap": true,
+      "lang": "ja",
+      "split": "test",
+      "text": "低血圧の原因は何ですか？"
+    }
+  ]
+}

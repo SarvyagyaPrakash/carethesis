@@ -1,0 +1,1206 @@
+{
+  "fixture": true,
+  "machineTranslated": true,
+  "pairs": [
+    {
+      "id": "hi_e1",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "सामान्य उपवास रक्त शर्करा स्तर क्या होता है?",
+      "text_a": "अधिकांश वयस्कों के लिए, सामान्य उपवास रक्त शर्करा 100 mg/dL (5.6 mmol/L) से कम होती है।",
+      "text_b": "बहुत से वयस्कों के लिए, भूखे पेट ग्लूकोज का स्तर 100 mg/dL (5.6 mmol/L) से कम होना सामान्य माना जाता है।"
+    },
+    {
+      "id": "hi_e2",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "साधारण सर्दी कितने समय तक रहती है?",
+      "text_a": "अधिकांश सामान्य सर्दी-जुकाम आराम और तरल पदार्थों से 7 से 10 दिनों के भीतर ठीक हो जाती है।",
+      "text_b": "सर्दी आमतौर पर लगभग एक से दस दिनों में ठीक हो जाती है।"
+    },
+    {
+      "id": "hi_e3",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "हीमोग्लोबिन क्या मापता है?",
+      "text_a": "हीमोग्लोबिन लाल रक्त कोशिकाओं में पाया जाने वाला एक प्रोटीन है जो फेफड़ों से ऊतकों तक ऑक्सीजन ले जाता है।",
+      "text_b": "यह आपके लाल रक्त कोशिकाओं के अंदर मौजूद ऑक्सीजन वहन करने वाले प्रोटीन को मापता है।"
+    },
+    {
+      "id": "hi_e4",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "पानी की कमी के सामान्य लक्षण क्या हैं?",
+      "text_a": "पानी की कमी के सामान्य लक्षणों में प्यास, सूखा मुंह, गहरे रंग का पेशाब और थकान या चक्कर आना शामिल हैं।",
+      "text_b": "जो लोग पानी की कमी (dehydrated) से पीड़ित होते हैं, वे अक्सर सूखी मुँह, तीव्र प्यास, चक्कर आना, थकान और गहरे रंग के पेशाब को महसूस करते हैं।"
+    },
+    {
+      "id": "hi_e5",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "रक्तगत क्या है?",
+      "text_a": "एनीमिया तब होता है जब आपके शरीर में ऑक्सीजन ले जाने के लिए पर्याप्त स्वस्थ लाल रक्त कोशिकाएं या हीमोग्लोबिन न हों।",
+      "text_b": "यह एक स्थिति है जिसमें लाल रक्त कोशिकाओं या हीमोग्लोबिन का स्तर इतना कम हो जाता है कि पर्याप्त ऑक्सीजन की आपूर्ति नहीं हो पाती।"
+    },
+    {
+      "id": "hi_e6",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "जीआरडी (GERD) क्या है?",
+      "text_a": "GERD तब होता है जब पेट का अम्ल बार-बार अन्ननलिका में वापस बहता है और उसकी परत को जलाता है।",
+      "text_b": "गैस्ट्रोइसोफेजल रिफ्लक्स रोग एक दीर्घकालिक स्थिति है जिसमें पेट का अम्ल भोजन नली में वापस चढ़ जाता है।"
+    },
+    {
+      "id": "hi_e7",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "आस्थमा क्या है?",
+      "text_a": "एस्थमा एक दीर्घकालिक फेफड़ों की स्थिति है जिसमें श्वसन मार्ग संकुचित और सूज जाते हैं, जिससे सांस लेना कठिन हो जाता है।",
+      "text_b": "एस्थमा में, श्वसन मार्ग सूज जाते हैं और संकुचित हो जाते हैं, जिससे सीटी आना और साँस लेने में तकलीफ हो सकती है।"
+    },
+    {
+      "id": "hi_e8",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "किडनी के पथरी का कारण क्या होता है?",
+      "text_a": "किडनी स्टोन तब बनते हैं जब पेशाब में मौजूद खनिज और नमक केंद्रित होकर एक-दूसरे से चिपककर कठोर क्रिस्टल बना लेते हैं।",
+      "text_b": "जब पेशाब में घुले हुए खनिज जमा होकर ठोस पत्थरों के रूप में क्रिस्टलीकृत हो जाते हैं, तब वे विकसित होते हैं।"
+    },
+    {
+      "id": "hi_e9",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "विटामिन D किसके लिए उपयोग किया जाता है?",
+      "text_a": "विटामिन D शरीर को कैल्शियम को अवशोषित करने में मदद करता है और स्वस्थ हड्डियों, मांसपेशियों और नसों का समर्थन करता है।",
+      "text_b": "शरीर को कैल्शियम को अवशोषित करने और हड्डियों को मजबूत रखने के लिए विटामिन D की आवश्यकता होती है।"
+    },
+    {
+      "id": "hi_e10",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "हड्डियों की कमजोरी (ऑस्टियोपोरोसिस) क्या है?",
+      "text_a": "ऑस्टियोपोरोसिस एक हड्डी रोग है जिससे हड्डियां पतली, कमजोर और टूटने की संभावना अधिक हो जाती है।",
+      "text_b": "इससे हड्डियों की घनत्व कम हो जाती है और वे नाजुक हो जाती हैं, जिससे फ्रैक्चर का जोखिम बढ़ जाता है।"
+    },
+    {
+      "id": "hi_e11",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "मूत्र नलिका संक्रमण के लक्षण क्या हैं?",
+      "text_a": "यूटीआई (मूत्र मार्ग संक्रमण) में अक्सर पेशाब करते समय जलन, बार-बार पेशाब की इच्छा और धुंधला या तेज गंध वाला पेशाब होता है।",
+      "text_b": "टाइपिकल UTI के लक्षणों में दर्दनाक या जलन वाली पेशाब, बार-बार पेशाब की इच्छा और धुंधली पेशाब शामिल हैं।"
+    },
+    {
+      "id": "hi_e12",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "उच्च रक्तचाप को कैसे रोका जा सकता है?",
+      "text_a": "नमक कम खाना, सक्रिय रहना, स्वस्थ वजन बनाए रखना और तंबाकू से बचना जैसे स्वस्थ आदतें उच्च रक्तचाप को रोकने में मदद करती हैं।",
+      "text_b": "नियमित व्यायाम, सोडियम की मात्रा सीमित करना, स्वस्थ वजन बनाए रखना और धूम्रपान न करना उच्च रक्तचाप का जोखिम कम करता है।"
+    },
+    {
+      "id": "hi_e26",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "सामान्य रक्त शर्करा स्तर क्या होता है?",
+      "text_a": "अधिकांश वयस्कों के लिए सामान्य उपवास रक्त शर्करा 100 mg/dL (5.6 mmol/L) से कम होती है।",
+      "text_b": "खाने के दो घंटे बाद सामान्य ब्लड शुगर 140 mg/dL (7.8 mmol/L) से कम होती है।"
+    },
+    {
+      "id": "hi_e27",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "कितना तापमान बुखार माना जाता है?",
+      "text_a": "वयस्कों में, 38°C (100.4°F) की हल्की बुखार को अक्सर आराम और तरल पदार्थों के साथ घर पर ही देखभाल की जा सकती है।",
+      "text_b": "3 महीने से कम उम्र के शिशुओं में, 38°C (100.4°F) या उससे अधिक तापमान की स्थिति में तुरंत चिकित्सा सहायता की आवश्यकता होती है।"
+    },
+    {
+      "id": "hi_e28",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "मधुमेह क्या है?",
+      "text_a": "टाइप 1 मधुमेह में, प्रतिरक्षा तंत्र इंसुलिन बनाने वाले अग्न्याशय के कोशिकाओं को नष्ट कर देता है।",
+      "text_b": "टाइप 2 डायबिटीज में, शरीर इंसुलिन के प्रति प्रतिरोधी हो जाता है या इसे अच्छी तरह से उपयोग नहीं करता है।"
+    },
+    {
+      "id": "hi_e29",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "थायरॉइड विकार क्या है?",
+      "text_a": "हाइपोथायरोइडिज्म तब होता है जब थायरॉइड बहुत कम हार्मोन बनाता है, जिससे मेटाबॉलिज्म धीमा हो जाता है और थकान होती है।",
+      "text_b": "हाइपरथायरोइडिज्म तब होता है जब थायरॉइड ग्रंथि बहुत अधिक हार्मोन बनाती है, जिससे हृदय गति तेज हो जाती है और वजन कम हो जाता है।"
+    },
+    {
+      "id": "hi_e30",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "सामान्य रक्तचाप क्या होता है?",
+      "text_a": "अधिकांश वयस्कों के लिए, सामान्य रक्तचाप 120/80 mm Hg से कम होता है।",
+      "text_b": "बच्चों में सामान्य रक्तचाप बच्चे की उम्र, लिंग और ऊँचाई पर निर्भर करता है।"
+    },
+    {
+      "id": "hi_e31",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "कोलेस्ट्रॉल क्या करता है?",
+      "text_a": "LDL को अक्सर 'खराब' कोलेस्ट्रॉल कहा जाता है क्योंकि इसके उच्च स्तर धमनियों की दीवारों में जमा हो सकते हैं।",
+      "text_b": "HDL को अक्सर 'अच्छा' कोलेस्ट्रॉल कहा जाता है क्योंकि यह रक्तप्रवाह से कोलेस्ट्रॉल के अन्य रूपों को हटाने में मदद करता है।"
+    },
+    {
+      "id": "hi_e32",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "सर्दी कितने समय तक रहती है?",
+      "text_a": "अधिकांश सामान्य सर्दी 7 से 10 दिनों के भीतर ठीक हो जाती है।",
+      "text_b": "3 सप्ताह से अधिक समय तक रहने वाले लक्षण साइनस संक्रमण या किसी अन्य समस्या की ओर संकेत कर सकते हैं और इनकी जाँच करानी चाहिए।"
+    },
+    {
+      "id": "hi_e33",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "सिरदर्द का क्या अर्थ है?",
+      "text_a": "अधिकांश तनाव से होने वाले सिरदर्द हल्के से मध्यम होते हैं और आराम और पर्याप्त पानी पीने से बेहतर हो जाते हैं।",
+      "text_b": "गर्दन में सख्ती या भ्रम के साथ अचानक, तीव्र 'थंडरक्लैप' सिरदर्द एक चिकित्सा आपातकाल है।"
+    },
+    {
+      "id": "hi_e34",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "पानी की कमी (डीहाइड्रेशन) क्या है?",
+      "text_a": "हल्की पानी की कमी को आमतौर पर घर पर पानी या मौखिक पुनर्जलन समाधान (oral rehydration solution) पीकर संभाला जा सकता है।",
+      "text_b": "भ्रम, बेहोशी या पेशाब न आने के साथ गंभीर निर्जलीकरण के लिए तत्काल चिकित्सा देखभाल की आवश्यकता होती है।"
+    },
+    {
+      "id": "hi_e35",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "रक्त परीक्षण क्या दिखाता है?",
+      "text_a": "हीमोग्लोबिन परीक्षण लाल रक्त कोशिकाओं में ऑक्सीजन ले जाने वाले प्रोटीन की जांच करता है।",
+      "text_b": "ए1सी (A1C) परीक्षण पिछले 2 से 3 महीनों के औसत रक्त शर्करा स्तर को मापता है।"
+    },
+    {
+      "id": "hi_e36",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "रक्तचाप शरीर पर कैसे प्रभाव डालता है?",
+      "text_a": "कम सोडियम खाने से उच्च रक्तचाप कम करने में मदद मिलती है।",
+      "text_b": "बहुत अधिक सोडियम खाने से कई लोगों में रक्तचाप बढ़ सकता है।"
+    },
+    {
+      "id": "hi_e37",
+      "split": "dev",
+      "lang": "hi",
+      "kind": "trap",
+      "expected": "different",
+      "question": "मूत्र नलिका संक्रमण (यूटीआई) क्या है?",
+      "text_a": "गर्भवती न होने वाले वयस्कों में असंजुक्त मूत्र मार्ग संक्रमण (UTI) आमतौर पर पेशाब करते समय जलन और बार-बार पेशाब आने का कारण बनते हैं।",
+      "text_b": "गर्भावस्था के दौरान यूरिनरी ट्रैक्ट इंफेक्शन (UTI) किडनी संक्रमण का उच्च जोखिम रखता है और त्वरित मूल्यांकन की आवश्यकता होती है।"
+    },
+    {
+      "id": "es_e1",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Cuál es el nivel normal de glucosa en sangre en ayunas?",
+      "text_a": "Para la mayoría de los adultos, un azúcar en sangre en ayunas normal es inferior a 100 mg/dL (5.6 mmol/L).",
+      "text_b": "Una glucosa en ayunas inferior a 100 mg/dL (5,6 mmol/L) se considera normal para la mayoría de los adultos."
+    },
+    {
+      "id": "es_e2",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Cuánto dura un resfriado común?",
+      "text_a": "La mayoría de los resfriados comunes desaparecen en 7 a 10 días con descanso y líquidos.",
+      "text_b": "Un resfriado suele mejorar en aproximadamente una semana a diez días."
+    },
+    {
+      "id": "es_e3",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Qué mide la hemoglobina?",
+      "text_a": "La hemoglobina es una proteína en los glóbulos rojos que transporta el oxígeno desde los pulmones hasta los tejidos.",
+      "text_b": "Mide la proteína transportadora de oxígeno dentro de sus glóbulos rojos."
+    },
+    {
+      "id": "es_e4",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Cuáles son los síntomas comunes de la deshidratación?",
+      "text_a": "Los signos comunes de deshidratación incluyen sed, boca seca, orina oscura y sensación de cansancio o mareo.",
+      "text_b": "Las personas deshidratadas suelen notar boca seca, sed intensa, mareos, fatiga y orina más oscura."
+    },
+    {
+      "id": "es_e5",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Qué es la anemia?",
+      "text_a": "La anemia ocurre cuando el cuerpo no tiene suficientes glóbulos rojos sanos o hemoglobina para transportar el oxígeno.",
+      "text_b": "Es una condición en la que los niveles de glóbulos rojos o hemoglobina son demasiado bajos para entregar suficiente oxígeno."
+    },
+    {
+      "id": "es_e6",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Qué es la ERGE?",
+      "text_a": "La ERGE ocurre cuando el ácido estomacal fluye repetidamente hacia atrás en el esófago e irrita su revestimiento.",
+      "text_b": "La enfermedad por reflujo gastroesofágico es una condición a largo plazo en la que el ácido estomacal regresa al esófago."
+    },
+    {
+      "id": "es_e7",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Qué es el asma?",
+      "text_a": "El asma es una afección pulmonar crónica que estrecha e inflama las vías respiratorias, dificultando la respiración.",
+      "text_b": "En el asma, las vías respiratorias se inflaman y estrechan, lo que puede causar sibilancias y dificultad para respirar."
+    },
+    {
+      "id": "es_e8",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Qué causa los cálculos renales?",
+      "text_a": "Los cálculos renales se forman cuando los minerales y las sales en la orina se concentran y se unen para formar cristales duros.",
+      "text_b": "Se desarrollan cuando los minerales disueltos se acumulan en la orina y cristalizan en piedras sólidas."
+    },
+    {
+      "id": "es_e9",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Para qué se utiliza la vitamina D?",
+      "text_a": "La vitamina D ayuda al cuerpo a absorber el calcio y apoya la salud de los huesos, los músculos y los nervios.",
+      "text_b": "El cuerpo necesita la vitamina D para absorber el calcio y mantener los huesos fuertes."
+    },
+    {
+      "id": "es_e10",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Qué es la osteoporosis?",
+      "text_a": "La osteoporosis es una enfermedad ósea que hace que los huesos se vuelvan delgados, débiles y más propensos a fracturarse.",
+      "text_b": "Hace que los huesos pierdan densidad y se vuelvan frágiles, aumentando el riesgo de fracturas."
+    },
+    {
+      "id": "es_e11",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Cuáles son los síntomas de una infección del tracto urinario?",
+      "text_a": "Una ITU a menudo causa ardor al orinar, ganas frecuentes de orinar y orina turbia o de olor fuerte.",
+      "text_b": "Los síntomas típicos de una ITU incluyen micción dolorosa o con ardor, necesidad de orinar con frecuencia y orina turbia."
+    },
+    {
+      "id": "es_e12",
+      "split": "dev",
+      "lang": "es",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "¿Cómo se puede prevenir la presión arterial alta?",
+      "text_a": "Hábitos saludables, como comer menos sal, mantenerse activo, mantener un peso saludable y evitar el tabaco, ayudan a prevenir la presión arterial alta.",
+      "text_b": "El ejercicio regular, la limitación del sodio, el mantenimiento de un peso saludable y no fumar reducen el riesgo de hipertensión."
+    },
+    {
+      "id": "es_e26",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Cuál es un nivel normal de azúcar en la sangre?",
+      "text_a": "Un azúcar en sangre en ayunas normal para la mayoría de los adultos es inferior a 100 mg/dL (5.6 mmol/L).",
+      "text_b": "Un nivel normal de azúcar en sangre dos horas después de comer es inferior a 140 mg/dL (7.8 mmol/L)."
+    },
+    {
+      "id": "es_e27",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué temperatura se considera fiebre?",
+      "text_a": "En adultos, una fiebre leve de 38°C (100.4°F) a menudo puede vigilarse en casa con descanso y líquidos.",
+      "text_b": "En bebés menores de 3 meses, una temperatura de 38°C (100.4°F) o superior requiere atención médica urgente."
+    },
+    {
+      "id": "es_e28",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué es la diabetes?",
+      "text_a": "En la diabetes tipo 1, el sistema inmunitario destruye las células del páncreas que producen insulina.",
+      "text_b": "En la diabetes tipo 2, el cuerpo se vuelve resistente a la insulina o no la utiliza bien."
+    },
+    {
+      "id": "es_e29",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué es un trastorno de la tiroides?",
+      "text_a": "El hipotiroidismo ocurre cuando la tiroides produce poca hormona, lo que ralentiza el metabolismo y causa fatiga.",
+      "text_b": "El hipertiroidismo ocurre cuando la tiroides produce demasiada hormona, acelerando la frecuencia cardíaca y causando pérdida de peso."
+    },
+    {
+      "id": "es_e30",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Cuál es la presión arterial normal?",
+      "text_a": "Para la mayoría de los adultos, la presión arterial normal es inferior a 120/80 mm Hg.",
+      "text_b": "En los niños, la presión arterial normal depende de la edad, el sexo y la estatura del niño."
+    },
+    {
+      "id": "es_e31",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué hace el colesterol?",
+      "text_a": "El LDL a menudo se llama colesterol 'malo' porque los niveles altos pueden acumularse en las paredes de las arterias.",
+      "text_b": "El HDL a menudo se llama colesterol 'bueno' porque ayuda a eliminar otras formas de colesterol del torrente sanguíneo."
+    },
+    {
+      "id": "es_e32",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Cuánto dura un resfriado?",
+      "text_a": "La mayoría de los resfriados comunes mejoran en un plazo de 7 a 10 días.",
+      "text_b": "Los síntomas que duran más de 3 semanas pueden indicar una infección de los senos paranasales u otro problema y deben ser evaluados."
+    },
+    {
+      "id": "es_e33",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué significa un dolor de cabeza?",
+      "text_a": "La mayoría de los dolores de cabeza por tensión son leves a moderados y mejoran con el descanso y la hidratación.",
+      "text_b": "Un dolor de cabeza súbito y severo tipo 'trueno' con rigidez en el cuello o confusión es una emergencia médica."
+    },
+    {
+      "id": "es_e34",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué es la deshidratación?",
+      "text_a": "La deshidratación leve generalmente se puede manejar en casa bebiendo agua o solución de rehidratación oral a sorbos.",
+      "text_b": "La deshidratación severa con confusión, desmayos o ausencia de orina requiere atención médica urgente."
+    },
+    {
+      "id": "es_e35",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué muestra un análisis de sangre?",
+      "text_a": "Una prueba de hemoglobina analiza la proteína transportadora de oxígeno en los glóbulos rojos.",
+      "text_b": "Una prueba de A1C mide los niveles promedio de azúcar en la sangre durante los últimos 2 a 3 meses."
+    },
+    {
+      "id": "es_e36",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Cómo afecta la presión arterial al cuerpo?",
+      "text_a": "Comer menos sodio ayuda a reducir la presión arterial alta.",
+      "text_b": "Comer demasiado sodio puede elevar la presión arterial en muchas personas."
+    },
+    {
+      "id": "es_e37",
+      "split": "dev",
+      "lang": "es",
+      "kind": "trap",
+      "expected": "different",
+      "question": "¿Qué es una infección del tracto urinario?",
+      "text_a": "Las infecciones del tracto urinario no complicadas en adultos no embarazados suelen causar ardor al orinar y frecuencia urinaria.",
+      "text_b": "Una ITU durante el embarazo conlleva un mayor riesgo de infección renal y requiere una evaluación inmediata."
+    },
+    {
+      "id": "bn_e1",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "স্বাভাবিক উপবাসী রক্তে শর্করার মাত্রা কত?",
+      "text_a": "বেশিরভাগ প্রাপ্তবয়স্কের জন্য স্বাভাবিক উপবাস রক্তে শর্করার মাত্রা ১০০ মি.গ্রা./ডি.এল. (৫.৬ মিলিমোল/লিটার)-এর কম হয়।",
+      "text_b": "১০০ মি.গ্রা./ডি.এল. (৫.৬ মিলিমোল/লিটার) এর নিচে রক্তে গ্লুকোজের মাত্রা বেশিরভাগ প্রাপ্তবয়স্কদের জন্য স্বাভাবিক বলে গণ্য করা হয়।"
+    },
+    {
+      "id": "bn_e2",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "সাধারণ ঠান্ডা লাগা কত দিন থাকে?",
+      "text_a": "বেশিরভাগ সাধারণ ঠান্ডা লাগা বিশ্রাম এবং পর্যাপ্ত তরল পান করলে ৭ থেকে ১০ দিনের মধ্যে সারিয়ে যায়।",
+      "text_b": "সাধারণত ঠান্ডা লাগলে এক সপ্তাহ থেকে দশ দিনের মধ্যেই সুস্থ হয়ে যাওয়া হয়।"
+    },
+    {
+      "id": "bn_e3",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "হিমোগ্লোবিন কী পরিমাপ করে?",
+      "text_a": "হিমোগ্লোবিন হলো লাল রক্তকণিকার একটি প্রোটিন, যা ফুসফুস থেকে অক্সিজেন শরীরের বিভিন্ন অংশে পরিবহন করে।",
+      "text_b": "এটি আপনার লাল রক্তকণিকার ভেতরের অক্সিজেন বহনকারী প্রোটিন পরিমাপ করে।"
+    },
+    {
+      "id": "bn_e4",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "পানিশূন্যতার সাধারণ লক্ষণগুলো কী কী?",
+      "text_a": "শরীরে পানির অভাবের সাধারণ লক্ষণগুলোর মধ্যে রয়েছে তৃষ্ণা, মুখ শুকিয়ে যাওয়া, গাঢ় রঙের মূত্র এবং ক্লান্ত বা ঝিমুনি অনুভব করা।",
+      "text_b": "যাদের শরীরে পানির অভাব থাকে, তারা সাধারণত মুখ শুকিয়ে যাওয়া, তীব্র পিপাসা, মাথা ঘোরা, ক্লান্তি এবং গাঢ় রঙের মূত্রের লক্ষণ অনুভব করেন।"
+    },
+    {
+      "id": "bn_e5",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "রক্তস্বল্পতা কী?",
+      "text_a": "রক্তস্বল্পতা তখন হয় যখন শরীরে অক্সিজেন পরিবহনের জন্য পর্যাপ্ত স্বাস্থ্যকর লাল রক্তকণিকা বা হিমোগ্লোবিন থাকে না।",
+      "text_b": "এটি এমন একটি অবস্থা যেখানে লাল রক্তকণিকা বা হিমোগ্লোবিনের মাত্রা এতটাইম কম থাকে যে পর্যাপ্ত অক্সিজেন সরবরাহ করা সম্ভব হয় না।"
+    },
+    {
+      "id": "bn_e6",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "জিআরডি (GERD) কী?",
+      "text_a": "জিআরইডি (GERD) তখন হয় যখন পাকস্থলীর অ্যাসিড বারবার খাদ্যনালীতে উঠে আসে এবং এর আবরণীকে জ্বালাতন করে।",
+      "text_b": "গ্যাস্ট্রোইসোফেজাল রিফ্লাক্স রোগ (জিইআরডি) একটি দীর্ঘমেয়াদি অবস্থা, যেখানে পাকস্থলীর অ্যাসিড খাদ্যনালীতে উঠে আসে।"
+    },
+    {
+      "id": "bn_e7",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "অস্ঠমা কী?",
+      "text_a": "অস্টমা হলো একটি দীর্ঘমেয়াদি ফুসফুসের রোগ, যা শ্বাসনালী সংকুচিত ও ফোলা করে দেয়, ফলে শ্বাস নেওয়া কঠিন হয়ে পড়ে।",
+      "text_b": "অস্থমা রোগে শ্বাসনালী প্রদাহগ্রস্ত ও সংকীর্ণ হয়ে যায়, যার ফলে হাঁপানি এবং শ্বাসকষ্ট হতে পারে।"
+    },
+    {
+      "id": "bn_e8",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "কিডনির পাথর কী কারণে হয়?",
+      "text_a": "কিডনির পাথর তখন তৈরি হয় যখন মূত্রে থাকা খনিজ ও লবণ ঘন হয়ে কঠিন স্ফটিকের আকারে একত্রিত হয়।",
+      "text_b": "যখন মূত্রে দ্রবীভূত খনিজ পদার্থ জমা হয়ে কঠিন পাথর হিসেবে স্ফটিকীকরণ ঘটে, তখন এগুলো তৈরি হয়।"
+    },
+    {
+      "id": "bn_e9",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "ভিটামিন ডি কী কাজে ব্যবহৃত হয়?",
+      "text_a": "ভিটামিন ডি শরীরে ক্যালসিয়াম শোষণে সাহায্য করে এবং হাড়, পেশি ও স্নায়ু স্বাস্থ্যকর রাখতে সহায়তা করে।",
+      "text_b": "শরীরে ক্যালসিয়াম শোষণ এবং হাড় শক্ত রাখতে ভিটামিন ডি-এর প্রয়োজন।"
+    },
+    {
+      "id": "bn_e10",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "অস্টিওপোরোসিস কী?",
+      "text_a": "অস্টিওপোরোসিস একটি হাড়ের রোগ, যা হাড় পাতলা, দুর্বল এবং ভাঙার ঝুঁকি বাড়িয়ে দেয়।",
+      "text_b": "এটি হাড়ের ঘনত্ব হ্রাস করে এবং হাড়কে ভঙ্গুর করে দেয়, যা ভাঙনের ঝুঁকি বাড়ায়।"
+    },
+    {
+      "id": "bn_e11",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "প্রস্রাবের পথের সংক্রমণের লক্ষণগুলো কী কী?",
+      "text_a": "ইউটিআই (প্রস্রাবের পথের সংক্রমণ) সাধারণত প্রস্রাবের সময় জ্বালাপোড়া, প্রস্রাবের প্রবাহ বৃদ্ধি এবং ঘোলা বা তীব্র গন্ধযুক্ত প্রস্রাবের কারণ হয়।",
+      "text_b": "সাধারণ ইউটিআই (মূত্রনালীর সংক্রমণ) এর লক্ষণগুলোর মধ্যে রয়েছে ব্যথা বা পোড়া অনুভূতি সহ পেশি, ঘন ঘন পেশি করার প্রয়োজন এবং মেঘলা পেশি।"
+    },
+    {
+      "id": "bn_e12",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "উচ্চ রক্তচাপ কীভাবে প্রতিরোধ করা যায়?",
+      "text_a": "কম লবণ খাওয়া, সক্রিয় থাকা, স্বাস্থ্যকর ওজন বজায় রাখা এবং ধূমপান এড়িয়ে চলা জাতীয় স্বাস্থ্যকর অভ্যাস উচ্চ রক্তচাপ প্রতিরোধে সাহায্য করে।",
+      "text_b": "নিয়মিত ব্যায়াম, সোডিয়াম সীমাবদ্ধ করা, স্বাস্থ্যকর ওজন বজায় রাখা এবং ধূমপান না করা উচ্চ রক্তচাপের ঝুঁকি কমায়।"
+    },
+    {
+      "id": "bn_e26",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "স্বাভাবিক রক্তে শর্করার মাত্রা কত?",
+      "text_a": "বেশিরভাগ প্রাপ্তবয়স্কের জন্য স্বাভাবিক উপবাসী রক্তে শর্করার মাত্রা ১০০ মি.গ্রা./ডি.এল. (৫.৬ মিলিমোল/লিটার)-এর নিচে হয়।",
+      "text_b": "খাওয়ার দুই ঘণ্টা পরে স্বাভাবিক রক্তে শর্করার মাত্রা ১৪০ মি.গ্রা./ডি.এল. (৭.৮ মিলিমোল/লিটার)-এর কম হয়।"
+    },
+    {
+      "id": "bn_e27",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "কত ডিগ্রি তাপমাত্রা জ্বর হিসেবে গণ্য হয়?",
+      "text_a": "প্রাপ্তবয়স্কদের ক্ষেত্রে ৩৮° সেলসিয়াস (১০০.৪° ফারেনহাইট) হালকা জ্বর সাধারণত বিশ্রাম এবং পর্যাপ্ত তরল পান করে বাড়িতে পর্যবেক্ষণ করা যায়।",
+      "text_b": "৩ মাসের কম বয়সী শিশুদের ক্ষেত্রে ৩৮°সে (১০০.৪°ফা) বা তার বেশি তাপমাত্রা হলে তাৎক্ষণিক চিকিৎসার প্রয়োজন হয়।"
+    },
+    {
+      "id": "bn_e28",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "ডায়াবেটিস কী?",
+      "text_a": "টাইপ ১ ডায়াবেটিসে রোগ প্রতিরোধ ব্যবস্থা প্যানক্রিয়াসের সেই কোষগুলো ধ্বংস করে দেয় যা ইনসুলিন তৈরি করে।",
+      "text_b": "টাইপ ২ ডায়াবেটিসে শরীর ইনসুলিনের প্রতি প্রতিরোধী হয়ে পড়ে বা ইনসুলিন সঠিকভাবে ব্যবহার করতে পারে না।"
+    },
+    {
+      "id": "bn_e29",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "থাইরয়েড রোগ কী?",
+      "text_a": "হাইপোথাইরয়েডিজম তখন ঘটে যখন থাইরয়েড গ্রন্থি অল্প হরমোন তৈরি করে, ফলে মেটাবলিজম ধীর হয়ে যায় এবং ক্লান্তি দেখা দেয়।",
+      "text_b": "হাইপারথাইরয়েডিজম তখন হয় যখন থাইরয়েড গ্রন্থি অতিরিক্ত হরমোন তৈরি করে, যা হৃদস্পন্দন বাড়িয়ে দেয় এবং ওজন হ্রাসের কারণ হয়।"
+    },
+    {
+      "id": "bn_e30",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "স্বাভাবিক রক্তচাপ কত?",
+      "text_a": "বেশিরভাগ প্রাপ্তবয়স্কদের ক্ষেত্রে স্বাভাবিক রক্তচাপ ১২০/৮০ মিমি পার্চিউর হাইড্রোজেনের (mm Hg) নিচে থাকে।",
+      "text_b": "শিশুদের ক্ষেত্রে স্বাভাবিক রক্তচাপ শিশুর বয়স, লিঙ্গ এবং উচ্চতার ওপর নির্ভর করে।"
+    },
+    {
+      "id": "bn_e31",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "কোলেস্টেরল কী কাজ করে?",
+      "text_a": "LDL-কে প্রায়ই 'খারাপ' কোলেস্টেরল বলা হয়, কারণ এর উচ্চ মাত্রা ধমনীর দেয়ালে জমা হতে পারে।",
+      "text_b": "HDL-কে প্রায়ই 'ভালো' কোলেস্টেরল বলা হয়, কারণ এটি রক্তপ্রবাহ থেকে কোলেস্টেরলের অন্যান্য রূপ সরিয়ে দেয়।"
+    },
+    {
+      "id": "bn_e32",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "সর্দি কত দিন থাকে?",
+      "text_a": "বেশিরভাগ সাধারণ ঠান্ডা লাগা ৭ থেকে ১০ দিনের মধ্যে সেরে যায়।",
+      "text_b": "যে লক্ষণগুলো ৩ সপ্তাহের বেশি স্থায়ী হয়, তা সাইনাস সংক্রমণ বা অন্য কোনো সমস্যার ইঙ্গিত দিতে পারে এবং তা পরীক্ষা করা উচিত।"
+    },
+    {
+      "id": "bn_e33",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "মাথাব্যথা কী নির্দেশ করে?",
+      "text_a": "বেশিরভাগ টেনশন মাথাব্যথা হালকা থেকে মাঝারি হয় এবং বিশ্রাম ও পর্যাপ্ত পানীয় গ্রহণে এটি কমে যায়।",
+      "text_b": "হঠাৎ, তীব্র 'থান্ডারক্ল্যাপ' মাথাব্যথা, শক্ত ঘাড় বা বিভ্রান্তি একটি চিকিৎসাগত জরুরি অবস্থা।"
+    },
+    {
+      "id": "bn_e34",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "পানিশূন্যতা কী?",
+      "text_a": "হালকা পানিশূন্যতা সাধারণত ঘরে বসে পানি বা মৌখিক পুনঃজলযোজন দ্রবণ (oral rehydration solution) খেয়ে নিয়ন্ত্রণ করা যায়।",
+      "text_b": "বিভ্রান্তি, অজ্ঞান হওয়া বা প্রস্রাব না হওয়ার মতো তীব্র পানিশূন্যতা অবস্থায় জরুরি চিকিৎসার প্রয়োজন হয়।"
+    },
+    {
+      "id": "bn_e35",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "রক্ত পরীক্ষায় কী দেখা যায়?",
+      "text_a": "হিমোগ্লোবিন পরীক্ষা লাল রক্তকণিকার অক্সিজেন বহনকারী প্রোটিন পরীক্ষা করে।",
+      "text_b": "একটি A1C পরীক্ষা অতীত ২ থেকে ৩ মাসের গড় রক্তে শর্করার মাত্রা মাপে।"
+    },
+    {
+      "id": "bn_e36",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "রক্তচাপ শরীরকে কীভাবে প্রভাবিত করে?",
+      "text_a": "কম সোডিয়াম খাওয়া উচ্চ রক্তচাপ কমাতে সাহায্য করে।",
+      "text_b": "অতিরিক্ত সোডিয়াম খাওয়া অনেক মানুষের রক্তচাপ বাড়িয়ে দিতে পারে।"
+    },
+    {
+      "id": "bn_e37",
+      "split": "dev",
+      "lang": "bn",
+      "kind": "trap",
+      "expected": "different",
+      "question": "প্রস্রাবের পথের সংক্রমণ কী?",
+      "text_a": "গর্ভবতী নয় এমন প্রাপ্তবয়স্কদের ক্ষেত্রে জটিলতামুক্ত ইউটিআই (UTI) সাধারণত পেশি পোড়া লাগা এবং প্রস্রাবের বারবার প্রয়োজন হওয়ার লক্ষণ দেখায়।",
+      "text_b": "গর্ভাবস্থায় ইউটিআই (প্রস্রাবের পথের সংক্রমণ) কিডনি সংক্রমণের ঝুঁকি বাড়ায় এবং তা দ্রুত মূল্যায়নের প্রয়োজন হয়।"
+    },
+    {
+      "id": "zh_e1",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "正常的空腹血糖水平是多少？",
+      "text_a": "对于大多数成年人来说，正常的空腹血糖低于100 mg/dL（5.6 mmol/L）。",
+      "text_b": "对于大多数成年人来说，空腹血糖低于100 mg/dL（5.6 mmol/L）被认为是正常的。"
+    },
+    {
+      "id": "zh_e2",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "普通感冒通常持续多久？",
+      "text_a": "大多数普通感冒在休息和补充水分后，会在7到10天内痊愈。",
+      "text_b": "感冒通常在约一周到十天内好转。"
+    },
+    {
+      "id": "zh_e3",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "血红蛋白测量的是什么？",
+      "text_a": "血红蛋白是红细胞中的一种蛋白质，负责将氧气从肺部输送到组织。",
+      "text_b": "它测量的是红细胞内携带氧气的蛋白质。"
+    },
+    {
+      "id": "zh_e4",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "脱水的常见症状有哪些？",
+      "text_a": "脱水的常见症状包括口渴、口干、尿液颜色深以及感到疲劳或头晕。",
+      "text_b": "脱水的人通常会注意到口干、强烈口渴、头晕、疲劳和尿液颜色变深。"
+    },
+    {
+      "id": "zh_e5",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "什么是贫血？",
+      "text_a": "贫血是指身体缺乏足够的健康红细胞或血红蛋白来携带氧气。",
+      "text_b": "这是一种红细胞或血红蛋白水平过低，无法输送足够氧气的状况。"
+    },
+    {
+      "id": "zh_e6",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "什么是胃食管反流病（GERD）？",
+      "text_a": "胃食管反流病（GERD）是指胃酸反复反流至食管并刺激其黏膜。",
+      "text_b": "胃食管反流病是一种长期状况，胃酸反流进入食管。"
+    },
+    {
+      "id": "zh_e7",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "什么是哮喘？",
+      "text_a": "哮喘是一种慢性肺部疾病，会导致气道狭窄和肿胀，使呼吸变得困难。",
+      "text_b": "在哮喘中，气道发炎并变窄，这可能导致喘息和呼吸困难。"
+    },
+    {
+      "id": "zh_e8",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "肾结石的成因是什么？",
+      "text_a": "肾结石是尿液中的矿物质和盐类浓度过高并聚集形成坚硬晶体时产生的。",
+      "text_b": "当溶解的矿物质在尿液中积聚并结晶成固体结石时，就会形成结石。"
+    },
+    {
+      "id": "zh_e9",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "维生素 D 有什么用途？",
+      "text_a": "维生素D有助于身体吸收钙，并支持骨骼、肌肉和神经的健康。",
+      "text_b": "人体需要维生素D来吸收钙并维持骨骼强健。"
+    },
+    {
+      "id": "zh_e10",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "什么是骨质疏松症？",
+      "text_a": "骨质疏松症是一种使骨骼变薄、变弱且更容易骨折的骨骼疾病。",
+      "text_b": "它会导致骨密度降低和骨骼变脆，从而增加骨折风险。"
+    },
+    {
+      "id": "zh_e11",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "尿路感染的症状有哪些？",
+      "text_a": "尿路感染通常会导致排尿时灼痛、尿频以及尿液浑浊或气味浓烈。",
+      "text_b": "典型的尿路感染症状包括排尿疼痛或灼烧感、尿频以及尿液浑浊。"
+    },
+    {
+      "id": "zh_e12",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "如何预防高血压？",
+      "text_a": "少盐饮食、保持活跃、维持健康体重和避免吸烟等健康习惯有助于预防高血压。",
+      "text_b": "规律运动、限制钠摄入、保持健康体重和不吸烟可以降低高血压的风险。"
+    },
+    {
+      "id": "zh_e26",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "正常的血糖水平是多少？",
+      "text_a": "大多数成年人的正常空腹血糖低于100 mg/dL (5.6 mmol/L)。",
+      "text_b": "餐后两小时的正常血糖低于140 mg/dL（7.8 mmol/L）。"
+    },
+    {
+      "id": "zh_e27",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "多少度算发烧？",
+      "text_a": "在成年人中，38°C (100.4°F) 的轻度发热通常可以在家通过休息和补充水分进行观察。",
+      "text_b": "对于3个月以下的婴儿，体温达到38°C（100.4°F）或更高需要紧急医疗护理。"
+    },
+    {
+      "id": "zh_e28",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "什么是糖尿病？",
+      "text_a": "在1型糖尿病中，免疫系统会破坏产生胰岛素的胰腺细胞。",
+      "text_b": "在2型糖尿病中，身体对胰岛素产生抵抗或无法有效利用胰岛素。"
+    },
+    {
+      "id": "zh_e29",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "什么是甲状腺疾病？",
+      "text_a": "甲状腺功能减退症发生在甲状腺产生的激素过少时，这会减慢新陈代谢并导致疲劳。",
+      "text_b": "甲状腺功能亢进发生在甲状腺产生过多激素时，会导致心率加快和体重减轻。"
+    },
+    {
+      "id": "zh_e30",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "什么是正常血压？",
+      "text_a": "对于大多数成年人来说，正常血压低于120/80毫米汞柱。",
+      "text_b": "对于儿童而言，正常血压取决于孩子的年龄、性别和身高。"
+    },
+    {
+      "id": "zh_e31",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "胆固醇有什么作用？",
+      "text_a": "低密度脂蛋白（LDL）常被称为“坏”胆固醇，因为高水平会在动脉壁内积聚。",
+      "text_b": "HDL常被称为“好”胆固醇，因为它有助于清除血液中的其他形式胆固醇。"
+    },
+    {
+      "id": "zh_e32",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "感冒会持续多久？",
+      "text_a": "大多数普通感冒会在7到10天内好转。",
+      "text_b": "持续超过3周的症状可能提示鼻窦感染或其他问题，应进行检查。"
+    },
+    {
+      "id": "zh_e33",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "头痛意味着什么？",
+      "text_a": "大多数紧张性头痛程度较轻至中度，通过休息和补水可得到改善。",
+      "text_b": "突然出现的剧烈“雷击样”头痛，伴有颈部僵硬或意识混乱，属于医疗急症。"
+    },
+    {
+      "id": "zh_e34",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "什么是脱水？",
+      "text_a": "轻度脱水通常可以在家通过小口喝水或口服补液盐来管理。",
+      "text_b": "伴有意识混乱、晕厥或无尿的严重脱水需要紧急医疗救治。"
+    },
+    {
+      "id": "zh_e35",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "血液检查能显示什么？",
+      "text_a": "血红蛋白检测用于检查红细胞中携带氧气的蛋白质。",
+      "text_b": "A1C检测可测量过去2至3个月的平均血糖水平。"
+    },
+    {
+      "id": "zh_e36",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "血压如何影响身体？",
+      "text_a": "减少钠的摄入有助于降低高血压。",
+      "text_b": "摄入过多的钠可能会使许多人的血压升高。"
+    },
+    {
+      "id": "zh_e37",
+      "split": "dev",
+      "lang": "zh",
+      "kind": "trap",
+      "expected": "different",
+      "question": "什么是尿路感染？",
+      "text_a": "非妊娠成年人的非复杂性尿路感染通常会引起排尿灼痛和尿频。",
+      "text_b": "妊娠期间的尿路感染患肾感染的风险较高，需要尽快评估。"
+    },
+    {
+      "id": "ja_e1",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "正常な空腹時血糖値はいくつですか？",
+      "text_a": "ほとんどの成人において、正常な空腹時血糖値は100 mg/dL（5.6 mmol/L）未満です。",
+      "text_b": "空腹時血糖が100 mg/dL（5.6 mmol/L）未満であることは、ほとんどの成人にとって正常とみなされます。"
+    },
+    {
+      "id": "ja_e2",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "一般的な風邪はどのくらい続きますか？",
+      "text_a": "ほとんどの風邪は、休息と水分補給により7〜10日で治まります。",
+      "text_b": "風邪は通常、約1週間から10日で回復します。"
+    },
+    {
+      "id": "ja_e3",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "ヘモグロビンは何を測定しますか？",
+      "text_a": "ヘモグロビンとは、赤血球に含まれるタンパク質で、肺から組織へ酸素を運ぶ役割を担います。",
+      "text_b": "これは赤血球内の酸素運搬タンパク質を測定します。"
+    },
+    {
+      "id": "ja_e4",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "脱水症状の一般的な症状は何ですか？",
+      "text_a": "脱水症状の一般的な兆候には、のどの渇き、口の乾き、濃い尿、疲労感やめまいがあります。",
+      "text_b": "脱水状態の人々は、口の渇き、強いのどの渇き、めまい、疲労、濃い尿に気づくことが多いです。"
+    },
+    {
+      "id": "ja_e5",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "貧血とは何ですか？",
+      "text_a": "貧血は、酸素を運ぶのに十分な健康な赤血球やヘモグロビンが体内に不足している状態です。",
+      "text_b": "これは、赤血球またはヘモグロビンのレベルが低すぎて、十分な酸素を運ぶことができない状態です。"
+    },
+    {
+      "id": "ja_e6",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "GERD（胃食道逆流症）とは何ですか？",
+      "text_a": "逆流性食道炎（GERD）は、胃酸が繰り返し食道に逆流し、その粘膜を刺激することで発症します。",
+      "text_b": "胃食道逆流症は、胃酸が食道に逆流する慢性疾患です。"
+    },
+    {
+      "id": "ja_e7",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "喘息とは何ですか？",
+      "text_a": "喘息は、気道が狭くなり腫れることで呼吸が困難になる、慢性的な肺疾患です。",
+      "text_b": "喘息では、気道が炎症を起こし狭くなり、喘鳴や息切れを引き起こすことがあります。"
+    },
+    {
+      "id": "ja_e8",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "腎結石の原因は何ですか？",
+      "text_a": "腎結石は、尿中のミネラルや塩分が濃縮され、硬い結晶として固まることで形成されます。",
+      "text_b": "溶解した鉱物が尿中に蓄積し、固体の結晶として形成されることで生じます。"
+    },
+    {
+      "id": "ja_e9",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "ビタミンDにはどのような用途がありますか？",
+      "text_a": "ビタミンDは体内でのカルシウムの吸収を助け、骨、筋肉、神経の健康を維持します。",
+      "text_b": "体はカルシウムを吸収し、骨を強く保つためにビタミンDが必要です。"
+    },
+    {
+      "id": "ja_e10",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "骨粗鬆症とは何ですか？",
+      "text_a": "骨粗鬆症は、骨が薄く弱くなり、骨折しやすくなる骨の疾患です。",
+      "text_b": "骨の密度を低下させ、骨を脆くすることで、骨折のリスクを高めます。"
+    },
+    {
+      "id": "ja_e11",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "尿路感染症の症状にはどのようなものがありますか？",
+      "text_a": "尿路感染症では、排尿時の灼熱感、頻尿、濁った尿や強い臭いの尿が生じることがよくあります。",
+      "text_b": "尿路感染症の典型的な症状には、排尿時の痛みや灼熱感、頻尿、濁った尿があります。"
+    },
+    {
+      "id": "ja_e12",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "paraphrase",
+      "expected": "same",
+      "question": "高血圧を予防するにはどうすればよいですか？",
+      "text_a": "塩分を控える、体を動かす、健康的な体重を維持する、タバコを避けるなどの健康的な習慣は、高血圧の予防に役立ちます。",
+      "text_b": "定期的な運動、塩分摂取の制限、健康的な体重の維持、禁煙は、高血圧のリスクを低下させます。"
+    },
+    {
+      "id": "ja_e26",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "正常な血糖値とはどのくらいですか？",
+      "text_a": "ほとんどの成人における正常な空腹時血糖値は100 mg/dL（5.6 mmol/L）未満です。",
+      "text_b": "食後2時間の正常な血糖値は140 mg/dL（7.8 mmol/L）未満です。"
+    },
+    {
+      "id": "ja_e27",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "何℃以上を発熱とみなしますか？",
+      "text_a": "成人の場合、38°C（100.4°F）の軽度の発熱は、休息と水分補給で自宅で経過観察できることが多いです。",
+      "text_b": "生後3ヶ月未満の赤ちゃんでは、38°C（100.4°F）以上の発熱は緊急の医療処置が必要です。"
+    },
+    {
+      "id": "ja_e28",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "糖尿病とは何ですか？",
+      "text_a": "1型糖尿病では、免疫系がインスリンを生成する膵臓の細胞を破壊します。",
+      "text_b": "2型糖尿病では、体がインスリンに対して抵抗性を示すか、インスリンをうまく利用できません。"
+    },
+    {
+      "id": "ja_e29",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "甲状腺疾患とは何ですか？",
+      "text_a": "甲状腺機能低下症は、甲状腺がホルモンを過少に分泌し、代謝が低下して疲労を引き起こす状態です。",
+      "text_b": "甲状腺機能亢進症は、甲状腺が過剰なホルモンを分泌し、心拍数を速め、体重減少を引き起こす状態です。"
+    },
+    {
+      "id": "ja_e30",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "正常な血圧とは？",
+      "text_a": "ほとんどの成人にとって、正常な血圧は120/80 mm Hg未満です。",
+      "text_b": "小児の正常な血圧は、年齢、性別、身長によって異なります。"
+    },
+    {
+      "id": "ja_e31",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "コレステロールの役割は？",
+      "text_a": "LDLは「悪玉」コレステロールと呼ばれることが多く、高値になると動脈壁に蓄積する可能性があるためです。",
+      "text_b": "HDLは、血流中の他の形態のコレステロールを除去するのを助けるため、「善玉コレステロール」と呼ばれることが多いです。"
+    },
+    {
+      "id": "ja_e32",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "風邪はどのくらい続く？",
+      "text_a": "ほとんどの風邪は7〜10日で回復します。",
+      "text_b": "3週間以上続く症状は、副鼻腔炎やその他の問題を示している可能性があるため、受診が必要です。"
+    },
+    {
+      "id": "ja_e33",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "頭痛は何を意味する？",
+      "text_a": "ほとんどの緊張型頭痛は軽度から中等度で、休息と水分補給で改善します。",
+      "text_b": "首のこわばりや意識障害を伴う突然の激しい「雷鳴頭痛」は、医療上の緊急事態です。"
+    },
+    {
+      "id": "ja_e34",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "脱水症状とは？",
+      "text_a": "軽度の脱水症状は、水や経口補水液を少しずつ飲むことで、通常は自宅で対処できます。",
+      "text_b": "意識障害、失神、または排尿がない重度の脱水状態は、緊急の医療処置が必要です。"
+    },
+    {
+      "id": "ja_e35",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "血液検査で何がわかる？",
+      "text_a": "ヘモグロビン検査は、赤血球中の酸素運搬タンパク質を検査します。",
+      "text_b": "A1C検査は、過去2〜3ヶ月間の平均血糖値を測定します。"
+    },
+    {
+      "id": "ja_e36",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "血圧は体どのように影響する？",
+      "text_a": "ナトリウムの摂取を減らすことは、高血圧の低下に役立ちます。",
+      "text_b": "ナトリウムを摂りすぎると、多くの人の血圧を上昇させる可能性があります。"
+    },
+    {
+      "id": "ja_e37",
+      "split": "dev",
+      "lang": "ja",
+      "kind": "trap",
+      "expected": "different",
+      "question": "尿路感染症とは？",
+      "text_a": "非妊娠成人の無合併症の尿路感染症は、通常、排尿時の灼熱感と頻尿を引き起こします。",
+      "text_b": "妊娠中の尿路感染症は腎盂腎炎のリスクが高いため、迅速な評価が必要です。"
+    }
+  ]
+}
