@@ -26,22 +26,33 @@ export function buildAskPayload(params: {
 
   let selected: PassageRecord[] = [];
   if (hasFile) {
-    if (passages.length <= INPUT_LIMITS.passagesMax) {
+    const totalAllChars = passages.reduce(
+      (sum, p) => sum + Math.min(p.text.length, INPUT_LIMITS.passageMaxChars),
+      0,
+    );
+
+    if (
+      passages.length <= INPUT_LIMITS.passagesMax &&
+      totalAllChars <= INPUT_LIMITS.totalPassageChars
+    ) {
       selected = passages;
     } else {
       const pickedIds = new Set<string>();
       const firstPerFile: PassageRecord[] = [];
+      let runningChars = 0;
 
       // Always include the first passage of every attached file so multi-file context is preserved.
       for (const f of files) {
+        if (firstPerFile.length >= INPUT_LIMITS.passagesMax) break;
         const first = passages.find((p) => p.fileId === f.id);
-        if (first && !pickedIds.has(first.id)) {
-          pickedIds.add(first.id);
-          firstPerFile.push(first);
-        }
+        if (!first || pickedIds.has(first.id)) continue;
+        const len = Math.min(first.text.length, INPUT_LIMITS.passageMaxChars);
+        if (runningChars + len > INPUT_LIMITS.totalPassageChars) continue;
+        pickedIds.add(first.id);
+        firstPerFile.push(first);
+        runningChars += len;
       }
 
-      const remainingSlots = Math.max(0, INPUT_LIMITS.passagesMax - firstPerFile.length);
       const candidates = passages.filter((p) => !pickedIds.has(p.id));
       const ranked =
         questionVector && questionVector.length > 0
@@ -52,7 +63,14 @@ export function buildAskPayload(params: {
             })
           : candidates;
 
-      selected = [...firstPerFile, ...ranked.slice(0, remainingSlots)];
+      selected = [...firstPerFile];
+      for (const p of ranked) {
+        if (selected.length >= INPUT_LIMITS.passagesMax) break;
+        const len = Math.min(p.text.length, INPUT_LIMITS.passageMaxChars);
+        if (runningChars + len > INPUT_LIMITS.totalPassageChars) continue;
+        selected.push(p);
+        runningChars += len;
+      }
     }
   }
 

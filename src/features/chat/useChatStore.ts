@@ -210,8 +210,15 @@ export function useChatStore(routeChatId?: string) {
           await addMessage(userMsg);
         }
 
+        const totalPassageChars = passages.reduce(
+          (sum, p) => sum + Math.min(p.text.length, INPUT_LIMITS.passageMaxChars),
+          0,
+        );
         let questionVector: number[] | undefined;
-        if (passages.length > INPUT_LIMITS.passagesMax) {
+        if (
+          passages.length > INPUT_LIMITS.passagesMax ||
+          totalPassageChars > INPUT_LIMITS.totalPassageChars
+        ) {
           try {
             questionVector = (await embedApi([question]))[0];
           } catch {

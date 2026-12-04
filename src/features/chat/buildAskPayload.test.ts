@@ -135,4 +135,17 @@ describe("buildAskPayload", () => {
       historyLength: 2,
     });
   });
+
+  it("10. never exceeds INPUT_LIMITS.totalPassageChars even when passage count <= passagesMax", () => {
+    const f1 = makeFile("file1", 1);
+    const bigText = "x".repeat(INPUT_LIMITS.passageMaxChars);
+    const passages = Array.from({ length: 14 }, (_, i) => ({
+      ...makePassage(i + 1, "file1", "Report 1 · page 1"),
+      text: bigText,
+    }));
+    const out = buildAskPayload({ question: "explain", lang: "en", files: [f1], passages, messages: [] });
+    const totalChars = (out.request.passages ?? []).reduce((s, p) => s + p.text.length, 0);
+    expect(totalChars).toBeLessThanOrEqual(INPUT_LIMITS.totalPassageChars);
+    expect(out.request.passages?.length).toBe(10);
+  });
 });

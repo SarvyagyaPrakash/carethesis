@@ -112,12 +112,6 @@ export default function ChatPage() {
             >
               {sidebarOpen ? "Hide chats" : "Show chats"}
             </button>
-            <span className={`mode-chip ${store.files.length > 0 ? "report" : ""}`}>
-              <Icon name={store.files.length > 0 ? "file" : "sparkle"} size={14} />
-              {store.files.length > 0
-                ? `Report mode · ${store.files.length} file(s) active`
-                : "Quick Ask"}
-            </span>
           </div>
         </div>
 
