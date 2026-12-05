@@ -825,3 +825,215 @@ td {
     opacity: 0.8;
   }
 }
+
+/* Home Bento Landing Layout */
+.home-page {
+  padding-top: var(--s5);
+  padding-bottom: var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--s6);
+  align-items: center;
+}
+
+.home-hero-copy h1 {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--s3);
+}
+
+.home-hero-copy .hero-sub {
+  margin: 0 0 var(--s4);
+  max-width: 44ch;
+  text-align: left;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.btn-coral-pill {
+  background: var(--coral);
+  color: var(--ink);
+  border: 1px solid rgba(42, 40, 51, 0.08);
+  box-shadow: var(--shadow-s);
+}
+
+.btn-coral-pill:hover {
+  background: var(--coral-deep);
+  color: #ffffff;
+}
+
+.btn-lavender-pill {
+  background: var(--lavender);
+  color: var(--ink);
+  border: 1px solid rgba(42, 40, 51, 0.08);
+}
+
+.btn-lavender-pill:hover {
+  background: var(--lavender-deep);
+}
+
+.home-legend-card {
+  background: rgba(253, 252, 248, 0.92);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  padding: var(--s4);
+  box-shadow: var(--shadow-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.home-legend-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.home-legend-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.home-legend-pill-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.home-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.home-legend-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.home-legend-bar span {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--label-green);
+  opacity: 0.85;
+}
+
+.home-origin-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.home-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--s4);
+  align-items: stretch;
+}
+
+.home-bento-tall {
+  border-radius: var(--r-l);
+  padding: var(--s5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s4);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-s);
+}
+
+.home-bento-preview {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-bento-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.home-skeleton-line {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-3);
+}
+
+.home-bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.home-bento-side {
+  flex: 1;
+  border-radius: var(--r-l);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-s);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.home-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(253, 252, 248, 0.85);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink-2);
+}
+
+.home-closing-banner {
+  border-radius: var(--r-l);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  background: var(--sage);
+}
+
+@media (max-width: 860px) {
+  .home-hero-grid,
+  .home-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-legend-pills {
+    grid-template-columns: 1fr;
+  }
+}
