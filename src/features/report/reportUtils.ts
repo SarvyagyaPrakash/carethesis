@@ -112,3 +112,63 @@ export function mergeTileLines(topLines: ReadLine[], bottomLines: ReadLine[]): R
   }
   return merged;
 }
+
+const HL_STOPWORDS = new Set([
+  "the", "and", "for", "with", "that", "this", "from", "your", "have", "are", "was", "were",
+  "been", "being", "about", "into", "than", "then", "also", "some", "more", "most", "very",
+  "what", "when", "where", "which", "while", "could", "should", "would", "there", "their",
+  "they", "them", "these", "those", "only", "each", "both", "such", "does", "not", "but",
+]);
+
+// Selects only the line boxes inside cited passages that match key terms/numbers
+// from the assistant's answer (or cited excerpt), avoiding highlighting unrelated rows.
+export function pickRelevantLineBoxes(
+  pagePassages: PassageRecord[],
+  pgLines: ReadLine[],
+  answerText?: string,
+): [number, number, number, number][] {
+  if (pagePassages.length === 0) return [];
+  const rawQuery = (answerText ?? "").trim();
+  if (!rawQuery || pgLines.length === 0) {
+    return pagePassages.flatMap((p) => p.boxes);
+  }
+
+  const tokens = Array.from(
+    new Set(
+      (rawQuery.toLowerCase().match(/[a-z0-9]+(?:[./-][a-z0-9]+)*/g) ?? []).filter(
+        (t) => (/\d/.test(t) && t.length >= 2) || (t.length >= 4 && !HL_STOPWORDS.has(t)),
+      ),
+    ),
+  );
+
+  if (tokens.length === 0) {
+    return pagePassages.flatMap((p) => p.boxes);
+  }
+
+  const passageTexts = pagePassages.map((p) => p.text.toLowerCase());
+  const scored: { box: [number, number, number, number]; score: number }[] = [];
+
+  for (const line of pgLines) {
+    if (!line.box || line.box.length !== 4) continue;
+    const lineNorm = line.text.trim().toLowerCase();
+    if (!lineNorm || !passageTexts.some((pt) => pt.includes(lineNorm))) continue;
+
+    let score = 0;
+    for (const tok of tokens) {
+      if (lineNorm.includes(tok)) {
+        score += /\d/.test(tok) ? 3 : 1;
+      }
+    }
+    if (score > 0) {
+      scored.push({ box: line.box, score });
+    }
+  }
+
+  if (scored.length === 0) {
+    return pagePassages.flatMap((p) => p.boxes);
+  }
+
+  const maxScore = Math.max(...scored.map((s) => s.score));
+  const threshold = maxScore >= 3 ? 2 : 1;
+  return scored.filter((s) => s.score >= threshold).map((s) => s.box);
+}

@@ -52,6 +52,7 @@ export default function ChatPage() {
   const [viewerState, setViewerState] = useState<{
     open: boolean;
     sources: SourceRef[];
+    answerText?: string;
     focusId: string | null;
     fileId: string | null;
     label: LabelId;
@@ -268,7 +269,14 @@ export default function ChatPage() {
                     showTechDefault={showTech}
                     tech={m.tech}
                     onOpenSource={(sources, focusId, label) =>
-                      setViewerState({ open: true, sources, focusId, fileId: null, label })
+                      setViewerState({
+                        open: true,
+                        sources,
+                        answerText: m.text,
+                        focusId,
+                        fileId: null,
+                        label,
+                      })
                     }
                   />
                 ),
@@ -328,6 +336,7 @@ export default function ChatPage() {
         pages={store.pages}
         passages={store.passages}
         sources={viewerState.sources}
+        answerText={viewerState.answerText}
         answerLabel={viewerState.label}
         initialSourceId={viewerState.focusId}
         initialFileId={viewerState.fileId}

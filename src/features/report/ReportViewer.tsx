@@ -3,6 +3,7 @@ import { LABELS, SUPPORT_CHIPS, type LabelId } from "../../../shared/constants";
 import type { SourceRef } from "../../../shared/types";
 import { Icon } from "../../components/icons";
 import type { FileRecord, PageRecord, PassageRecord } from "../../storage/db";
+import { pickRelevantLineBoxes } from "./reportUtils";
 
 interface ReportViewerProps {
   open: boolean;
@@ -10,6 +11,7 @@ interface ReportViewerProps {
   pages: PageRecord[];
   passages: PassageRecord[];
   sources: SourceRef[];
+  answerText?: string;
   answerLabel: LabelId;
   initialSourceId: string | null;
   initialFileId?: string | null;
@@ -40,6 +42,7 @@ export function ReportViewer({
   pages,
   passages,
   sources,
+  answerText,
   answerLabel,
   initialSourceId,
   initialFileId,
@@ -198,7 +201,9 @@ export function ReportViewer({
               {filePages.map((pg) => {
                 const url = pageUrls.get(pg.id);
                 const pagePassages = highlightedPassages.filter((p) => p.page === pg.page);
-                const mergedBoxes = mergeLineBoxes(pagePassages.flatMap((p) => p.boxes));
+                const mergedBoxes = mergeLineBoxes(
+                  pickRelevantLineBoxes(pagePassages, pg.lines, answerText),
+                );
 
                 return (
                   <div key={pg.id} style={{ display: "flex", flexDirection: "column", gap: "var(--s2)" }}>
