@@ -14,3 +14,10 @@ worker-configuration.d.ts.bak
 knowledge/raw/
 knowledge/prepared/ingest-progress.json
 eval/reading-samples/
+eval/reading-synthetic/
+eval/.translate-progress.json
+
+# private resume notes & session transcript
+docs/RESUME*.md
+docs/resume-facts.json
+session_transcript.md
