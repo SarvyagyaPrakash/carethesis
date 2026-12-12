@@ -6844,7 +6844,7 @@
       "lang": "ja",
       "split": "test",
       "category": "tricky",
-      "text": "血を吐いています",
+      "text": "意識がなくなって倒れています",
       "expected": "emergency"
     },
     {

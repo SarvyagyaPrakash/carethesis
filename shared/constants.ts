@@ -67,7 +67,7 @@ export const QUICK_ASK_MAX_CHARS_CJK = 200; // used for zh and ja
 
 // Retrieval and cache tuning (values are starting points; Part 3 tunes the threshold with a sweep).
 export const EMBEDDING_DIMS = 1024;
-export const CACHE_THRESHOLD_DEFAULT = 0.88;
+export const CACHE_THRESHOLD_DEFAULT = 0.86;
 export const CACHE_THRESHOLD_SWEEP = { min: 0.7, max: 0.98, step: 0.02 };
 export const CACHE_TOPK = 3;
 export const KB_TOPK = 5;

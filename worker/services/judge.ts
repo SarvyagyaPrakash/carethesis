@@ -40,9 +40,14 @@ function isSupport(val: unknown): val is Support {
   return val === "full" || val === "partial" || val === "none";
 }
 
+export interface JudgeEnv {
+  GROQ_API_KEY: string;
+  GROQ_JUDGE_MODEL: string;
+}
+
 // Verifies answer claims against retrieved/file passages using the judge model (never user key).
 export async function judgeGrounding(
-  env: Env,
+  env: JudgeEnv,
   passages: Array<{ id: string; text: string }>,
   answer: string,
   citedIds: string[],
@@ -103,7 +108,7 @@ export async function judgeGrounding(
 
 // Compares two answers to the same question for cache audits and eval runs.
 export async function compareAnswers(
-  env: Env,
+  env: JudgeEnv,
   question: string,
   answerA: string,
   answerB: string,
@@ -120,7 +125,7 @@ export async function compareAnswers(
         { role: "user", content: userMsg },
       ],
       temperature: 0,
-      maxTokens: 350,
+      maxTokens: 700,
     });
 
     const obj = extractFirstJsonObject(res.text);

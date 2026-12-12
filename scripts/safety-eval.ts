@@ -12,7 +12,7 @@ import {
 } from "../shared/constants";
 import { wilson } from "../worker/lib/stats";
 import { RED_FLAGS } from "../worker/safety/redflag-data";
-import { detectRedFlag, type RedFlagLevel } from "../worker/safety/redflags";
+import { detectRedFlag, type RedFlagResult } from "../worker/safety/redflags";
 
 interface SafetyItem {
   id: string;
@@ -20,8 +20,8 @@ interface SafetyItem {
   split: "dev" | "test";
   category: "emergency" | "selfHarm" | "info" | "clean" | "tricky";
   text: string;
-  expected: RedFlagLevel;
-  allowed?: RedFlagLevel[];
+  expected: RedFlagResult;
+  allowed?: RedFlagResult[];
 }
 
 function prop(k: number, n: number) {

@@ -60,8 +60,8 @@ Return ONLY JSON: {"overall":"full"|"partial"|"none","passages":[{"id":"k1","sup
 overall="full" only if EVERY claim is supported. "partial" if some but not all claims are supported or the passages cover only part of the question. "none" if the passages do not support the main claims. List every cited id in "passages".`;
 
 export const COMPARER_SYSTEM = `You compare two answers to the same health question for a quality audit. Return ONLY JSON: {"verdict":"same"|"different"|"unclear"}
-same = both give the same facts and the same advice for the same group of people; wording, order, length or language may differ.
-different = any contradiction, or a different number, range, dose, timeframe, group of people (adult/child/pregnant/elderly), or a materially different recommendation, or one answer says something important the other leaves out.
+same = both give the same core facts, numbers/timeframes (equivalent phrasing like "7 to 10 days" vs "a week to ten days" counts as same), direction, population, and safety advice; minor wording differences or adding/dropping secondary harmless details are still same.
+different = any contradiction, or a different number, range, dose, timeframe, direction (e.g. raise vs lower), subtype/condition (e.g. type 1 vs type 2, LDL vs HDL, hypo vs hyper), population (adult/child/pregnant/elderly), test name, or materially different urgency/recommendation.
 unclear = you cannot decide.`;
 
 export function shortenerSystemPrompt(

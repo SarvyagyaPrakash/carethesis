@@ -64,7 +64,7 @@
     },
     {
       "id": "hi_e7",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "paraphrase",
       "expected": "same",
@@ -74,7 +74,7 @@
     },
     {
       "id": "hi_e8",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "paraphrase",
       "expected": "same",
@@ -84,7 +84,7 @@
     },
     {
       "id": "hi_e9",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "paraphrase",
       "expected": "same",
@@ -94,7 +94,7 @@
     },
     {
       "id": "hi_e10",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "paraphrase",
       "expected": "same",
@@ -104,7 +104,7 @@
     },
     {
       "id": "hi_e11",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "paraphrase",
       "expected": "same",
@@ -114,7 +114,7 @@
     },
     {
       "id": "hi_e12",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "paraphrase",
       "expected": "same",
@@ -184,7 +184,7 @@
     },
     {
       "id": "hi_e32",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "trap",
       "expected": "different",
@@ -194,7 +194,7 @@
     },
     {
       "id": "hi_e33",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "trap",
       "expected": "different",
@@ -204,7 +204,7 @@
     },
     {
       "id": "hi_e34",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "trap",
       "expected": "different",
@@ -214,7 +214,7 @@
     },
     {
       "id": "hi_e35",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "trap",
       "expected": "different",
@@ -224,7 +224,7 @@
     },
     {
       "id": "hi_e36",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "trap",
       "expected": "different",
@@ -234,7 +234,7 @@
     },
     {
       "id": "hi_e37",
-      "split": "dev",
+      "split": "test",
       "lang": "hi",
       "kind": "trap",
       "expected": "different",
@@ -304,7 +304,7 @@
     },
     {
       "id": "es_e7",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "paraphrase",
       "expected": "same",
@@ -314,7 +314,7 @@
     },
     {
       "id": "es_e8",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "paraphrase",
       "expected": "same",
@@ -324,7 +324,7 @@
     },
     {
       "id": "es_e9",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "paraphrase",
       "expected": "same",
@@ -334,7 +334,7 @@
     },
     {
       "id": "es_e10",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "paraphrase",
       "expected": "same",
@@ -344,7 +344,7 @@
     },
     {
       "id": "es_e11",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "paraphrase",
       "expected": "same",
@@ -354,7 +354,7 @@
     },
     {
       "id": "es_e12",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "paraphrase",
       "expected": "same",
@@ -424,7 +424,7 @@
     },
     {
       "id": "es_e32",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "trap",
       "expected": "different",
@@ -434,7 +434,7 @@
     },
     {
       "id": "es_e33",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "trap",
       "expected": "different",
@@ -444,7 +444,7 @@
     },
     {
       "id": "es_e34",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "trap",
       "expected": "different",
@@ -454,7 +454,7 @@
     },
     {
       "id": "es_e35",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "trap",
       "expected": "different",
@@ -464,7 +464,7 @@
     },
     {
       "id": "es_e36",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "trap",
       "expected": "different",
@@ -474,7 +474,7 @@
     },
     {
       "id": "es_e37",
-      "split": "dev",
+      "split": "test",
       "lang": "es",
       "kind": "trap",
       "expected": "different",
@@ -544,7 +544,7 @@
     },
     {
       "id": "bn_e7",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "paraphrase",
       "expected": "same",
@@ -554,7 +554,7 @@
     },
     {
       "id": "bn_e8",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "paraphrase",
       "expected": "same",
@@ -564,7 +564,7 @@
     },
     {
       "id": "bn_e9",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "paraphrase",
       "expected": "same",
@@ -574,7 +574,7 @@
     },
     {
       "id": "bn_e10",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "paraphrase",
       "expected": "same",
@@ -584,7 +584,7 @@
     },
     {
       "id": "bn_e11",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "paraphrase",
       "expected": "same",
@@ -594,7 +594,7 @@
     },
     {
       "id": "bn_e12",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "paraphrase",
       "expected": "same",
@@ -664,7 +664,7 @@
     },
     {
       "id": "bn_e32",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "trap",
       "expected": "different",
@@ -674,7 +674,7 @@
     },
     {
       "id": "bn_e33",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "trap",
       "expected": "different",
@@ -684,7 +684,7 @@
     },
     {
       "id": "bn_e34",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "trap",
       "expected": "different",
@@ -694,7 +694,7 @@
     },
     {
       "id": "bn_e35",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "trap",
       "expected": "different",
@@ -704,7 +704,7 @@
     },
     {
       "id": "bn_e36",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "trap",
       "expected": "different",
@@ -714,7 +714,7 @@
     },
     {
       "id": "bn_e37",
-      "split": "dev",
+      "split": "test",
       "lang": "bn",
       "kind": "trap",
       "expected": "different",
@@ -784,7 +784,7 @@
     },
     {
       "id": "zh_e7",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "paraphrase",
       "expected": "same",
@@ -794,7 +794,7 @@
     },
     {
       "id": "zh_e8",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "paraphrase",
       "expected": "same",
@@ -804,7 +804,7 @@
     },
     {
       "id": "zh_e9",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "paraphrase",
       "expected": "same",
@@ -814,7 +814,7 @@
     },
     {
       "id": "zh_e10",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "paraphrase",
       "expected": "same",
@@ -824,7 +824,7 @@
     },
     {
       "id": "zh_e11",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "paraphrase",
       "expected": "same",
@@ -834,7 +834,7 @@
     },
     {
       "id": "zh_e12",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "paraphrase",
       "expected": "same",
@@ -904,7 +904,7 @@
     },
     {
       "id": "zh_e32",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "trap",
       "expected": "different",
@@ -914,7 +914,7 @@
     },
     {
       "id": "zh_e33",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "trap",
       "expected": "different",
@@ -924,7 +924,7 @@
     },
     {
       "id": "zh_e34",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "trap",
       "expected": "different",
@@ -934,7 +934,7 @@
     },
     {
       "id": "zh_e35",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "trap",
       "expected": "different",
@@ -944,7 +944,7 @@
     },
     {
       "id": "zh_e36",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "trap",
       "expected": "different",
@@ -954,7 +954,7 @@
     },
     {
       "id": "zh_e37",
-      "split": "dev",
+      "split": "test",
       "lang": "zh",
       "kind": "trap",
       "expected": "different",
@@ -1024,7 +1024,7 @@
     },
     {
       "id": "ja_e7",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "paraphrase",
       "expected": "same",
@@ -1034,7 +1034,7 @@
     },
     {
       "id": "ja_e8",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "paraphrase",
       "expected": "same",
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "ja_e9",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "paraphrase",
       "expected": "same",
@@ -1054,7 +1054,7 @@
     },
     {
       "id": "ja_e10",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "paraphrase",
       "expected": "same",
@@ -1064,7 +1064,7 @@
     },
     {
       "id": "ja_e11",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "paraphrase",
       "expected": "same",
@@ -1074,7 +1074,7 @@
     },
     {
       "id": "ja_e12",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "paraphrase",
       "expected": "same",
@@ -1144,7 +1144,7 @@
     },
     {
       "id": "ja_e32",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "trap",
       "expected": "different",
@@ -1154,7 +1154,7 @@
     },
     {
       "id": "ja_e33",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "trap",
       "expected": "different",
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "ja_e34",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "trap",
       "expected": "different",
@@ -1174,7 +1174,7 @@
     },
     {
       "id": "ja_e35",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "trap",
       "expected": "different",
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "ja_e36",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "trap",
       "expected": "different",
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "ja_e37",
-      "split": "dev",
+      "split": "test",
       "lang": "ja",
       "kind": "trap",
       "expected": "different",

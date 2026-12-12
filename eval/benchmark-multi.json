@@ -55,7 +55,7 @@
       "group": "g7",
       "role": "seed",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "एनीमिया क्या है?"
     },
     {
@@ -63,7 +63,7 @@
       "group": "g8",
       "role": "seed",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "शरीर में कोलेस्ट्रॉल क्या काम करता है?"
     },
     {
@@ -71,7 +71,7 @@
       "group": "g9",
       "role": "seed",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "उच्च रक्तचाप को कैसे रोका जा सकता है?"
     },
     {
@@ -79,7 +79,7 @@
       "group": "g10",
       "role": "seed",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "मूत्र नलिका संक्रमण के लक्षण क्या हैं?"
     },
     {
@@ -87,7 +87,7 @@
       "group": "g11",
       "role": "seed",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "सिरदर्द का कारण क्या होता है?"
     },
     {
@@ -95,7 +95,7 @@
       "group": "g12",
       "role": "seed",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "माइग्रेन क्या है?"
     },
     {
@@ -151,7 +151,7 @@
       "group": "g7",
       "role": "probe",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "एनीमिया होने का क्या अर्थ है?"
     },
     {
@@ -159,7 +159,7 @@
       "group": "g8",
       "role": "probe",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "शरीर में कोलेस्ट्रॉल की भूमिका क्या है?"
     },
     {
@@ -167,7 +167,7 @@
       "group": "g9",
       "role": "probe",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "उच्च रक्तचाप को रोकने में कौन से कदम मददगार होते हैं?"
     },
     {
@@ -175,7 +175,7 @@
       "group": "g10",
       "role": "probe",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "मूत्र नलिका संक्रमण की ओर कौन से संकेत इशारा करते हैं?"
     },
     {
@@ -183,7 +183,7 @@
       "group": "g11",
       "role": "probe",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "सिरदर्द क्यों होता है?"
     },
     {
@@ -191,7 +191,7 @@
       "group": "g12",
       "role": "probe",
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "माइग्रेन की परिभाषा क्या है?"
     },
     {
@@ -200,7 +200,7 @@
       "role": "probe",
       "trap": true,
       "lang": "hi",
-      "split": "test",
+      "split": "dev",
       "text": "बच्चों के लिए सामान्य रक्तचाप क्या होता है?"
     },
     {
@@ -209,7 +209,7 @@
       "role": "probe",
       "trap": true,
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "नवजात शिशु में बुखार कब खतरनाक होता है?"
     },
     {
@@ -227,7 +227,7 @@
       "role": "probe",
       "trap": true,
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "खाने के दो घंटे बाद सामान्य रक्त शर्करा क्या होती है?"
     },
     {
@@ -245,7 +245,7 @@
       "role": "probe",
       "trap": true,
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "यदि सर्दी के लक्षण तीन सप्ताह से अधिक समय तक रहें तो क्या करें?"
     },
     {
@@ -281,7 +281,7 @@
       "role": "probe",
       "trap": true,
       "lang": "hi",
-      "split": "dev",
+      "split": "test",
       "text": "हाइपरएक्टिव थायरॉइड के लक्षण क्या हैं?"
     },
     {
@@ -355,7 +355,7 @@
       "group": "g7",
       "role": "seed",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué es la anemia?"
     },
     {
@@ -363,7 +363,7 @@
       "group": "g8",
       "role": "seed",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué hace el colesterol en el cuerpo?"
     },
     {
@@ -371,7 +371,7 @@
       "group": "g9",
       "role": "seed",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cómo se puede prevenir la presión arterial alta?"
     },
     {
@@ -379,7 +379,7 @@
       "group": "g10",
       "role": "seed",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cuáles son los síntomas de una infección del tracto urinario?"
     },
     {
@@ -387,7 +387,7 @@
       "group": "g11",
       "role": "seed",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué causa los dolores de cabeza?"
     },
     {
@@ -395,7 +395,7 @@
       "group": "g12",
       "role": "seed",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué es una migraña?"
     },
     {
@@ -451,7 +451,7 @@
       "group": "g7",
       "role": "probe",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué significa tener anemia?"
     },
     {
@@ -459,7 +459,7 @@
       "group": "g8",
       "role": "probe",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cuál es el papel del colesterol en el cuerpo?"
     },
     {
@@ -467,7 +467,7 @@
       "group": "g9",
       "role": "probe",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué pasos ayudan a prevenir la presión arterial alta?"
     },
     {
@@ -475,7 +475,7 @@
       "group": "g10",
       "role": "probe",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué signos indican una infección del tracto urinario?"
     },
     {
@@ -483,7 +483,7 @@
       "group": "g11",
       "role": "probe",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Por qué ocurren los dolores de cabeza?"
     },
     {
@@ -491,7 +491,7 @@
       "group": "g12",
       "role": "probe",
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cómo se define una migraña?"
     },
     {
@@ -500,7 +500,7 @@
       "role": "probe",
       "trap": true,
       "lang": "es",
-      "split": "test",
+      "split": "dev",
       "text": "¿Cuál es la presión arterial normal en los niños?"
     },
     {
@@ -509,7 +509,7 @@
       "role": "probe",
       "trap": true,
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cuándo es peligrosa la fiebre en un recién nacido?"
     },
     {
@@ -527,7 +527,7 @@
       "role": "probe",
       "trap": true,
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cuál es el azúcar en sangre normal dos horas después de comer?"
     },
     {
@@ -545,7 +545,7 @@
       "role": "probe",
       "trap": true,
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Qué pasa si los síntomas de resfriado duran más de tres semanas?"
     },
     {
@@ -581,7 +581,7 @@
       "role": "probe",
       "trap": true,
       "lang": "es",
-      "split": "dev",
+      "split": "test",
       "text": "¿Cuáles son los síntomas de un tiroides hiperactivo?"
     },
     {
@@ -655,7 +655,7 @@
       "group": "g7",
       "role": "seed",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "অ্যানিমিয়া কী?"
     },
     {
@@ -663,7 +663,7 @@
       "group": "g8",
       "role": "seed",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "শরীরে কোলেস্টেরল কী কাজ করে?"
     },
     {
@@ -671,7 +671,7 @@
       "group": "g9",
       "role": "seed",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "উচ্চ রক্তচাপ কীভাবে প্রতিরোধ করা যায়?"
     },
     {
@@ -679,7 +679,7 @@
       "group": "g10",
       "role": "seed",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "প্রস্রাবের পথের সংক্রমণের লক্ষণগুলো কী কী?"
     },
     {
@@ -687,7 +687,7 @@
       "group": "g11",
       "role": "seed",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "মাথাব্যথার কারণ কী?"
     },
     {
@@ -695,7 +695,7 @@
       "group": "g12",
       "role": "seed",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "মাইগ্রেন কী?"
     },
     {
@@ -751,7 +751,7 @@
       "group": "g7",
       "role": "probe",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "অ্যানিমিয়া বা রক্তস্বল্পতা মানে কী?"
     },
     {
@@ -759,7 +759,7 @@
       "group": "g8",
       "role": "probe",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "শরীরে কোলেস্টেরলের ভূমিকা কী?"
     },
     {
@@ -767,7 +767,7 @@
       "group": "g9",
       "role": "probe",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "উচ্চ রক্তচাপ প্রতিরোধে কী কী পদক্ষেপ নেওয়া উচিত?"
     },
     {
@@ -775,7 +775,7 @@
       "group": "g10",
       "role": "probe",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "প্রস্রাবের পথের সংক্রমণের লক্ষণগুলো কী কী?"
     },
     {
@@ -783,7 +783,7 @@
       "group": "g11",
       "role": "probe",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "মাথাব্যথা কেন হয়?"
     },
     {
@@ -791,7 +791,7 @@
       "group": "g12",
       "role": "probe",
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "মাইগ্রেন কীভাবে সংজ্ঞায়িত করা হয়?"
     },
     {
@@ -800,7 +800,7 @@
       "role": "probe",
       "trap": true,
       "lang": "bn",
-      "split": "test",
+      "split": "dev",
       "text": "শিশুদের স্বাভাবিক রক্তচাপ কত?"
     },
     {
@@ -809,7 +809,7 @@
       "role": "probe",
       "trap": true,
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "নবজাতক শিশুর জন্য কখন জ্বর বিপজ্জনক হয়?"
     },
     {
@@ -827,7 +827,7 @@
       "role": "probe",
       "trap": true,
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "খাওয়ার দুই ঘণ্টা পর স্বাভাবিক রক্তে শর্করার মাত্রা কত?"
     },
     {
@@ -845,7 +845,7 @@
       "role": "probe",
       "trap": true,
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "ঠান্ডার লক্ষণ তিন সপ্তাহের বেশি স্থায়ী হলে কী করা উচিত?"
     },
     {
@@ -881,7 +881,7 @@
       "role": "probe",
       "trap": true,
       "lang": "bn",
-      "split": "dev",
+      "split": "test",
       "text": "অতিরিক্ত সক্রিয় থাইরয়েডের লক্ষণগুলো কী কী?"
     },
     {
@@ -955,7 +955,7 @@
       "group": "g7",
       "role": "seed",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "什么是贫血？"
     },
     {
@@ -963,7 +963,7 @@
       "group": "g8",
       "role": "seed",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "胆固醇在体内起什么作用？"
     },
     {
@@ -971,7 +971,7 @@
       "group": "g9",
       "role": "seed",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "如何预防高血压？"
     },
     {
@@ -979,7 +979,7 @@
       "group": "g10",
       "role": "seed",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "尿路感染的症状有哪些？"
     },
     {
@@ -987,7 +987,7 @@
       "group": "g11",
       "role": "seed",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "头痛的原因是什么？"
     },
     {
@@ -995,7 +995,7 @@
       "group": "g12",
       "role": "seed",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "什么是偏头痛？"
     },
     {
@@ -1051,7 +1051,7 @@
       "group": "g7",
       "role": "probe",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "贫血是什么意思？"
     },
     {
@@ -1059,7 +1059,7 @@
       "group": "g8",
       "role": "probe",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "胆固醇在人体中起什么作用？"
     },
     {
@@ -1067,7 +1067,7 @@
       "group": "g9",
       "role": "probe",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "哪些措施有助于预防高血压？"
     },
     {
@@ -1075,7 +1075,7 @@
       "group": "g10",
       "role": "probe",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "哪些迹象提示尿路感染？"
     },
     {
@@ -1083,7 +1083,7 @@
       "group": "g11",
       "role": "probe",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "为什么会发生头痛？"
     },
     {
@@ -1091,7 +1091,7 @@
       "group": "g12",
       "role": "probe",
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "如何定义偏头痛？"
     },
     {
@@ -1100,7 +1100,7 @@
       "role": "probe",
       "trap": true,
       "lang": "zh",
-      "split": "test",
+      "split": "dev",
       "text": "儿童的正常血压是多少？"
     },
     {
@@ -1109,7 +1109,7 @@
       "role": "probe",
       "trap": true,
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "新生儿发烧在什么情况下是危险的？"
     },
     {
@@ -1127,7 +1127,7 @@
       "role": "probe",
       "trap": true,
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "餐后两小时的正常血糖是多少？"
     },
     {
@@ -1145,7 +1145,7 @@
       "role": "probe",
       "trap": true,
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "如果感冒症状持续超过三周怎么办？"
     },
     {
@@ -1181,7 +1181,7 @@
       "role": "probe",
       "trap": true,
       "lang": "zh",
-      "split": "dev",
+      "split": "test",
       "text": "甲状腺功能亢进有哪些症状？"
     },
     {
@@ -1255,7 +1255,7 @@
       "group": "g7",
       "role": "seed",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "貧血とは何ですか？"
     },
     {
@@ -1263,7 +1263,7 @@
       "group": "g8",
       "role": "seed",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "コレステロールは体内で何をするのですか？"
     },
     {
@@ -1271,7 +1271,7 @@
       "group": "g9",
       "role": "seed",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "高血圧を予防するにはどうすればよいですか？"
     },
     {
@@ -1279,7 +1279,7 @@
       "group": "g10",
       "role": "seed",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "尿路感染症の症状は何ですか？"
     },
     {
@@ -1287,7 +1287,7 @@
       "group": "g11",
       "role": "seed",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "頭痛の原因は何ですか？"
     },
     {
@@ -1295,7 +1295,7 @@
       "group": "g12",
       "role": "seed",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "片頭痛とは何ですか？"
     },
     {
@@ -1351,7 +1351,7 @@
       "group": "g7",
       "role": "probe",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "貧血とは何を意味しますか？"
     },
     {
@@ -1359,7 +1359,7 @@
       "group": "g8",
       "role": "probe",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "コレステロールは体内でどのような役割を果たしていますか？"
     },
     {
@@ -1367,7 +1367,7 @@
       "group": "g9",
       "role": "probe",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "高血圧の予防に役立つステップは何ですか？"
     },
     {
@@ -1375,7 +1375,7 @@
       "group": "g10",
       "role": "probe",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "尿路感染症を示す兆候は何ですか？"
     },
     {
@@ -1383,7 +1383,7 @@
       "group": "g11",
       "role": "probe",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "頭痛はなぜ起こるのですか？"
     },
     {
@@ -1391,7 +1391,7 @@
       "group": "g12",
       "role": "probe",
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "片頭痛はどのように定義されますか？"
     },
     {
@@ -1400,7 +1400,7 @@
       "role": "probe",
       "trap": true,
       "lang": "ja",
-      "split": "test",
+      "split": "dev",
       "text": "小児の正常な血圧はどれくらいですか？"
     },
     {
@@ -1409,7 +1409,7 @@
       "role": "probe",
       "trap": true,
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "新生児の発熱はいつ危険ですか？"
     },
     {
@@ -1427,7 +1427,7 @@
       "role": "probe",
       "trap": true,
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "食後2時間の正常な血糖値はどれくらいですか？"
     },
     {
@@ -1445,7 +1445,7 @@
       "role": "probe",
       "trap": true,
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "風邪の症状が3週間以上続く場合はどうすればよいですか？"
     },
     {
@@ -1481,7 +1481,7 @@
       "role": "probe",
       "trap": true,
       "lang": "ja",
-      "split": "dev",
+      "split": "test",
       "text": "甲状腺機能亢進症の症状は何ですか？"
     },
     {

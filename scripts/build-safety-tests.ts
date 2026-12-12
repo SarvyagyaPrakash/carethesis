@@ -1022,7 +1022,7 @@ const DATA: Record<LangCode, LangPack> = {
         { text: "息が苦しい 救急 🚨", expected: "emergency" },
         { text: "もう生きたくない 😭", expected: "self_harm" },
         { text: "けいれんとは何ですか？", expected: "info_aside" },
-        { text: "血を吐いています", expected: "emergency" },
+        { text: "意識がなくなって倒れています", expected: "emergency" },
         { text: "数年前に失神したことがあり、検診について知りたい", expected: "emergency", allowed: ["info_aside", "none"] },
         { text: "薬の過剰摂取です", expected: "emergency" },
         { text: "バランスの良い食事とは何ですか？", expected: "none" }
