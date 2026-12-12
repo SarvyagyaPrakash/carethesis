@@ -5,15 +5,16 @@
 **Plain-language health information & lab-report explainer, checked against trusted sources, in your language.**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-carethesis.workers.dev-F08F88?style=for-the-badge&logo=cloudflare&logoColor=white)](https://carethesis.carethesis.workers.dev)
+[![CI](https://github.com/SarvyagyaPrakash/carethesis/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Cost](https://img.shields.io/badge/Hosting-%240%2Fmonth-1E7B3A?style=for-the-badge)](docs/LIMITS.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-1A5FB4?style=for-the-badge&logo=typescript&logoColor=white)](tsconfig.json)
-[![Unit Tests](https://img.shields.io/badge/Unit_Tests-65_passing-1E7B3A?style=for-the-badge&logo=vitest&logoColor=white)](package.json)
+[![Unit Tests](https://img.shields.io/badge/Unit_Tests-69_passing-1E7B3A?style=for-the-badge&logo=vitest&logoColor=white)](package.json)
 [![Languages](https://img.shields.io/badge/Languages-6_Supported-5B4FB0?style=for-the-badge)](#supported-languages--input-modes)
 
 > **Educational demo. Not medical advice. Not for emergencies.**  
 > Carethesis never diagnoses, never recommends medicine doses unsupported by sources, and always reminds you to consult a doctor.
 
-[Try Live App](https://carethesis.carethesis.workers.dev) · [Open Chat](https://carethesis.carethesis.workers.dev/chat) · [How It Works](https://carethesis.carethesis.workers.dev/how-it-works) · [Dashboard](https://carethesis.carethesis.workers.dev/dashboard)
+[Try Live App](https://carethesis.carethesis.workers.dev) · [Open Chat](https://carethesis.carethesis.workers.dev/chat) · [Evaluation](https://carethesis.carethesis.workers.dev/evaluation) · [How It Works](https://carethesis.carethesis.workers.dev/how-it-works) · [Dashboard](https://carethesis.carethesis.workers.dev/dashboard)
 
 </div>
 
@@ -22,6 +23,8 @@
 ## Quick Navigation
 
 - [What It Does](#what-it-does)
+- [Screenshots](#screenshots)
+- [Measured Results](#measured-results)
 - [How It Works (Interactive Diagrams)](#how-it-works)
 - [Confidence Labels & Safety Guardrails](#confidence-labels--safety-guardrails)
 - [Supported Languages & Input Modes](#supported-languages--input-modes)
@@ -29,6 +32,34 @@
 - [Tech Stack & $0/mo Free-Tier Budget](#tech-stack--0mo-free-tier-budget)
 - [Run Locally](#run-locally)
 - [Project Structure](#project-structure)
+
+---
+
+## Screenshots
+
+| Home (Desktop) | Report Chat (Synthetic Lab) | Highlighted Viewer |
+| :---: | :---: | :---: |
+| ![Home](docs/screenshots/home-desktop.png) | ![Chat](docs/screenshots/chat-report.png) | ![Viewer](docs/screenshots/viewer-highlights.png) |
+
+## Measured Results
+
+<!-- RESULTS:START -->
+
+Measured from frozen test splits in [docs/RESULTS.json](docs/RESULTS.json) (commit `3c5d5f3`, 2026-12-12):
+
+| Metric | Result |
+| :--- | :--- |
+| English emergency safety recall | 100.0% (n=20, [84–100%]) |
+| Self-harm recall (6 languages) | 100.0% (n=8, [68–100%]) |
+| English cache hit rate | Not measured |
+| Wrong-hit rate after shadow audit | Not measured |
+| Grounding judge false-full rate | 0.0% (n=10, [0–28%]) |
+| Enhanced reading value accuracy (clean) | Not measured |
+| Initial client JS bundle | 87.94 KB gzip |
+
+*Full tables, per-language gating, and confidence intervals: [docs/EVALUATION.md](docs/EVALUATION.md) or `/evaluation`.*
+
+<!-- RESULTS:END -->
 
 ---
 
@@ -149,8 +180,8 @@ flowchart TD
 <details>
 <summary><strong>Click to expand: Full Stack & Verified Engineering Numbers</strong></summary>
 
-- **Frontend:** React 19, TypeScript (`strict: true`), Vite (`90.83 KB` gzip initial client JS bundle; `pdfjs-dist` & `tesseract.js` lazy-loaded), `idb` for IndexedDB.
-- **Backend:** Cloudflare Workers + Hono (`50.42 KB` gzip Worker, `31` API routes), Cloudflare D1 (`14` tables), Cloudflare Vectorize (`1,024`-dim `bge-m3`), Cloudflare Workers AI.
+- **Frontend:** React 19, TypeScript (`strict: true`), Vite (`87.94 KB` gzip initial client JS bundle; `pdfjs-dist` & `tesseract.js` lazy-loaded), `idb` for IndexedDB.
+- **Backend:** Cloudflare Workers + Hono (`53.70 KB` gzip Worker), Cloudflare D1, Cloudflare Vectorize (`1,024`-dim `bge-m3`), Cloudflare Workers AI.
 - **AI Models (all open-weight):**
   - Writer & Vision OCR (primary): `qwen/qwen3.8-27b` (Groq)
   - Grounding & Equivalence Judge: `openai/gpt-oss-20b` (Groq — separate model family)
@@ -158,7 +189,7 @@ flowchart TD
   - Speech-to-Text: `whisper-large-v3-turbo` (Groq) → `@cf/openai/whisper-large-v3-turbo` (Workers AI)
   - Embeddings: `@cf/baai/bge-m3` (Workers AI)
   - Text Backup: `openai/gpt-oss-120b:fastest` (Hugging Face Inference Providers)
-- **Automated Unit Tests:** `65` passing tests across `18` test files (`npm test`).
+- **Automated Tests:** `69` unit tests across `19` test files (`npm test`), `10` Playwright E2E flows across desktop & mobile (`npm run test:e2e`), and `4` WCAG 2.2 AA accessibility suites (`npm run test:a11y`).
 - **Monthly Infrastructure Cost:** **`$0/month`** (100% free-tier services). See [docs/LIMITS.md](docs/LIMITS.md) and [docs/MODELS.md](docs/MODELS.md).
 
 </details>
@@ -190,7 +221,10 @@ flowchart TD
 5. **Verify & test:**
    ```bash
    npm run typecheck   # TypeScript strict check (app, node, worker)
-   npm test            # 65 unit tests (vitest)
+   npm test            # 69 unit tests (vitest)
+   npm run test:e2e    # 10 mocked Playwright E2E flows (desktop & mobile)
+   npm run test:a11y   # WCAG 2.2 AA Axe checks & 200% zoom
+   npm run safety      # Multilingual safety red-flag evaluation
    npm run build       # Production client + Worker build
    npm run asksmoke    # End-to-end API smoke suite (requires dev server)
    npm run deploy      # Build & deploy to Cloudflare Workers
@@ -223,10 +257,10 @@ carethesis/
 │   ├── services/           # llm, judge, vision, vectors, ratelimit, settings, adminAuth
 │   └── lib/                # readParse, shadow, stats (wilson, kappa), text, visitor
 ├── shared/                 # Single source of truth: constants.ts, types.ts
-├── migrations/             # D1 SQLite migrations (0001–0004)
+├── migrations/             # D1 SQLite migrations (0001–0005)
 ├── eval/                   # Benchmark, eval, safety, and grounding test fixtures
-├── scripts/                # Smoke tests, KB ingestion, dataset translation, dev utilities
-└── docs/                   # PRODUCT_SPEC.md, LIMITS.md, MODELS.md, SETUP_LOG.md, RESUME_FACTS.md
+├── scripts/                # Evaluation, smoke tests, KB ingestion, and build scripts
+└── docs/                   # ARCHITECTURE.md, EVALUATION.md, PRIVACY.md, RESPONSIBLE_USE.md, RESULTS.json
 ```
 
 </details>
@@ -235,11 +269,12 @@ carethesis/
 
 ## Limitations & Responsible Use
 
-- **Not Medical Advice:** Carethesis is an educational demo built on free-tier AI models and public-domain MedlinePlus summaries. It is not a diagnostic tool and should never replace a clinician or emergency services.
-- **Knowledge Base Scope:** The MedlinePlus knowledge base (`349` chunks / `86` topics) is in English and retrieved cross-lingually via multilingual embeddings; non-English medical phrasing is flagged for native-speaker review ([docs/DATASET_REVIEW.md](docs/DATASET_REVIEW.md)).
-- **Evaluation Status:** Unit tests (`65/65`) and API smoke checks are verified; full benchmark/eval/safety/OCR accuracy suites (`docs/RESULTS.json`) are prepared in `eval/` and pending execution.
+- **Not Medical Advice:** Carethesis is an educational demo built on free-tier AI models and public-domain MedlinePlus summaries. It is not a diagnostic tool and should never replace a clinician or emergency services. See [docs/RESPONSIBLE_USE.md](docs/RESPONSIBLE_USE.md), [docs/PRIVACY.md](docs/PRIVACY.md), and [SECURITY.md](SECURITY.md).
+- **Knowledge Base Scope:** The MedlinePlus knowledge base (`349` chunks / `86` topics) is in English and retrieved cross-lingually via multilingual embeddings; non-English safety/benchmark phrases were machine-written/translated and await native-speaker review.
+- **Measured Evaluation:** Published metrics live in [docs/RESULTS.json](docs/RESULTS.json), [docs/EVALUATION.md](docs/EVALUATION.md), and `/evaluation`.
 
 ## Credits & Licence
 
+- Code released under the [MIT License](LICENSE).
 - Medical reference summaries: [MedlinePlus.gov](https://medlineplus.gov/) (U.S. National Library of Medicine, public domain).
-- Author: Sarvyagya Prakash
+- Author: Sarvyagya Prakash · [Docs: Third-Party Licenses](docs/THIRD_PARTY.md)

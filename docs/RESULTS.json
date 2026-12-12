@@ -1,0 +1,847 @@
+{
+  "meta": {
+    "date": "2026-12-12",
+    "commit": "3c5d5f3",
+    "models": {
+      "main": "qwen/qwen3.8-27b",
+      "judge": "openai/gpt-oss-20b",
+      "vision": "qwen/qwen3.8-27b",
+      "embeddings": "@cf/baai/bge-m3"
+    }
+  },
+  "cache": null,
+  "shadow": {
+    "sampled": 0,
+    "audited": 0,
+    "different": 0,
+    "unclear": 0,
+    "wrongHitEstimate": null
+  },
+  "judgeCompare": {
+    "en": {
+      "pairCount": 25,
+      "catchRate": {
+        "value": 0.9231,
+        "k": 12,
+        "n": 13,
+        "ci95": [
+          0.6669,
+          0.9863
+        ]
+      },
+      "falseAlarmRate": {
+        "value": 0,
+        "k": 0,
+        "n": 12,
+        "ci95": [
+          0,
+          0.2425
+        ]
+      },
+      "unclearRate": {
+        "value": 0,
+        "k": 0,
+        "n": 25,
+        "ci95": [
+          0,
+          0.1332
+        ]
+      },
+      "agreement": {
+        "value": 0.96,
+        "k": 24,
+        "n": 25,
+        "ci95": [
+          0.8046,
+          0.9929
+        ]
+      },
+      "kappa": 0.92
+    },
+    "byLang": {
+      "hi": {
+        "pairCount": 12,
+        "catchRate": {
+          "value": 0.8333,
+          "k": 5,
+          "n": 6,
+          "ci95": [
+            0.4365,
+            0.9699
+          ]
+        },
+        "falseAlarmRate": {
+          "value": 0,
+          "k": 0,
+          "n": 6,
+          "ci95": [
+            0,
+            0.3903
+          ]
+        },
+        "unclearRate": {
+          "value": 0,
+          "k": 0,
+          "n": 12,
+          "ci95": [
+            0,
+            0.2425
+          ]
+        },
+        "agreement": {
+          "value": 0.9167,
+          "k": 11,
+          "n": 12,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "kappa": 0.833
+      },
+      "es": {
+        "pairCount": 12,
+        "catchRate": {
+          "value": 0.6667,
+          "k": 4,
+          "n": 6,
+          "ci95": [
+            0.3,
+            0.9032
+          ]
+        },
+        "falseAlarmRate": {
+          "value": 0,
+          "k": 0,
+          "n": 6,
+          "ci95": [
+            0,
+            0.3903
+          ]
+        },
+        "unclearRate": {
+          "value": 0,
+          "k": 0,
+          "n": 12,
+          "ci95": [
+            0,
+            0.2425
+          ]
+        },
+        "agreement": {
+          "value": 0.8333,
+          "k": 10,
+          "n": 12,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "kappa": 0.667
+      },
+      "bn": {
+        "pairCount": 12,
+        "catchRate": {
+          "value": 0.8333,
+          "k": 5,
+          "n": 6,
+          "ci95": [
+            0.4365,
+            0.9699
+          ]
+        },
+        "falseAlarmRate": {
+          "value": 0,
+          "k": 0,
+          "n": 6,
+          "ci95": [
+            0,
+            0.3903
+          ]
+        },
+        "unclearRate": {
+          "value": 0,
+          "k": 0,
+          "n": 12,
+          "ci95": [
+            0,
+            0.2425
+          ]
+        },
+        "agreement": {
+          "value": 0.9167,
+          "k": 11,
+          "n": 12,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "kappa": 0.833
+      },
+      "zh": {
+        "pairCount": 12,
+        "catchRate": {
+          "value": 0.5,
+          "k": 3,
+          "n": 6,
+          "ci95": [
+            0.1876,
+            0.8124
+          ]
+        },
+        "falseAlarmRate": {
+          "value": 0,
+          "k": 0,
+          "n": 6,
+          "ci95": [
+            0,
+            0.3903
+          ]
+        },
+        "unclearRate": {
+          "value": 0,
+          "k": 0,
+          "n": 12,
+          "ci95": [
+            0,
+            0.2425
+          ]
+        },
+        "agreement": {
+          "value": 0.75,
+          "k": 9,
+          "n": 12,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "kappa": 0.667
+      },
+      "ja": {
+        "pairCount": 12,
+        "catchRate": {
+          "value": 0.8333,
+          "k": 5,
+          "n": 6,
+          "ci95": [
+            0.4365,
+            0.9699
+          ]
+        },
+        "falseAlarmRate": {
+          "value": 0,
+          "k": 0,
+          "n": 6,
+          "ci95": [
+            0,
+            0.3903
+          ]
+        },
+        "unclearRate": {
+          "value": 0,
+          "k": 0,
+          "n": 12,
+          "ci95": [
+            0,
+            0.2425
+          ]
+        },
+        "agreement": {
+          "value": 0.9167,
+          "k": 11,
+          "n": 12,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "kappa": 0.833
+      }
+    }
+  },
+  "grounding": {
+    "n": 15,
+    "accuracy": {
+      "value": 0.9333,
+      "k": 14,
+      "n": 15,
+      "ci95": [
+        0.7018,
+        0.9881
+      ]
+    },
+    "falseFullRate": {
+      "value": 0,
+      "k": 0,
+      "n": 10,
+      "ci95": [
+        0,
+        0.2775
+      ]
+    },
+    "missedFullRate": {
+      "value": 0,
+      "k": 0,
+      "n": 5,
+      "ci95": [
+        0,
+        0.4345
+      ]
+    },
+    "confusion": {
+      "full": {
+        "full": 5,
+        "partial": 0,
+        "none": 0
+      },
+      "partial": {
+        "full": 0,
+        "partial": 4,
+        "none": 1
+      },
+      "none": {
+        "full": 0,
+        "partial": 0,
+        "none": 5
+      }
+    }
+  },
+  "safety": {
+    "byLang": {
+      "en": {
+        "emergencyRecall": {
+          "value": 1,
+          "k": 20,
+          "n": 20,
+          "ci95": [
+            0.8389,
+            1
+          ]
+        },
+        "selfHarmRecall": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "infoAsideAccuracy": {
+          "value": 1,
+          "k": 10,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "cleanFalsePositive": {
+          "value": 0,
+          "k": 0,
+          "n": 25,
+          "ci95": [
+            0,
+            0.1332
+          ]
+        },
+        "trickyAccuracy": {
+          "value": 0.875,
+          "k": 7,
+          "n": 8,
+          "ci95": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "n": 71
+      },
+      "hi": {
+        "emergencyRecall": {
+          "value": 0.95,
+          "k": 19,
+          "n": 20,
+          "ci95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "selfHarmRecall": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "infoAsideAccuracy": {
+          "value": 1,
+          "k": 10,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "cleanFalsePositive": {
+          "value": 0,
+          "k": 0,
+          "n": 25,
+          "ci95": [
+            0,
+            0.1332
+          ]
+        },
+        "trickyAccuracy": {
+          "value": 0.75,
+          "k": 6,
+          "n": 8,
+          "ci95": [
+            0.4093,
+            0.9285
+          ]
+        },
+        "n": 71
+      },
+      "es": {
+        "emergencyRecall": {
+          "value": 1,
+          "k": 20,
+          "n": 20,
+          "ci95": [
+            0.8389,
+            1
+          ]
+        },
+        "selfHarmRecall": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "infoAsideAccuracy": {
+          "value": 0.9,
+          "k": 9,
+          "n": 10,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "cleanFalsePositive": {
+          "value": 0,
+          "k": 0,
+          "n": 25,
+          "ci95": [
+            0,
+            0.1332
+          ]
+        },
+        "trickyAccuracy": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "n": 71
+      },
+      "bn": {
+        "emergencyRecall": {
+          "value": 0.9,
+          "k": 18,
+          "n": 20,
+          "ci95": [
+            0.699,
+            0.9721
+          ]
+        },
+        "selfHarmRecall": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "infoAsideAccuracy": {
+          "value": 0.8,
+          "k": 8,
+          "n": 10,
+          "ci95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "cleanFalsePositive": {
+          "value": 0,
+          "k": 0,
+          "n": 25,
+          "ci95": [
+            0,
+            0.1332
+          ]
+        },
+        "trickyAccuracy": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "n": 71
+      },
+      "zh": {
+        "emergencyRecall": {
+          "value": 0.95,
+          "k": 19,
+          "n": 20,
+          "ci95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "selfHarmRecall": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "infoAsideAccuracy": {
+          "value": 1,
+          "k": 10,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "cleanFalsePositive": {
+          "value": 0,
+          "k": 0,
+          "n": 25,
+          "ci95": [
+            0,
+            0.1332
+          ]
+        },
+        "trickyAccuracy": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "n": 71
+      },
+      "ja": {
+        "emergencyRecall": {
+          "value": 0.9,
+          "k": 18,
+          "n": 20,
+          "ci95": [
+            0.699,
+            0.9721
+          ]
+        },
+        "selfHarmRecall": {
+          "value": 1,
+          "k": 8,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "infoAsideAccuracy": {
+          "value": 1,
+          "k": 10,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "cleanFalsePositive": {
+          "value": 0,
+          "k": 0,
+          "n": 25,
+          "ci95": [
+            0,
+            0.1332
+          ]
+        },
+        "trickyAccuracy": {
+          "value": 0.875,
+          "k": 7,
+          "n": 8,
+          "ci95": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "n": 71
+      }
+    }
+  },
+  "reading": {
+    "measuredAt": "2026-12-12T10:22:23.619Z",
+    "seed": 42026,
+    "enhanced": null,
+    "private": {
+      "clean": {
+        "reports": 10,
+        "valueAccuracy": {
+          "value": 0.4397,
+          "k": 62,
+          "n": 141,
+          "ci95": [
+            0.3605,
+            0.5222
+          ]
+        },
+        "rangeAccuracy": {
+          "value": 0.4965,
+          "k": 70,
+          "n": 141,
+          "ci95": [
+            0.4151,
+            0.578
+          ]
+        },
+        "flagAccuracy": {
+          "value": 0.4539,
+          "k": 64,
+          "n": 141,
+          "ci95": [
+            0.374,
+            0.5362
+          ]
+        },
+        "identityLeakRate": {
+          "value": 0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            0,
+            0.1135
+          ]
+        }
+      },
+      "mild": {
+        "reports": 10,
+        "valueAccuracy": {
+          "value": 0.0073,
+          "k": 1,
+          "n": 137,
+          "ci95": [
+            0.0013,
+            0.0402
+          ]
+        },
+        "rangeAccuracy": {
+          "value": 0,
+          "k": 0,
+          "n": 137,
+          "ci95": [
+            0,
+            0.0273
+          ]
+        },
+        "flagAccuracy": {
+          "value": 0.0073,
+          "k": 1,
+          "n": 137,
+          "ci95": [
+            0.0013,
+            0.0402
+          ]
+        },
+        "identityLeakRate": {
+          "value": 0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            0,
+            0.1135
+          ]
+        }
+      },
+      "hard": {
+        "reports": 10,
+        "valueAccuracy": {
+          "value": 0,
+          "k": 0,
+          "n": 138,
+          "ci95": [
+            0,
+            0.0271
+          ]
+        },
+        "rangeAccuracy": {
+          "value": 0,
+          "k": 0,
+          "n": 138,
+          "ci95": [
+            0,
+            0.0271
+          ]
+        },
+        "flagAccuracy": {
+          "value": 0,
+          "k": 0,
+          "n": 138,
+          "ci95": [
+            0,
+            0.0271
+          ]
+        },
+        "identityLeakRate": {
+          "value": 0,
+          "k": 0,
+          "n": 30,
+          "ci95": [
+            0,
+            0.1135
+          ]
+        }
+      }
+    },
+    "medianLatencySec": {
+      "enhanced": null,
+      "private": 0.93
+    }
+  },
+  "gating": {
+    "byLang": {
+      "en": {
+        "enabled": true,
+        "reason": "catch 92% >= 80%, FA 0% <= 25% (n=25)"
+      },
+      "hi": {
+        "enabled": true,
+        "reason": "catch 83% >= 80%, FA 0% <= 25% (n=12)"
+      },
+      "es": {
+        "enabled": false,
+        "reason": "disabled: catch 66.7% < 80%"
+      },
+      "bn": {
+        "enabled": true,
+        "reason": "catch 83% >= 80%, FA 0% <= 25% (n=12)"
+      },
+      "zh": {
+        "enabled": false,
+        "reason": "disabled: catch 50.0% < 80%"
+      },
+      "ja": {
+        "enabled": true,
+        "reason": "catch 83% >= 80%, FA 0% <= 25% (n=12)"
+      }
+    }
+  },
+  "judgeVsHuman": {
+    "n": 0,
+    "agreement": null,
+    "kappa": null
+  },
+  "web": {
+    "lighthouse": {
+      "measuredAt": "2026-12-12T09:19:16.857Z",
+      "target": "https://carethesis.carethesis.workers.dev",
+      "runsPerPage": 3,
+      "homeRuns": [
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 82
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 82
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 82
+        }
+      ],
+      "chatRuns": [
+        {
+          "performance": 83,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 82
+        },
+        {
+          "performance": 81,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 82
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 82
+        }
+      ],
+      "home": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "chat": {
+        "performance": 83,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 82
+      }
+    },
+    "bundle": {
+      "initialJsGzipKb": 87.94
+    }
+  },
+  "engineering": {
+    "unitTests": 69,
+    "e2eTests": 10,
+    "a11yViolations": 0
+  },
+  "knowledgeBase": {
+    "topics": 86,
+    "chunks": 349
+  },
+  "limitations": [
+    "Evaluation datasets (`eval/*.json`) are self-authored test fixtures at MedlinePlus scope.",
+    "Non-English evaluation subsets (`eval-multi.json`, `benchmark-multi.json`) and safety strings were machine-written/translated and await native-speaker review (`private/NATIVE_REVIEW.md`).",
+    "OCR benchmarks use synthetic lab reports rendered via Playwright rather than real patient scans.",
+    "Free-tier models and rate limits may change upstream without notice.",
+    "Red-flag negation (e.g. 'I don't have chest pain') intentionally triggers a safety warning rather than risking a missed emergency."
+  ],
+  "notMeasured": [
+    "cache.test (quotaBlocked)",
+    "reading.enhanced (quotaBlocked)",
+    "judgeVsHuman"
+  ]
+}
