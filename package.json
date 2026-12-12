@@ -25,7 +25,8 @@
     "bench": "tsx --env-file=.dev.vars scripts/benchmark.ts",
     "eval": "tsx --env-file=.dev.vars scripts/eval.ts",
     "asksmoke": "tsx --env-file=.dev.vars scripts/ask-smoke.ts",
-    "readsmoke": "tsx --env-file=.dev.vars scripts/read-smoke.ts"
+    "readsmoke": "tsx --env-file=.dev.vars scripts/read-smoke.ts",
+    "secret-scan": "tsx scripts/secret-scan.ts"
   },
   "keywords": [],
   "author": "",
