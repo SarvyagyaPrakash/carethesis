@@ -44,7 +44,14 @@ export default function ChatPage() {
   const navigate = useNavigate();
 
   const store = useChatStore(routeChatId);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window === "undefined" ? true : window.innerWidth > 900,
+  );
+  const closeDrawerOnMobile = () => {
+    if (typeof window !== "undefined" && window.innerWidth <= 900) {
+      setSidebarOpen(false);
+    }
+  };
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [showTech, setShowTech] = useState(false);
   const [input, setInput] = useState("");
@@ -82,15 +89,18 @@ export default function ChatPage() {
         onSearchChange={store.setSearchQuery}
         onSelectChat={(id) => {
           store.startNewChat(false);
+          closeDrawerOnMobile();
           navigate(`/chat/${id}`);
         }}
         onNewChat={() => {
           store.startNewChat(false);
+          closeDrawerOnMobile();
           navigate("/chat");
         }}
         onToggleTemporary={() => {
           const nextTemp = !store.temporary;
           store.startNewChat(nextTemp);
+          closeDrawerOnMobile();
           navigate("/chat");
         }}
         onDeleteChat={(id) => {
@@ -98,7 +108,10 @@ export default function ChatPage() {
             if (routeChatId === id) navigate("/chat");
           });
         }}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={() => {
+          closeDrawerOnMobile();
+          setSettingsOpen(true);
+        }}
         onCloseMobile={() => setSidebarOpen(false)}
       />
 

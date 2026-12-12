@@ -115,11 +115,25 @@ export default function DevReadCheckPage() {
         words.length > 0
           ? Math.round(words.reduce((acc, w) => acc + w.confidence, 0) / words.length)
           : 0;
+      const sorted = [...words].sort((a, b) => a.box.y - b.box.y || a.box.x - b.box.x);
+      const rows: Array<{ cy: number; items: typeof words }> = [];
+      for (const w of sorted) {
+        const cy = w.box.y + w.box.h / 2;
+        const row = rows.find((r) => Math.abs(r.cy - cy) <= Math.max(12, w.box.h * 0.65));
+        if (row) {
+          row.items.push(w);
+        } else {
+          rows.push({ cy, items: [w] });
+        }
+      }
+      const groupedText = rows
+        .map((r) => r.items.sort((a, b) => a.box.x - b.box.x).map((w) => w.text).join(" "))
+        .join("\n");
       setTessResult({
         latencyMs,
         wordCount: words.length,
         avgConfidence,
-        text: words.map((w) => w.text).join(" "),
+        text: groupedText,
       });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Tesseract failed");

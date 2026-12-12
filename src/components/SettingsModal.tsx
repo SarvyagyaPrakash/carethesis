@@ -129,8 +129,12 @@ export function SettingsModal({
           </div>
 
           <div style={{ borderTop: "1px solid var(--line)", paddingTop: "var(--s3)" }}>
-            <strong style={{ display: "block", marginBottom: 4 }}>Auto-delete chats on this device</strong>
+            <label htmlFor="settings-retention-select" style={{ display: "block", fontWeight: 700, marginBottom: 4 }}>
+              Auto-delete chats on this device
+            </label>
             <select
+              id="settings-retention-select"
+              aria-label="Auto-delete chats on this device"
               value={String(settings.retentionDays)}
               onChange={(e) => void handleRetentionChange(e.target.value)}
               style={{

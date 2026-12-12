@@ -174,7 +174,7 @@ export function ReportViewer({
           </div>
         )}
 
-        <div style={{ flex: 1, overflow: "auto", paddingTop: "var(--s3)" }}>
+        <div tabIndex={0} role="region" aria-label="Report page content" style={{ flex: 1, overflow: "auto", paddingTop: "var(--s3)" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
             {fileSources.length > 0 && !boxesReliable && (
                 <div className="notice-banner">
