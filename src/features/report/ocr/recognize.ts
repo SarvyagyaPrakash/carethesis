@@ -56,6 +56,8 @@ export async function recognizeCanvas(
   const scaleY = canvas.height / Math.max(1, prepared.height);
 
   const worker = await createWorker(tesseractLang, OEM.LSTM_ONLY, {
+    workerPath: "/tesseract/worker.min.js",
+    corePath: "/tesseract/",
     logger: (m) => {
       if (m.status === "recognizing text" && typeof m.progress === "number" && onProgress) {
         onProgress(Math.round(m.progress * 100));

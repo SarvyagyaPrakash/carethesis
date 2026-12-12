@@ -1,0 +1,1 @@
+ALTER TABLE usage_daily ADD COLUMN admin_fails INTEGER NOT NULL DEFAULT 0;

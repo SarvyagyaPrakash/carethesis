@@ -1,4 +1,8 @@
 // Produces a daily rotating HMAC-SHA-256 hash of the visitor IP so raw IPs are never stored.
+export function utcDayString(date = new Date()): string {
+  return date.toISOString().slice(0, 10);
+}
+
 export async function visitorHash(
   ip: string,
   secret: string,
@@ -16,4 +20,16 @@ export async function visitorHash(
   return Array.from(new Uint8Array(sig))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+export async function getVisitorHash(
+  req: Request,
+  env: Env,
+  day = utcDayString(),
+): Promise<string> {
+  const ip =
+    req.headers.get("CF-Connecting-IP") ??
+    req.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ??
+    "127.0.0.1";
+  return visitorHash(ip, env.ADMIN_TOKEN || "carethesis", day);
 }

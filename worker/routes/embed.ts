@@ -45,7 +45,25 @@ embedRoutes.post("/embed", async (c) => {
     return c.json(err, 429);
   }
 
-  const vectors = await embedMany(c.env, body.texts);
-  const res: EmbedResponse = { ok: true, vectors };
-  return c.json(res);
+  if (!c.env.AI) {
+    const err: ApiError = {
+      ok: false,
+      error: "upstream_unavailable",
+      message: "Embedding service is temporarily unavailable",
+    };
+    return c.json(err, 503);
+  }
+
+  try {
+    const vectors = await embedMany(c.env, body.texts);
+    const res: EmbedResponse = { ok: true, vectors };
+    return c.json(res);
+  } catch {
+    const err: ApiError = {
+      ok: false,
+      error: "upstream_unavailable",
+      message: "Embedding service is temporarily unavailable",
+    };
+    return c.json(err, 503);
+  }
 });
