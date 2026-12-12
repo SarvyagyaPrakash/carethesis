@@ -51,7 +51,6 @@ export function ReportViewer({
   const [zoom, setZoom] = useState(1);
   const [activeFileId, setActiveFileId] = useState<string | null>(null);
   const [activeSourceId, setActiveSourceId] = useState<string | null>(initialSourceId);
-  const [showTextPanel, setShowTextPanel] = useState(false);
 
   const fileSources = useMemo(() => sources.filter((s) => s.kind === "file"), [sources]);
 
@@ -129,9 +128,6 @@ export function ReportViewer({
             <button type="button" className="btn btn-secondary" onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.15).toFixed(2)))}>
               +
             </button>
-            <button type="button" className="btn btn-secondary" onClick={() => setShowTextPanel((v) => !v)}>
-              {showTextPanel ? "Show pages" : "View what we read"}
-            </button>
             <button type="button" className="icon-btn" aria-label="Close viewer" onClick={onClose}>
               <Icon name="close" size={18} />
             </button>
@@ -179,20 +175,8 @@ export function ReportViewer({
         )}
 
         <div style={{ flex: 1, overflow: "auto", paddingTop: "var(--s3)" }}>
-          {showTextPanel ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
-              {filePages.map((pg) => (
-                <div key={pg.id} className="card" style={{ background: "var(--paper-2)" }}>
-                  <strong style={{ display: "block", marginBottom: "var(--s2)" }}>Page {pg.page}</strong>
-                  <pre style={{ whiteSpace: "pre-wrap", fontSize: "var(--fs-0)", fontFamily: "inherit" }}>
-                    {pg.text || "(No readable text on this page)"}
-                  </pre>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
-              {fileSources.length > 0 && !boxesReliable && (
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--s4)" }}>
+            {fileSources.length > 0 && !boxesReliable && (
                 <div className="notice-banner">
                   <span>Exact highlight boxes were not available for this excerpt — see the cited lines below.</span>
                 </div>
@@ -269,8 +253,7 @@ export function ReportViewer({
                   </div>
                 </div>
               )}
-            </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

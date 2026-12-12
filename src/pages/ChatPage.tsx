@@ -179,22 +179,6 @@ export default function ChatPage() {
                       {f.pageCount} page(s) · {f.legibility} · {f.readingMode}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    style={{ padding: "4px 10px", minHeight: 30, fontSize: "0.8rem" }}
-                    onClick={() =>
-                      setViewerState({
-                        open: true,
-                        sources: [],
-                        focusId: null,
-                        fileId: f.id,
-                        label: "blue",
-                      })
-                    }
-                  >
-                    View what we read
-                  </button>
                 </div>
               ))}
             </div>
