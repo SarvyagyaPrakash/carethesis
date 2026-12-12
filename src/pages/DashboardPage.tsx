@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { LABELS, type LabelId } from "../../shared/constants";
 import type { StatsResponse, SweepPoint } from "../../shared/types";
 import { Icon } from "../components/icons";
@@ -6,6 +7,19 @@ import { fetchStats } from "../lib/api";
 
 function pct(v: number | null): string {
   return v === null ? "—" : `${(v * 100).toFixed(1)}%`;
+}
+
+function wilsonText(k: number, n: number): string {
+  if (n <= 0) return "n=0";
+  const p = Math.max(0, Math.min(1, k / n));
+  const z = 1.96;
+  const z2 = z * z;
+  const den = 1 + z2 / n;
+  const ctr = p + z2 / (2 * n);
+  const half = z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n);
+  const lo = Math.max(0, Math.round(((ctr - half) / den) * 100));
+  const hi = Math.min(100, Math.round(((ctr + half) / den) * 100));
+  return `n=${n} · 95% CI [${lo}–${hi}%]`;
 }
 
 function SweepChart({
@@ -110,7 +124,7 @@ export default function DashboardPage() {
               <div style={{ fontSize: "var(--fs-0)", color: "var(--ink-2)" }}>Cache hit rate</div>
               <div style={{ fontSize: "var(--fs-3)", fontWeight: 700 }}>{pct(stats.hitRate)}</div>
               <div style={{ fontSize: "0.82rem", color: "var(--ink-2)" }}>
-                {stats.requests.cacheHits} hits / {stats.requests.cacheHits + stats.requests.fresh} quick
+                {wilsonText(stats.requests.cacheHits, stats.requests.cacheHits + stats.requests.fresh)}
               </div>
             </div>
 
@@ -122,7 +136,7 @@ export default function DashboardPage() {
                   : "—"}
               </div>
               <div style={{ fontSize: "0.82rem", color: "var(--ink-2)" }}>
-                n={stats.cache.audited} audited ({stats.cache.auditFailed} failed)
+                {wilsonText(stats.cache.auditFailed, stats.cache.audited)}
               </div>
             </div>
 
@@ -168,7 +182,7 @@ export default function DashboardPage() {
           <section className="card">
             <h2 style={{ marginBottom: "var(--s2)" }}>Judge trust (test-the-tester)</h2>
             {stats.latestEval ? (
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label="Judge trust metrics">
                 <table>
                   <thead>
                     <tr>
@@ -224,6 +238,37 @@ export default function DashboardPage() {
               })}
             </div>
           </section>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "var(--s3)" }}>
+            <section className="card card-soft">
+              <h2 style={{ fontSize: "var(--fs-2)", marginBottom: "var(--s2)" }}>Shadow audit (real hits)</h2>
+              <p style={{ fontSize: "var(--fs-0)", color: "var(--ink-2)" }}>
+                Sampled: <strong>{stats.shadow?.sampled ?? 0}</strong> · Audited:{" "}
+                <strong>{stats.shadow?.audited ?? 0}</strong> · Different:{" "}
+                <strong>{stats.shadow?.different ?? 0}</strong>
+              </p>
+              <p style={{ fontSize: "0.85rem", color: "var(--ink-2)", marginTop: 4 }}>
+                Estimated wrong-hit rate: {pct(stats.shadow?.wrongHitEstimate ?? null)} (
+                {wilsonText(stats.shadow?.different ?? 0, stats.shadow?.audited ?? 0)})
+              </p>
+            </section>
+
+            <section className="card card-soft">
+              <h2 style={{ fontSize: "var(--fs-2)", marginBottom: "var(--s2)" }}>Language cache gating</h2>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {(stats.languages ?? []).map((l) => (
+                  <span key={l.lang} className={`chip ${l.cacheEnabled ? "chip-sage" : "chip-lavender"}`}>
+                    {l.lang}: {l.cacheEnabled ? `on (${l.threshold})` : "fresh-only"}
+                  </span>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <p className="muted" style={{ fontSize: "0.85rem" }}>
+            Numbers come from test questions and real hits; see{" "}
+            <Link to="/evaluation">Evaluation</Link> for frozen test-split accuracy tables and confidence intervals.
+          </p>
         </>
       )}
     </div>

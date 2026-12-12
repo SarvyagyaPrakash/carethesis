@@ -6,8 +6,10 @@ import HomePage from "./pages/HomePage";
 const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 const ChatPage = lazy(() => import("./pages/ChatPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const EvaluationPage = lazy(() => import("./pages/EvaluationPage"));
 const DesignPage = lazy(() => import("./pages/DesignPage"));
 const DevReadCheckPage = lazy(() => import("./pages/DevReadCheckPage"));
+const OgPage = lazy(() => import("./pages/OgPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export function App() {
@@ -21,8 +23,10 @@ export function App() {
             <Route path="/chat/:id" element={<ChatPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/evaluation" element={<EvaluationPage />} />
             {import.meta.env.DEV && <Route path="/design" element={<DesignPage />} />}
             {import.meta.env.DEV && <Route path="/dev/read-check" element={<DevReadCheckPage />} />}
+            {import.meta.env.DEV && <Route path="/og" element={<OgPage />} />}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

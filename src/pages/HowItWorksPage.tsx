@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
       <Reveal index={0}>
         <section className="card">
           <h2 style={{ marginBottom: "var(--s3)" }}>4. The four confidence colours</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Confidence colour meanings">
             <table>
               <thead>
                 <tr>
@@ -176,6 +176,15 @@ export default function HowItWorksPage() {
               MedlinePlus.gov
             </a>{" "}
             (U.S. National Library of Medicine). {NOT_MEDICAL_ADVICE}
+          </p>
+        </section>
+      </Reveal>
+
+      <Reveal index={0}>
+        <section className="card card-soft">
+          <h2 style={{ marginBottom: "var(--s2)" }}>12. Why instant answers are off for some languages</h2>
+          <p>
+            Before Carethesis enables cached instant answers for a language, our automated judge must pass accuracy and false-alarm checks on test pairs in that language. If a language falls short of the safety threshold, Carethesis automatically runs it in fresh-only mode so every question is checked live against sources.
           </p>
         </section>
       </Reveal>
