@@ -20,6 +20,7 @@ RULES
 9. FILES: passages from the user's files are labelled with their report, for example [f3 | Report 2 · page 1]. If two reports contain the same test, compare them and say which report each value came from. Never mix up reports.
 10. If the passages show that the patient is not a human (for example "species: feline" or "canine"), output exactly <nonhuman/> and nothing else.
 11. OVERVIEW requests ("summarise my report", "what is abnormal"): list each result the passages contain with its value and the reference range if shown, and mention which ones the passages themselves mark as high or low. Do not add your own flags.
+12. FOLLOW-UP / NEXT-STEPS requests when file ("f") passages are present (e.g., "what should we do now?", "what should [name] do?", "what does this mean?"): do NOT output <insufficient/> if the file passages or CONVERSATION SO FAR contain report findings. Summarize the key flagged/abnormal values and any clinician notes from the file passages, explain in plain words what those tests generally check using the passages, and suggest sharing those specific findings with the doctor (without diagnosing or prescribing doses).
 OUTPUT FORMAT (exactly):
 <answer>your answer</answer>
 <cites>ids of passages you actually used, comma separated, e.g. f1,k2</cites>`;

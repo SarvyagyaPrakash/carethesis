@@ -436,7 +436,13 @@ export async function runAskPipeline(
   }
 
   // 5. Retrieve KB passages
-  const retrievalText = buildRetrievalQuery(req.question, langInfo.lengthMode, req.history);
+  let retrievalText = buildRetrievalQuery(req.question, langInfo.lengthMode, req.history);
+  if (req.hasFile && req.history && req.history.length > 0 && countUnits(req.question, langInfo.lengthMode) < 8) {
+    const lastAsst = [...req.history].reverse().find((h) => h.role === "assistant")?.text.trim();
+    if (lastAsst) {
+      retrievalText = `${retrievalText} ${lastAsst.slice(0, 200)}`.trim();
+    }
+  }
   if (!questionVec || retrievalText !== req.question) {
     questionVec = await embedOne(env, retrievalText);
   }
